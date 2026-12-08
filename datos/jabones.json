@@ -21,12 +21,12 @@
     {
       "section_label": "Presentación",
       "label": "100 gr / pz",
-      "price": 90,
-      "price_label": "$90 MXN / pz",
+      "price": 80,
+      "price_label": "$80 MXN / pz",
       "variant_id": "variant_01KXKRE4EPW3GRAZ2WAYKJ4HX2"
     }
   ],
-  "price_display": "$90 MXN / pz",
+  "price_display": "$80 MXN / pz",
   "price_present": "100 gr / pz",
   "meta_note": "7 variedades disponibles. Pregunta por el catálogo completo.",
   "howto": {
@@ -87,8 +87,8 @@
         "name": "Friega Herbal Intensiva",
         "slug": "friega-cannabis",
         "desc": "Analgésico herbal profundo.",
-        "price": 90,
-        "price_label": "desde $90 MXN",
+        "price": 250,
+        "price_label": "$250 MXN",
         "image": "friega-cannabis.webp",
         "link_type": "button"
       },
@@ -122,5 +122,5 @@
   "schema_name": "Jabones Herbales",
   "schema_description": "7 variedades con aceite de coco: Miel & Avena, Menta & Romero, Manzanilla & Bergamota, Manzana & Canela, Lavanda & Violeta, Rosas & Anís Estrella, Carbón Activa",
   "schema_image": "jabones-herbales.webp",
-  "schema_price": 90
+  "schema_price": 80
 }

@@ -82,8 +82,8 @@
         "name": "Jabones Herbales",
         "slug": "jabones",
         "desc": "Siete variedades con aceite de coco.",
-        "price": 90,
-        "price_label": "$90 MXN / pz",
+        "price": 80,
+        "price_label": "$80 MXN / pz",
         "image": "jabones-herbales.webp",
         "link_type": "button"
       },
