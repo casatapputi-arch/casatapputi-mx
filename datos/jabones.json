@@ -28,22 +28,26 @@
   ],
   "price_display": "$80 MXN / pz",
   "price_present": "100 gr / pz",
-  "meta_note": "7 variedades disponibles. Pregunta por el catálogo completo.",
+  "meta_note": "4 variedades: Menta Romero, Miel Avena, Violetas Lavanda y Jamaica Mandarina. Combínalas como quieras.",
   "howto": {
     "eyebrow": "Elige tu variedad",
     "title": "Tres favoritos",
     "items": [
       {
-        "title": "Miel & Avena",
+        "title": "Menta Romero",
+        "description": "El más refrescante. La menta despierta los sentidos y el romero tonifica. Ideal para el baño matutino."
+      },
+      {
+        "title": "Miel Avena",
         "description": "El más hidratante. La avena exfolia suavemente y la miel humecta. Ideal para piel seca o sensible."
       },
       {
-        "title": "Carbón Activado",
-        "description": "El más purificante. El carbón arrastra impurezas y toxinas. Ideal para piel grasa o con acné."
+        "title": "Violetas Lavanda",
+        "description": "El más relajante. La lavanda calma la piel y la mente. El aroma perfecto para el baño nocturno."
       },
       {
-        "title": "Lavanda & Violeta",
-        "description": "El más relajante. La lavanda calma la piel y la mente. El aroma perfecto para el baño nocturno."
+        "title": "Jamaica Mandarina",
+        "description": "La más vibrante. La jamaica aporta vitamina C y antioxidantes, la mandarina ilumina el ánimo. Una explosión cítrica."
       }
     ]
   },
