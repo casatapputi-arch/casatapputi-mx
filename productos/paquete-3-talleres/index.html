@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Paquete de 3 Talleres — Casa Tapputi</title>
-  <meta name="description" content="Tres boletos para los talleres de herbolaria de Casa Tapputi por $1,200 MXN en lugar de $1,500. Pueden ser del mismo taller o de talleres distintos." />
+  <meta name="description" content="Tres boletos para los talleres de herbolaria de Casa Tapputi por $1,700 MXN en lugar de $2,100. Pueden ser del mismo taller o de talleres distintos." />
   <link rel="stylesheet" href="../../assets/css/main.v4.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://casatapputi.com.mx/productos/paquete-3-talleres/">
   <!-- Open Graph -->
   <meta property="og:title" content="Paquete de 3 Talleres — Casa Tapputi">
-  <meta property="og:description" content="Tres boletos para los talleres de herbolaria de Casa Tapputi por $1,200 MXN en lugar de $1,500. Pueden ser del mismo taller o de talleres distintos.">
+  <meta property="og:description" content="Tres boletos para los talleres de herbolaria de Casa Tapputi por $1,700 MXN en lugar de $2,100. Pueden ser del mismo taller o de talleres distintos.">
   <meta property="og:image" content="https://casatapputi.com.mx/assets/images/curso-kit-medicinal.webp">
   <meta property="og:url" content="https://casatapputi.com.mx/productos/paquete-3-talleres/">
   <meta property="og:type" content="product">
@@ -24,7 +24,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Paquete de 3 Talleres — Casa Tapputi">
-  <meta name="twitter:description" content="Tres boletos para los talleres de herbolaria de Casa Tapputi por $1,200 MXN en lugar de $1,500. Pueden ser del mismo taller o de talleres distintos.">
+  <meta name="twitter:description" content="Tres boletos para los talleres de herbolaria de Casa Tapputi por $1,700 MXN en lugar de $2,100. Pueden ser del mismo taller o de talleres distintos.">
   <meta name="twitter:image" content="https://casatapputi.com.mx/assets/images/curso-kit-medicinal.webp">
   <!-- Plausible Analytics -->
   <!-- Privacy-friendly analytics by Plausible -->
@@ -80,7 +80,7 @@
     <main id="main-content">
 <p class="prod-eyebrow">Talleres</p>
     <h1 class="prod-title">Paquete de 3 Talleres</h1>
-    <p class="prod-subtitle">Tres boletos por $1,200 en lugar de $1,500 — del mismo taller o de talleres distintos</p>
+    <p class="prod-subtitle">Tres boletos por $1,700 en lugar de $2,100 — del mismo taller o de talleres distintos</p>
   </div>
 </header>
 
@@ -110,8 +110,8 @@
         </div>
         <div class="prod-price-box">
           <div class="prod-price-label">Precio del paquete</div>
-          <div class="prod-price" id="paquetePrice">$1,200 MXN</div>
-          <div class="prod-price-present">3 boletos · $1,500 sin paquete</div>
+          <div class="prod-price" id="paquetePrice">$1,700 MXN</div>
+          <div class="prod-price-present">3 boletos · $2,100 sin paquete</div>
         </div>
         <div class="add-to-cart-wrapper">
           <div class="qty-stepper">
@@ -125,7 +125,7 @@
 
         <hr class="prod-divider" />
         <div class="prod-desc">
-        <p>Cada taller cuesta $500 por persona. Si apartas tres boletos juntos pagas $1,200 en lugar de $1,500. Los tres boletos pueden ser para el mismo taller (por ejemplo, para ir acompañado) o para talleres distintos.</p>
+        <p>Cada taller cuesta $700 por persona. Si apartas tres boletos juntos pagas $1,700 en lugar de $2,100. Los tres boletos pueden ser para el mismo taller (por ejemplo, para ir acompañado) o para talleres distintos.</p>
         <p>Los talleres son presenciales en Huerto Roma Verde, de 11:30 am a 2:30 pm. Si prefieres un solo taller, aparta tu lugar desde su página en <a href="../../talleres/">Talleres</a>.</p>
         </div>
       </div>
@@ -182,9 +182,9 @@
 <script>
 function incrementQty(){const i=document.getElementById('productQty');i.value=parseInt(i.value)+1;}
 function decrementQty(){const i=document.getElementById('productQty');if(parseInt(i.value)>1)i.value=parseInt(i.value)-1;}
-/* Paquete de 3 talleres: $1,200 (decisión del Dr. Barrera, 2026-11-05). Cada boleto puede ser del mismo taller o de talleres distintos.
+/* Paquete de 3 talleres: $1,700 (decisión del Dr. Barrera, 2026-12-09; antes $1,200). Cada boleto puede ser del mismo taller o de talleres distintos.
    Un taller deja de ofrecerse solo al empezar (inicio). Al agregar nuevos talleres, sumarlos a TALLERES con la fecha de inicio de su página. */
-const PAQUETE_PRECIO=1200;
+const PAQUETE_PRECIO=1700;
 const TALLERES=[
   {slug:'jabones-herbales',nombre:'Jabones Herbales Artesanales',fecha:'8 ago',inicio:'2026-08-08T11:30:00-06:00'},
   {slug:'pomadas-herbales',nombre:'Pomadas Herbales',fecha:'22 ago',inicio:'2026-08-22T11:30:00-06:00'},
@@ -226,7 +226,7 @@ function addCurrentProduct(){
     variantId:'',
     name:'Paquete de 3 talleres: '+elegidos.map(t=>t.nombre+' ('+t.fecha+')').join(' · '),
     price:PAQUETE_PRECIO,
-    priceLabel:'$1,200 MXN',
+    priceLabel:'$1,700 MXN',
     image:'../../assets/images/curso-kit-medicinal.webp',
     quantity:Math.max(1,parseInt(document.getElementById("productQty").value)||1)
   });
@@ -244,13 +244,13 @@ document.addEventListener('DOMContentLoaded',initPaquete);
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Paquete de 3 Talleres",
-  "description": "Tres boletos para los talleres de herbolaria de Casa Tapputi por $1,200 MXN en lugar de $1,500. Pueden ser del mismo taller o de talleres distintos.",
+  "description": "Tres boletos para los talleres de herbolaria de Casa Tapputi por $1,700 MXN en lugar de $2,100. Pueden ser del mismo taller o de talleres distintos.",
   "image": "https://casatapputi.com.mx/assets/images/curso-kit-medicinal.webp",
   "url": "https://casatapputi.com.mx/productos/paquete-3-talleres/",
   "brand": { "@type": "Brand", "name": "Casa Tapputi" },
   "offers": {
     "@type": "Offer",
-    "price": "1200",
+    "price": "1700",
     "priceCurrency": "MXN",
     "availability": "https://schema.org/InStock",
     "url": "https://casatapputi.com.mx/productos/paquete-3-talleres/",
