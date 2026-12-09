@@ -20,6 +20,13 @@
   "variants": [
     {
       "section_label": "Elige tu presentación",
+      "label": "1 ml",
+      "price": 100,
+      "price_label": "$100 MXN",
+      "variant_id": "variant_01KY8YPYFRVB5281NN2MXG7SX8"
+    },
+    {
+      "section_label": "Elige tu presentación",
       "label": "4 ml",
       "price": 400,
       "price_label": "$400 MXN",
@@ -40,7 +47,7 @@
       "variant_id": "variant_01KXKRE3SWGNW7T8SGJ54RBBVW"
     }
   ],
-  "price_display": "desde $400 MXN",
+  "price_display": "desde $100 MXN",
   "price_present": "4 ml",
   "meta_note": "Elaborado artesanalmente en Huerto Roma Verde. Envíos a toda CDMX.",
   "howto": {
@@ -136,5 +143,5 @@
   "schema_name": "Esencia de Miel",
   "schema_description": "Extraída por alambique de floración natural. Favorece dopamina y oxitocina; promueve relajación y concentración.",
   "schema_image": "esencias-amber.webp",
-  "schema_price": 400
+  "schema_price": 100
 }
