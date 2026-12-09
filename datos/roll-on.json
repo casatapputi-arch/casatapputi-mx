@@ -77,8 +77,8 @@
         "name": "Friega Herbal Intensiva",
         "slug": "friega-cannabis",
         "desc": "Analgésico herbal profundo.",
-        "price": 90,
-        "price_label": "desde $90 MXN",
+        "price": 250,
+        "price_label": "$250 MXN",
         "image": "friega-cannabis.webp",
         "link_type": "button"
       },
@@ -107,8 +107,8 @@
         "name": "Friega Herbal Intensiva",
         "slug": "friega-cannabis",
         "desc": "Analgésico herbal profundo.",
-        "price": 90,
-        "price_label": "desde $90 MXN",
+        "price": 250,
+        "price_label": "$250 MXN",
         "image": "friega-cannabis.webp",
         "link_type": "button"
       }

@@ -20,21 +20,14 @@
   "variants": [
     {
       "section_label": "Presentación",
-      "label": "15 gr",
-      "price": 80,
-      "price_label": "$80 MXN",
-      "variant_id": "variant_01KXKRE415QS7VEBB249453AD2"
-    },
-    {
-      "section_label": "Presentación",
       "label": "50 gr",
       "price": 220,
       "price_label": "$220 MXN",
       "variant_id": "variant_01KXKRE415KV34KVV0MFHNRQT0"
     }
   ],
-  "price_display": "desde $80 MXN",
-  "price_present": "15 gr",
+  "price_display": "$220 MXN",
+  "price_present": "50 gr",
   "meta_note": "Elige tu aroma entre los 18 disponibles.",
   "howto": {
     "eyebrow": "Un perfume que se aplica con los dedos",
@@ -129,7 +122,7 @@
   "schema_name": "Perfume Sólido Herbal",
   "schema_description": "Cera de abeja, aceite de oliva y aceites esenciales botánicos. Nutre la piel mientras perfuma. 18 aromas disponibles.",
   "schema_image": "perfume-solido.webp",
-  "schema_price": 80,
+  "schema_price": 220,
   "aromas": [
     "Violetas",
     "Nardo",

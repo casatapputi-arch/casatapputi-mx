@@ -20,14 +20,14 @@
   "variants": [
     {
       "section_label": "Presentaciones",
-      "label": "30 gr",
-      "price": 100,
-      "price_label": "$100 MXN",
+      "label": "50 gr",
+      "price": 200,
+      "price_label": "$200 MXN",
       "variant_id": "variant_01KXKRE50RWBX2YCF663WQGWKG"
     }
   ],
-  "price_display": "$100 MXN",
-  "price_present": "30 gr",
+  "price_display": "$200 MXN",
+  "price_present": "50 gr",
   "meta_note": "Uso tópico. No ingerir.",
   "howto": {
     "eyebrow": "Aplicación local",
@@ -122,5 +122,5 @@
   "schema_name": "Pomada Herbal Intensiva",
   "schema_description": "Sinergia de plantas medicinales de alta potencia. Para masaje en zonas musculares y articulares.",
   "schema_image": "pomada-cannabis.webp",
-  "schema_price": 100
+  "schema_price": 200
 }

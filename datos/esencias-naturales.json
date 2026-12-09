@@ -24,6 +24,24 @@
       "price": 400,
       "price_label": "desde $400 MXN",
       "variant_id": "variant_01KXKRE3TSYGV34TGDR9AMJMXT"
+    },
+    {
+      "section_label": "Presentación",
+      "label": "8 ml",
+      "price": 800,
+      "price_label": "$800 MXN"
+    },
+    {
+      "section_label": "Presentación",
+      "label": "15 ml",
+      "price": 1500,
+      "price_label": "$1,500 MXN"
+    },
+    {
+      "section_label": "Presentación",
+      "label": "3 esencias de 8 ml",
+      "price": 1800,
+      "price_label": "$1,800 MXN"
     }
   ],
   "price_display": "desde $400 MXN",
@@ -87,8 +105,8 @@
         "name": "Perfume Sólido",
         "slug": "perfume-solido",
         "desc": "Cera de abeja y aceites botánicos.",
-        "price": 80,
-        "price_label": "desde $80 MXN",
+        "price": 220,
+        "price_label": "$220 MXN",
         "image": "perfume-solido.webp",
         "link_type": "button"
       },

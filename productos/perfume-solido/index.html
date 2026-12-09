@@ -99,7 +99,6 @@
         <div class="form-group">
           <label for="perfumeSize">Presentación</label>
           <select id="perfumeSize" onchange="updatePerfumePrice()">
-            <option value="15 gr" data-price="80">15 gr — $80 MXN</option>
             <option value="50 gr" data-price="220">50 gr — $220 MXN</option>
           </select>
         </div>
@@ -130,8 +129,8 @@
         </div>
         <div class="prod-price-box">
           <div class="prod-price-label">Precio</div>
-          <div class="prod-price" id="perfumePrice">$80 MXN</div>
-          <div class="prod-price-present" id="perfumePresent">15 gr</div>
+          <div class="prod-price" id="perfumePrice">$220 MXN</div>
+          <div class="prod-price-present" id="perfumePresent">50 gr</div>
         </div>
         <div class="add-to-cart-wrapper">
           <div class="qty-stepper">
@@ -283,7 +282,7 @@
 function incrementQty(){const i=document.getElementById('productQty');i.value=parseInt(i.value)+1;}
 function decrementQty(){const i=document.getElementById('productQty');if(parseInt(i.value)>1)i.value=parseInt(i.value)-1;}
 /* Perfume sólido: presentación y aroma elegibles (arreglo 2026-11-04).
-   Precios = los que cobra hoy la tienda (15 gr $56, 50 gr $154).
+   Precio vigente (8-dic-2026): solo 50 gr, $220 MXN.
    Cada aroma entra al carrito como renglón propio y viaja en el pedido de WhatsApp. */
 function updatePerfumePrice(){
   const o=document.getElementById('perfumeSize').selectedOptions[0];

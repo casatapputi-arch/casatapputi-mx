@@ -87,8 +87,8 @@
         "name": "Perfume Sólido",
         "slug": "perfume-solido",
         "desc": "Cera de abeja y aceites botánicos.",
-        "price": 80,
-        "price_label": "desde $80 MXN",
+        "price": 220,
+        "price_label": "$220 MXN",
         "image": "perfume-solido.webp",
         "link_type": "button"
       },

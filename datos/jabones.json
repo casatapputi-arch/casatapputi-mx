@@ -1,19 +1,19 @@
 {
   "slug": "jabones",
   "title": "Jabones Herbales",
-  "meta_description": "7 variedades con aceite de coco: Miel & Avena, Menta & Romero, Manzanilla & Bergamota, Manzana & Canela, Lavanda & Violeta, Rosas & Anís Estrella, Carbón Activa",
+  "meta_description": "4 variedades con aceite de coco: Menta Romero, Miel Avena, Violetas Lavanda y Jamaica Mandarina. Desde $80 MXN.",
   "og_image": "https://casatapputi.com.mx/assets/images/jabones-herbales.webp",
   "hero_image": "jabones-herbales.webp",
   "product_image": "jabones-herbales.webp",
   "breadcrumb_name": "Jabones Herbales",
   "prod_eyebrow": "Cuidado Corporal",
   "prod_title": "Jabones Herbales",
-  "prod_subtitle": "7 variedades con aceite de coco y botánicos — jabón artesanal",
+  "prod_subtitle": "4 variedades con aceite de coco y botánicos — jabón artesanal",
   "eyebrow": "Colección Corporal",
   "h1": "Jabones Herbales",
-  "subtitle_short": "7 variedades artesanales con aceite de coco",
+  "subtitle_short": "4 variedades artesanales con aceite de coco",
   "description": [
-    "Siete variedades de jabón artesanal elaboradas con aceite de coco como base: Miel & Avena, Menta & Romero, Manzanilla & Bergamota, Manzana & Canela, Lavanda & Violeta, Rosas & Anís Estrella y Carbón Activado.",
+    "Cuatro variedades de jabón artesanal elaboradas con aceite de coco como base: Menta Romero, Miel Avena, Violetas Lavanda y Jamaica Mandarina.",
     "Cada variedad está formulada con ingredientes botánicos que aportan propiedades específicas: exfoliación suave, hidratación, efecto calmante o purificante. Sin detergentes agresivos, sin parabenos, sin fragancias sintéticas."
   ],
   "variant_type": "single",
@@ -21,29 +21,33 @@
     {
       "section_label": "Presentación",
       "label": "100 gr / pz",
-      "price": 90,
-      "price_label": "$90 MXN / pz",
+      "price": 80,
+      "price_label": "$80 MXN / pz",
       "variant_id": "variant_01KXKRE4EPW3GRAZ2WAYKJ4HX2"
     }
   ],
-  "price_display": "$90 MXN / pz",
+  "price_display": "$80 MXN / pz",
   "price_present": "100 gr / pz",
-  "meta_note": "7 variedades disponibles. Pregunta por el catálogo completo.",
+  "meta_note": "4 variedades: Menta Romero, Miel Avena, Violetas Lavanda y Jamaica Mandarina. Combínalas como quieras.",
   "howto": {
     "eyebrow": "Elige tu variedad",
     "title": "Tres favoritos",
     "items": [
       {
-        "title": "Miel & Avena",
+        "title": "Menta Romero",
+        "description": "El más refrescante. La menta despierta los sentidos y el romero tonifica. Ideal para el baño matutino."
+      },
+      {
+        "title": "Miel Avena",
         "description": "El más hidratante. La avena exfolia suavemente y la miel humecta. Ideal para piel seca o sensible."
       },
       {
-        "title": "Carbón Activado",
-        "description": "El más purificante. El carbón arrastra impurezas y toxinas. Ideal para piel grasa o con acné."
+        "title": "Violetas Lavanda",
+        "description": "El más relajante. La lavanda calma la piel y la mente. El aroma perfecto para el baño nocturno."
       },
       {
-        "title": "Lavanda & Violeta",
-        "description": "El más relajante. La lavanda calma la piel y la mente. El aroma perfecto para el baño nocturno."
+        "title": "Jamaica Mandarina",
+        "description": "La más vibrante. La jamaica aporta vitamina C y antioxidantes, la mandarina ilumina el ánimo. Una explosión cítrica."
       }
     ]
   },
@@ -58,7 +62,7 @@
       },
       {
         "icon": "🌿",
-        "title": "7 botánicos distintos",
+        "title": "4 combinaciones botánicas",
         "description": "Cada variedad está pensada para una necesidad diferente. Encuentra el tuyo o colecciona los siete."
       },
       {
@@ -87,8 +91,8 @@
         "name": "Friega Herbal Intensiva",
         "slug": "friega-cannabis",
         "desc": "Analgésico herbal profundo.",
-        "price": 90,
-        "price_label": "desde $90 MXN",
+        "price": 250,
+        "price_label": "$250 MXN",
         "image": "friega-cannabis.webp",
         "link_type": "button"
       },
@@ -120,7 +124,7 @@
   },
   "wa_text": "Hola%20Casa%20Tapputi%2C%20me%20interesan%20los%20Jabones%20Herbales",
   "schema_name": "Jabones Herbales",
-  "schema_description": "7 variedades con aceite de coco: Miel & Avena, Menta & Romero, Manzanilla & Bergamota, Manzana & Canela, Lavanda & Violeta, Rosas & Anís Estrella, Carbón Activa",
+  "schema_description": "4 variedades con aceite de coco: Menta Romero, Miel Avena, Violetas Lavanda y Jamaica Mandarina. Desde $80 MXN.",
   "schema_image": "jabones-herbales.webp",
-  "schema_price": 90
+  "schema_price": 80
 }
