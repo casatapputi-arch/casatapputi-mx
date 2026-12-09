@@ -168,12 +168,12 @@
       <div class="detail-item"><div class="icon">📅</div><div class="value">24 de octubre</div><div class="label">Fecha</div></div>
       <div class="detail-item"><div class="icon">🕕</div><div class="value">11:30 AM – 2:30 PM</div><div class="label">Hora</div></div>
       <div class="detail-item"><div class="icon">📍</div><div class="value">Huerto Roma Verde</div><div class="label">Jalapa 234, CDMX</div></div>
-      <div class="detail-item"><div class="icon">🎫</div><div class="value">$500</div><div class="label">Por persona</div></div>
+      <div class="detail-item"><div class="icon">🎫</div><div class="value">$700</div><div class="label">Por persona</div></div>
     </div>
   </div>
 </section>
 
-<!-- SELECTOR DE $500 -->
+<!-- SELECTOR DE $700 -->
 <section style="padding-bottom:40px">
   <div class="container">
     <h2 class="section-title">Elige tus boletos</h2>
@@ -183,32 +183,25 @@
         El precio en calcCustomPrice() DEBE coincidir (línea ~450)
         Puedes agregar o quitar tiers libremente.
       ═══════════════════════════════════════════════════ -->
-      <div class="tier" data-tier="1" data-qty="1" data-price="500" onclick="selectTier(this)">
+      <div class="tier" data-tier="1" data-qty="1" data-price="700" onclick="selectTier(this)">
         <div class="tier-icon">🎫</div>
         <h3>Individual</h3>
-        <div class="price">$500</div>
+        <div class="price">$700</div>
         <div class="desc">1 boleto</div>
         <div class="qty-tag">1 persona</div>
       </div>
-      <div class="tier" data-tier="3" data-qty="3" data-price="1200" onclick="selectTier(this)">
+      <div class="tier" data-tier="3" data-qty="3" data-price="1700" onclick="selectTier(this)">
         <div class="tier-icon">🎫🎫🎫</div>
         <h3>Pack 3</h3>
-        <div class="price">$1,200</div>
+        <div class="price">$1,700</div>
         <div class="desc">3 boletos</div>
         <div class="qty-tag">3 personas</div>
-      </div>
-      <div class="tier" data-tier="5" data-qty="5" data-price="2500" onclick="selectTier(this)">
-        <div class="tier-icon">🎫🎫🎫🎫🎫</div>
-        <h3>Pack 5</h3>
-        <div class="price">$2,500</div>
-        <div class="desc">5 boletos</div>
-        <div class="qty-tag">5 personas</div>
       </div>
       <!-- Tier personalizado: el usuario elige cantidad. Precios en calcCustomPrice(). -->
       <div class="tier tier-custom" id="tierCustom" onclick="selectCustomTier()">
         <div class="tier-icon">🎫✨</div>
         <h3>Personalizado</h3>
-        <div class="price" id="customPrice">$500</div>
+        <div class="price" id="customPrice">$700</div>
         <div class="desc">Tú eliges cuántos boletos</div>
         <div class="qty-input-row" onclick="event.stopPropagation()">
           <button onclick="changeCustomQty(-1)" aria-label="Menos">−</button>
@@ -218,7 +211,7 @@
       </div>
     </div>
 
-    <p style="text-align:center;margin-top:1.2rem;font-size:.95rem">¿Prefieres boletos para talleres distintos? <a href="../../productos/paquete-3-talleres/" style="color:var(--miel)">Arma tu paquete de 3 talleres por $1,200</a>.</p>
+    <p style="text-align:center;margin-top:1.2rem;font-size:.95rem">¿Prefieres boletos para talleres distintos? <a href="../../productos/paquete-3-talleres/" style="color:var(--miel)">Arma tu paquete de 3 talleres por $1,700</a>.</p>
 
     <!-- FORMULARIO DINÁMICO -->
     <div class="form-section" id="formSection">
@@ -257,9 +250,9 @@ var EVENT_DATE = '24 de octubre 2026';
 var EVENT_INICIO = '2026-10-24T11:30:00-06:00';
 var EVENT_LOCATION = 'Huerto Roma Verde';
 var ORDER_PREFIX = 'taller-curso-kit';   // Prefijo para identificar tickets en el admin
-var PRECIO_INDIVIDUAL = 500;       // Precio por boleto individual
-var PRECIO_PACK_3 = 1200;            // Precio del pack de 3
-var PRECIO_PACK_5 = 2500;            // Precio del pack de 5
+var PRECIO_INDIVIDUAL = 700;       // Precio por boleto individual
+var PRECIO_PACK_3 = 1700;            // Precio del pack de 3
+var PRECIO_PACK_5 = null;            // Pack de 5 retirado (9-dic-2026)
 // ══════════════════════════════════════════════════════
 
 var selectedTier = null;
@@ -282,7 +275,6 @@ function selectTier(el) {
 
 function calcCustomPrice(qty) {
   if (qty === 3) return PRECIO_PACK_3;
-  if (qty === 5) return PRECIO_PACK_5;
   return qty * PRECIO_INDIVIDUAL;
 }
 
@@ -315,8 +307,6 @@ function onCustomQtyChange() {
   var priceEl = document.getElementById('customPrice');
   if (qty === 3 && PRECIO_PACK_3 < PRECIO_INDIVIDUAL * 3) {
     priceEl.textContent = '$' + PRECIO_PACK_3.toLocaleString() + ' (ahorras $' + (PRECIO_INDIVIDUAL * 3 - PRECIO_PACK_3) + ')';
-  } else if (qty === 5 && PRECIO_PACK_5 < PRECIO_INDIVIDUAL * 5) {
-    priceEl.textContent = '$' + PRECIO_PACK_5.toLocaleString() + ' (ahorras $' + (PRECIO_INDIVIDUAL * 5 - PRECIO_PACK_5) + ')';
   } else { priceEl.textContent = '$' + price.toLocaleString(); }
   if (document.getElementById('tierCustom').classList.contains('selected')) selectCustomTier();
 }
