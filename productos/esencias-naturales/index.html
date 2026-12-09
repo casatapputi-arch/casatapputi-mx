@@ -110,6 +110,10 @@
             <input type="radio" name="presSelect" value="15 ml" data-price="1500" onchange="updateProductPrice()">
             <span class="prod-variant-content"><strong>15 ml</strong><span class="prod-variant-price">$1,500 MXN</span></span>
           </label>
+          <label class="prod-variant-radio">
+            <input type="radio" name="presSelect" value="3 de 8 ml" data-price="1800" onchange="updateProductPrice()">
+            <span class="prod-variant-content"><strong>3 esencias de 8 ml</strong><span class="prod-variant-price">$1,800 MXN</span></span>
+          </label>
         </div>
         <p class="eyebrow" style="margin:1.1rem 0 .6rem">Elige tu aroma</p>
         <select id="aromaSelect" class="prod-aroma-select" onchange="updateProductPrice()" aria-label="Elige tu aroma">
@@ -145,7 +149,7 @@
           </div>
           <button class="btn btn-add-cart prod-add-btn" data-product-id="esencias-naturales" onclick="addCurrentProduct()">🛒 Agregar al carrito</button>
         </div>
-        <p class="prod-meta-note">Destilación artesanal en alambique. 4 ml por esencia.</p>
+        <p class="prod-meta-note">Destilación artesanal en alambique. Presentaciones de 4, 8 y 15 ml, y paquete de 3 esencias de 8 ml.</p>
         
         <hr class="prod-divider" />
         <div class="prod-desc">
@@ -192,12 +196,12 @@
           <a href="../esencia-miel/" class="btn btn-add-cart shop-cta">👁️ Ver opciones</a>
         </div>
       </article>
-      <article class="shop-card" data-product-id="perfume-solido" data-product-name="Perfume Sólido" data-product-price="80" data-product-price-label="desde $80 MXN" data-product-image="../../assets/images/perfume-solido.webp">
+      <article class="shop-card" data-product-id="perfume-solido" data-product-name="Perfume Sólido" data-product-price="220" data-product-price-label="$220 MXN" data-product-image="../../assets/images/perfume-solido.webp">
         <a href="../perfume-solido/"><img src="../../assets/images/perfume-solido.webp" alt="Perfume Sólido" loading="lazy"></a>
         <div class="shop-body">
           <h3><a href="../perfume-solido/">Perfume Sólido</a></h3>
           <p class="shop-desc">Cera de abeja y aceites botánicos.</p>
-          <span class="shop-price">desde $80 MXN</span>
+          <span class="shop-price">$220 MXN</span>
           <div class="catalog-cart-row">
             <div class="qty-stepper qty-stepper-sm">
               <button type="button" aria-label="Restar" onclick="stepperChange(this,-1)">−</button>

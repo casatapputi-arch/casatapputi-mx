@@ -24,9 +24,21 @@
       "price": 150,
       "price_label": "$150 MXN",
       "variant_id": "variant_01KXKRE473NKFHFQF27W65FXXT"
+    },
+    {
+      "section_label": "Presentación",
+      "label": "5 piezas de 35 ml",
+      "price": 500,
+      "price_label": "$500 MXN"
+    },
+    {
+      "section_label": "Presentación",
+      "label": "100 ml",
+      "price": 300,
+      "price_label": "$300 MXN"
     }
   ],
-  "price_display": "$150 MXN",
+  "price_display": "desde $150 MXN",
   "price_present": "35 ml",
   "meta_note": "Aceites vegetales orgánicos. Varias combinaciones aromáticas disponibles.",
   "howto": {
@@ -87,8 +99,8 @@
         "name": "Friega Herbal Intensiva",
         "slug": "friega-cannabis",
         "desc": "Analgésico herbal profundo.",
-        "price": 90,
-        "price_label": "desde $90 MXN",
+        "price": 250,
+        "price_label": "$250 MXN",
         "image": "friega-cannabis.webp",
         "link_type": "button"
       },

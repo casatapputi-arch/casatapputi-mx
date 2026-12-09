@@ -81,9 +81,9 @@
         "id": "jabones",
         "name": "Jabones Herbales",
         "slug": "jabones",
-        "desc": "Siete variedades con aceite de coco.",
-        "price": 90,
-        "price_label": "$90 MXN / pz",
+        "desc": "Cuatro variedades con aceite de coco.",
+        "price": 80,
+        "price_label": "$80 MXN / pz",
         "image": "jabones-herbales.webp",
         "link_type": "button"
       },
@@ -92,8 +92,8 @@
         "name": "Leche Dorada",
         "slug": "leche-dorada",
         "desc": "Cúrcuma y especias antiinflamatorias.",
-        "price": 0,
-        "price_label": "Consultar precio",
+        "price": 1800,
+        "price_label": "$1,800 MXN / kg",
         "image": "leche-dorada.webp",
         "link_type": "link"
       },
