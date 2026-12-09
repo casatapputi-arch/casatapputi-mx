@@ -1,19 +1,19 @@
 {
   "slug": "jabones",
   "title": "Jabones Herbales",
-  "meta_description": "7 variedades con aceite de coco: Miel & Avena, Menta & Romero, Manzanilla & Bergamota, Manzana & Canela, Lavanda & Violeta, Rosas & Anís Estrella, Carbón Activa",
+  "meta_description": "4 variedades con aceite de coco: Menta Romero, Miel Avena, Violetas Lavanda y Jamaica Mandarina. Desde $80 MXN.",
   "og_image": "https://casatapputi.com.mx/assets/images/jabones-herbales.webp",
   "hero_image": "jabones-herbales.webp",
   "product_image": "jabones-herbales.webp",
   "breadcrumb_name": "Jabones Herbales",
   "prod_eyebrow": "Cuidado Corporal",
   "prod_title": "Jabones Herbales",
-  "prod_subtitle": "7 variedades con aceite de coco y botánicos — jabón artesanal",
+  "prod_subtitle": "4 variedades con aceite de coco y botánicos — jabón artesanal",
   "eyebrow": "Colección Corporal",
   "h1": "Jabones Herbales",
-  "subtitle_short": "7 variedades artesanales con aceite de coco",
+  "subtitle_short": "4 variedades artesanales con aceite de coco",
   "description": [
-    "Siete variedades de jabón artesanal elaboradas con aceite de coco como base: Miel & Avena, Menta & Romero, Manzanilla & Bergamota, Manzana & Canela, Lavanda & Violeta, Rosas & Anís Estrella y Carbón Activado.",
+    "Cuatro variedades de jabón artesanal elaboradas con aceite de coco como base: Menta Romero, Miel Avena, Violetas Lavanda y Jamaica Mandarina.",
     "Cada variedad está formulada con ingredientes botánicos que aportan propiedades específicas: exfoliación suave, hidratación, efecto calmante o purificante. Sin detergentes agresivos, sin parabenos, sin fragancias sintéticas."
   ],
   "variant_type": "single",
@@ -58,7 +58,7 @@
       },
       {
         "icon": "🌿",
-        "title": "7 botánicos distintos",
+        "title": "4 combinaciones botánicas",
         "description": "Cada variedad está pensada para una necesidad diferente. Encuentra el tuyo o colecciona los siete."
       },
       {
@@ -120,7 +120,7 @@
   },
   "wa_text": "Hola%20Casa%20Tapputi%2C%20me%20interesan%20los%20Jabones%20Herbales",
   "schema_name": "Jabones Herbales",
-  "schema_description": "7 variedades con aceite de coco: Miel & Avena, Menta & Romero, Manzanilla & Bergamota, Manzana & Canela, Lavanda & Violeta, Rosas & Anís Estrella, Carbón Activa",
+  "schema_description": "4 variedades con aceite de coco: Menta Romero, Miel Avena, Violetas Lavanda y Jamaica Mandarina. Desde $80 MXN.",
   "schema_image": "jabones-herbales.webp",
   "schema_price": 80
 }
