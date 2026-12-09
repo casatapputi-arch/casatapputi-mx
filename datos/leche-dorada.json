@@ -19,14 +19,14 @@
   "variants": [
     {
       "section_label": "Disponibilidad",
-      "label": "Bajo pedido",
-      "price": 0,
-      "price_label": "Consultar precio",
+      "label": "1 kg",
+      "price": 1800,
+      "price_label": "$1,800 MXN / kg",
       "variant_id": "variant_01KXKRE58MHCFCV63Y47XWN9B4"
     }
   ],
-  "price_display": "A consultar",
-  "price_present": "Escríbenos para conocer disponibilidad y presentaciones",
+  "price_display": "$1,800 MXN / kg",
+  "price_present": "1 kg",
   "meta_note": "Cúrcuma y especias de origen mexicano. Preparación bajo pedido.",
   "howto": {
     "eyebrow": "Una pausa caliente",
@@ -121,6 +121,6 @@
   "schema_name": "Leche Dorada",
   "schema_description": "Mezcla ancestral de cúrcuma, pimienta negra y especias. Bebida tradicional reconfortante.",
   "schema_image": "leche-dorada.webp",
-  "schema_price": 0,
+  "schema_price": 1800,
   "og_image": "https://casatapputi.com.mx/assets/images/leche-dorada.webp"
 }
