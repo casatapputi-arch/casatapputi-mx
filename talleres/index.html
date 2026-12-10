@@ -126,6 +126,30 @@
 
 /* Fotografías del catálogo 2027: conservar encuadre del recorte editorial. */
 .c27-card img,.c27-card#curso-jabones img{object-position:center;filter:none}
+
+/* Portada editorial recuperada de la referencia de noviembre. */
+.c27-hero{position:relative;overflow:hidden;isolation:isolate;background:#101315;padding:clamp(2.5rem,5vw,4.4rem) 0}
+.c27-hero-visual{position:absolute;inset:0 0 0 auto;width:57%;z-index:-1}
+.c27-hero-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.c27-hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101315 0%,rgba(16,19,21,.85) 16%,rgba(16,19,21,.22) 55%,rgba(16,19,21,.06) 100%)}
+.c27-hero>.c27-wrap{position:relative;max-width:1160px}
+.c27-hero h1{font-size:clamp(3.2rem,6vw,5.8rem);max-width:none}
+.c27-hero h1 span{display:block;font-size:1.25em;line-height:.97}
+.c27-hero .c27-intro,.c27-hero .c27-program,.c27-hero .c27-meta,.c27-hero .c27-hero-promo,.c27-hero>.c27-wrap>p:not(.c27-kicker){max-width:570px}
+.c27-hero .c27-meta{grid-template-columns:1fr;gap:.35rem;max-width:440px;border-color:#626a6e}
+.c27-hero .c27-hero-promo{flex-direction:column;gap:.35rem}
+.c27-hero .c27-program{font-size:.9rem;color:#d9e0e3;font-weight:500}
+@media(max-width:700px){
+.c27-hero{padding:0 0 2rem}
+.c27-hero-visual{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:2/1;z-index:0}
+.c27-hero-visual::after{background:linear-gradient(0deg,#101315 0%,transparent 35%)}
+.c27-hero>.c27-wrap{padding-top:.4rem}
+.c27-hero h1 span{display:inline;font-size:1em}
+.c27-hero h1{font-size:clamp(2.9rem,9vw,4.5rem)}
+.c27-hero .c27-meta{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.c27 *{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -170,7 +194,7 @@
 </div>
 
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
-<div class="c27"><header class="c27-hero"><div class="c27-wrap"><p class="c27-kicker">Casa Tapputi · Talleres presenciales</p><h1>Talleres <span>2027</span></h1><p class="c27-intro">Herbolaria práctica para la vida cotidiana.</p><div class="c27-meta"><strong>16 de enero — 18 de diciembre</strong><strong>Sábados · 11:30–14:30 h</strong><strong>$700 MXN · materiales incluidos</strong></div><p>Huerto Roma Verde · Jalapa 234, Roma Sur, Ciudad de México.</p><div class="c27-hero-promo"><span><strong>$630 MXN</strong> · efectivo presencial hasta 7 días antes</span><span><strong>$1,700 MXN</strong> · tres cursos</span></div><a href="#calendario-2027" class="c27-jump" data-open-reservations>Consultar fechas</a></div></header><div class="c27-wrap"><section class="c27-block"><p class="c27-kicker">Colección 2027</p><h2>Descubre nuestros cursos</h2><div class="c27-grid"><article class="c27-card" id="curso-fermentos" style="--course:#A9B78B"><img src="../assets/images/cursos-2027/fermentos.webp" alt="Fermentos y Herbolaria Digestiva" loading="lazy" decoding="async" width="800" height="600"><div class="c27-card-body"><p class="c27-kicker"><i></i> 01 · 7 sesiones</p><h3>Fermentos y Herbolaria Digestiva</h3><p>Fermentos, microbiota y elaboración de preparaciones con plantas de uso tradicional.</p><a href="#calendario-2027" data-select-course="fermentos">Consultar fechas ↗</a></div></article>
+<div class="c27"><header class="c27-hero"><div class="c27-hero-visual" aria-hidden="true"><img src="../assets/images/cursos-2027/portada-editorial.jpg" alt="" width="638" height="321" fetchpriority="high" decoding="async"></div><div class="c27-wrap"><p class="c27-kicker">Casa Tapputi · Talleres presenciales</p><h1>Talleres <span>2027</span></h1><p class="c27-intro">Herbolaria práctica para la vida cotidiana.</p><p class="c27-program">Ocho cursos presenciales · 47 sesiones</p><div class="c27-meta"><strong>16 de enero — 18 de diciembre</strong><strong>Sábados · 11:30–14:30 h</strong><strong>$700 MXN · materiales incluidos</strong></div><p>Huerto Roma Verde · Jalapa 234, Roma Sur, Ciudad de México.</p><div class="c27-hero-promo"><span><strong>$630 MXN</strong> · efectivo presencial hasta 7 días antes</span><span><strong>$1,700 MXN</strong> · tres cursos</span></div><a href="#calendario-2027" class="c27-jump" data-open-reservations>Consultar fechas</a></div></header><div class="c27-wrap"><section class="c27-block"><p class="c27-kicker">Colección 2027</p><h2>Descubre nuestros cursos</h2><div class="c27-grid"><article class="c27-card" id="curso-fermentos" style="--course:#A9B78B"><img src="../assets/images/cursos-2027/fermentos.webp" alt="Fermentos y Herbolaria Digestiva" loading="lazy" decoding="async" width="800" height="600"><div class="c27-card-body"><p class="c27-kicker"><i></i> 01 · 7 sesiones</p><h3>Fermentos y Herbolaria Digestiva</h3><p>Fermentos, microbiota y elaboración de preparaciones con plantas de uso tradicional.</p><a href="#calendario-2027" data-select-course="fermentos">Consultar fechas ↗</a></div></article>
 <article class="c27-card" id="curso-tinturas" style="--course:#D3A36D"><img src="../assets/images/cursos-2027/tinturas.webp" alt="Tinturas y Elixires" loading="lazy" decoding="async" width="800" height="600"><div class="c27-card-body"><p class="c27-kicker"><i></i> 02 · 6 sesiones</p><h3>Tinturas y Elixires</h3><p>Introducción a la extracción botánica, maceración y conservación.</p><a href="#calendario-2027" data-select-course="tinturas">Consultar fechas ↗</a></div></article>
 <article class="c27-card" id="curso-jabones" style="--course:#B5C4D1"><img src="../assets/images/cursos-2027/jabones.webp" alt="Jabones Herbales" loading="lazy" decoding="async" width="800" height="600"><div class="c27-card-body"><p class="c27-kicker"><i></i> 03 · 6 sesiones</p><h3>Jabones Herbales</h3><p>Elaboración artesanal de jabones con plantas y esencias botánicas.</p><a href="#calendario-2027" data-select-course="jabones">Consultar fechas ↗</a></div></article>
 <article class="c27-card" id="curso-pomadas" style="--course:#BD9583"><img src="../assets/images/cursos-2027/pomadas.webp" alt="Pomadas Herbales" loading="lazy" decoding="async" width="800" height="600"><div class="c27-card-body"><p class="c27-kicker"><i></i> 04 · 6 sesiones</p><h3>Pomadas Herbales</h3><p>Preparación de pomadas con aceites, ceras y plantas.</p><a href="#calendario-2027" data-select-course="pomadas">Consultar fechas ↗</a></div></article>
