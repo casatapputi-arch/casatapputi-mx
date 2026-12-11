@@ -2,31 +2,55 @@ name: Diagnostico publicacion talleres
 on:
   push:
     branches: [diagnostico/publicacion-talleres-2027]
-  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   diagnostico:
     runs-on: ubuntu-latest
     steps:
-      - name: Comparar dominio publico con origen GitHub Pages
-        shell: bash
+      - name: Confirmar nueva version publica
         run: |
-          set -u
-          url="https://casatapputi.com.mx/talleres/"
-          probe() {
-            local label="$1"; shift
-            echo "::group::$label"
-            if curl -sS -L --max-time 20 -D headers.txt -o page.html "$@"; then
-              grep -Ei '^HTTP/|^cf-cache-status:|^age:|^server:|^last-modified:|^location:' headers.txt || true
-              if grep -q 'id="c27-reservations"' page.html; then echo "CATALOGO_NUEVO=SI"; else echo "CATALOGO_NUEVO=NO"; fi
-              if grep -q 'cursos-2027/portada-editorial.jpg' page.html; then echo "PORTADA_NUEVA=SI"; else echo "PORTADA_NUEVA=NO"; fi
-            else
-              echo "Consulta no disponible"
-            fi
-            echo "::endgroup::"
+          set -eu
+          for i in 1 2 3 4 5 6; do
+            curl -fsSL --max-time 15 'https://casatapputi.com.mx/talleres/?v=eb65d94' -o page.html
+            if grep -q 'body class="talleres-editorial-2027"' page.html; then echo 'VERSION_GLACIAR=SI'; exit 0; fi
+            sleep 10
+          done
+          echo 'VERSION_GLACIAR=NO'; exit 1
+      - name: Instalar Playwright
+        run: npm install --no-save playwright
+      - name: Pruebas visuales y funcionales en Chrome
+        run: |
+          cat > check.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+          const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+          for(const [name,width,height] of [['desktop',1440,1000],['movil',390,844]]){
+          const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
+          await page.goto('https://casatapputi.com.mx/talleres/?v=eb65d94',{waitUntil:'domcontentloaded'});
+          await page.locator('#c27-reservations[data-enhanced=true]').waitFor({state:'attached'});
+          await page.evaluate(async()=>{for(const im of document.querySelectorAll('.c27 img')){im.loading='eager';try{await im.decode()}catch{}}await document.fonts.ready;});
+          const data=await page.evaluate(()=>({version:document.body.classList.contains('talleres-editorial-2027'),cards:document.querySelectorAll('.c27-card').length,images:[...document.querySelectorAll('.c27 img')].map(x=>({src:x.getAttribute('src'),loaded:x.complete&&x.naturalWidth>0})),sessions:document.querySelectorAll('.c27-session[data-course]').length,closed:!document.querySelector('#c27-reservations').open,nav:getComputedStyle(document.querySelector('nav')).backgroundColor,body:getComputedStyle(document.body).backgroundColor,columns:getComputedStyle(document.querySelector('.c27-grid')).gridTemplateColumns,width:document.documentElement.scrollWidth,viewport:innerWidth}));
+          console.log(name,JSON.stringify(data));
+          assert(data.version);assert.equal(data.cards,8);assert.equal(data.sessions,47);assert(data.closed);assert(data.images.every(x=>x.loaded));assert(data.width<=width+1);
+          await page.screenshot({path:name+'.png',fullPage:true});
+          await page.locator('#curso-jabones [data-select-course]').click();
+          assert(await page.locator('#c27-reservations').evaluate(e=>e.open));
+          assert.equal(await page.locator('#c27-course').inputValue(),'jabones');
+          assert.equal(await page.locator('.c27-session[data-course]:visible').count(),1);
+          console.log(name,'CALENDARIO_OK');
+          await page.screenshot({path:name+'-calendario.png',fullPage:true});
+          await page.close();
           }
-          probe publico "$url"
-          probe publico_revalidado -H 'Cache-Control: no-cache' "$url?v=2b1f49a"
-          probe origen_github --resolve casatapputi.com.mx:443:185.199.108.153 "$url"
-          probe imagen_publica "https://casatapputi.com.mx/assets/images/cursos-2027/fermentos.webp"
+          await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node check.cjs
+      - name: Guardar capturas de comprobacion
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-talleres-2027
+          path: '*.png'
+          if-no-files-found: warn
