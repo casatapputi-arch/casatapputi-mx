@@ -1,56 +1,42 @@
-name: Diagnostico publicacion talleres
+name: Verificar publicacion integral Casa Tapputi
 on:
   push:
     branches: [diagnostico/publicacion-talleres-2027]
 permissions:
   contents: read
 jobs:
-  diagnostico:
+  verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Confirmar nueva version publica
+      - name: Confirmar hojas de estilos publicas
         run: |
           set -eu
           for i in 1 2 3 4 5 6; do
-            curl -fsSL --max-time 15 'https://casatapputi.com.mx/talleres/?v=eb65d94' -o page.html
-            if grep -q 'body class="talleres-editorial-2027"' page.html; then echo 'VERSION_GLACIAR=SI'; exit 0; fi
+            curl -fsSL --max-time 15 'https://casatapputi.com.mx/assets/css/main.v4.css' -o main.css
+            curl -fsSL --max-time 15 'https://casatapputi.com.mx/assets/css/home-premium.css?v=20261111_fotos' -o home.css
+            if grep -q 'Contraste de WhatsApp, incluso' main.css && grep -q 'Acabado final: superficies oscuras' home.css; then echo 'CSS_PUBLICO=ACTUALIZADO'; exit 0; fi
             sleep 10
           done
-          echo 'VERSION_GLACIAR=NO'; exit 1
-      - name: Instalar Playwright
+          echo 'CSS_PUBLICO=PENDIENTE'; exit 1
+      - name: Instalar navegador
         run: npm install --no-save playwright
-      - name: Pruebas visuales y funcionales en Chrome
+      - name: Verificar sitio publico
         run: |
-          cat > check.cjs <<'JS'
+          cat > verify.cjs <<'JS'
           const {chromium}=require('playwright');
           const assert=require('node:assert/strict');
           (async()=>{
-          const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
-          for(const [name,width,height] of [['desktop',1440,1000],['movil',390,844]]){
-          const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
-          await page.goto('https://casatapputi.com.mx/talleres/?v=eb65d94',{waitUntil:'domcontentloaded'});
-          await page.locator('#c27-reservations[data-enhanced=true]').waitFor({state:'attached'});
-          await page.evaluate(async()=>{for(const im of document.querySelectorAll('.c27 img')){im.loading='eager';try{await im.decode()}catch{}}await document.fonts.ready;});
-          const data=await page.evaluate(()=>({version:document.body.classList.contains('talleres-editorial-2027'),cards:document.querySelectorAll('.c27-card').length,images:[...document.querySelectorAll('.c27 img')].map(x=>({src:x.getAttribute('src'),loaded:x.complete&&x.naturalWidth>0})),sessions:document.querySelectorAll('.c27-session[data-course]').length,closed:!document.querySelector('#c27-reservations').open,nav:getComputedStyle(document.querySelector('nav')).backgroundColor,body:getComputedStyle(document.body).backgroundColor,columns:getComputedStyle(document.querySelector('.c27-grid')).gridTemplateColumns,width:document.documentElement.scrollWidth,viewport:innerWidth}));
-          console.log(name,JSON.stringify(data));
-          assert(data.version);assert.equal(data.cards,8);assert.equal(data.sessions,47);assert(data.closed);assert(data.images.every(x=>x.loaded));assert(data.width<=width+1);
-          await page.screenshot({path:name+'.png',fullPage:true});
-          await page.locator('#curso-jabones [data-select-course]').click();
-          assert(await page.locator('#c27-reservations').evaluate(e=>e.open));
-          assert.equal(await page.locator('#c27-course').inputValue(),'jabones');
-          assert.equal(await page.locator('.c27-session[data-course]:visible').count(),1);
-          console.log(name,'CALENDARIO_OK');
-          await page.screenshot({path:name+'-calendario.png',fullPage:true});
-          await page.close();
-          }
-          await browser.close();
-          })().catch(e=>{console.error(e);process.exit(1)});
+          const b=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+          for(const route of ['/','/talleres/','/productos/','/eventos/','/productos/talabarteria/','/tienda/carrito.html','/nosotros/','/experiencias/','/servicios/','/productos/talabarteria/estilo-100-cocodrilo-gris/']){
+          for(const width of [390,1440]){
+          const p=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+          const res=await p.goto('https://casatapputi.com.mx'+route,{waitUntil:'domcontentloaded',timeout:30000});
+          const d=await p.evaluate(()=>({nav:getComputedStyle(document.querySelector('body>nav')).backgroundColor,footer:getComputedStyle(document.querySelector('body>footer')).backgroundColor,width:document.documentElement.scrollWidth,viewport:innerWidth}));
+          assert.equal(res.status(),200);assert.equal(d.nav,'rgb(16, 18, 20)');assert.equal(d.footer,'rgb(16, 18, 20)');assert(d.width<=width+2);
+          if(route==='/talleres/'){await p.locator('#c27-reservations[data-enhanced=true]').waitFor({state:'attached'});await p.locator('#curso-jabones [data-select-course]').click();assert.equal(await p.locator('.c27-session[data-course]:visible').count(),1);}
+          if(route.includes('estilo-100')){assert.equal(await p.locator('.add-to-cart-wrapper .btn-wa-message').first().evaluate(e=>getComputedStyle(e).color),'rgb(16, 18, 20)');}
+          console.log('PUBLICO_OK',route,width,JSON.stringify(d));await p.close();
+          }}
+          await b.close();})().catch(e=>{console.error(e);process.exit(1)});
           JS
-          node check.cjs
-      - name: Guardar capturas de comprobacion
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: capturas-talleres-2027
-          path: '*.png'
-          if-no-files-found: warn
+          node verify.cjs
