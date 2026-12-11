@@ -134,3 +134,6 @@ body>nav .cart-count{color:#101214!important}
 .prod-breadcrumb{position:relative;top:auto;z-index:auto}
 body>footer .footer-bottom a{color:#d6dde1}
 body>footer .footer-col a:hover{transform:none;text-decoration:underline}
+
+/* El contenido debe ser visible incluso antes de la animación o sin JavaScript. */
+.hero h1,.hero .hero-lead,.hero .btn,.page-hero h1,.page-hero p,.reveal,.reveal-left,.reveal-right{opacity:1;transform:none;animation:none}

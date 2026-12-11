@@ -19,3 +19,11 @@ body.home-premium .home-hero-image{background:#111315}
 body.home-premium .home-hero-secondary{color:#d1d8dc}
 body.home-premium .home-manifesto .section-title,body.home-premium .cluster-section h2,body.home-premium #origen h2,body.home-premium .biz-section h2{color:#eef0f1}
 body.home-premium .quote-block{background:#202529}
+
+/* Acabado final: superficies oscuras y lectura inmediata. */
+body.home-premium section.home-manifesto,body.home-premium section#origen,body.home-premium section.cluster-section,body.home-premium section.biz-section{background:#171a1d;color:#eef0f1}
+body.home-premium .home-manifesto p:not(.manifesto-note){color:#eef0f1}
+body.home-premium .home-hero .home-hero-copy h1,body.home-premium .home-hero .home-hero-copy .hero-lead,body.home-premium .home-hero .home-hero-copy .btn{opacity:1;transform:none;animation:none}
+body.home-premium .home-hero .home-hero-copy h1{color:#eef0f1}
+body.home-premium .home-hero .home-hero-copy .hero-lead{color:#c3ccd2}
+body.home-premium .home-rituals .section-title{color:#eef0f1}
