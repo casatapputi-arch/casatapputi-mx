@@ -12,9 +12,10 @@ jobs:
         run: |
           set -eu
           for i in 1 2 3 4 5 6; do
-            curl -fsSL --max-time 15 'https://casatapputi.com.mx/assets/css/main.v4.css' -o main.css
-            curl -fsSL --max-time 15 'https://casatapputi.com.mx/assets/css/home-premium.css?v=20261111_fotos' -o home.css
-            if grep -q 'Contraste de WhatsApp, incluso' main.css && grep -q 'Acabado final: superficies oscuras' home.css; then echo 'CSS_PUBLICO=ACTUALIZADO'; exit 0; fi
+            curl -sSL --max-time 15 'https://casatapputi.com.mx/assets/css/main.glaciar-20261211.css' -o main.css
+            curl -sSL --max-time 15 'https://casatapputi.com.mx/assets/css/home.glaciar-20261211.css' -o home.css
+            curl -sSL --max-time 15 'https://casatapputi.com.mx/' -o index.html
+            if grep -q 'main.glaciar-20261211.css' index.html && grep -q 'Contraste de WhatsApp, incluso' main.css && grep -q 'Acabado final: superficies oscuras' home.css; then echo 'CSS_PUBLICO=ACTUALIZADO'; exit 0; fi
             sleep 10
           done
           echo 'CSS_PUBLICO=PENDIENTE'; exit 1
