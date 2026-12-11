@@ -1,4 +1,4 @@
-name: Verificar origen y cache Casa Tapputi
+name: Confirmar diseno publico definitivo
 on:
   push:
     branches: [diagnostico/publicacion-talleres-2027]
@@ -8,22 +8,37 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Diagnostico HTTP sin credenciales
+      - run: npm install --no-save playwright
+      - name: Validar pagina publica en Chrome
         run: |
-          set -u
-          for round in 1 2 3; do
-            echo "RONDA=$round"
-            for endpoint in publico origen publico_nuevo origen_nuevo; do
-              args=()
-              if [[ "$endpoint" == origen* ]]; then args+=(--resolve casatapputi.com.mx:443:185.199.108.153); fi
-              url=https://casatapputi.com.mx/
-              if [[ "$endpoint" == *_nuevo ]]; then url=https://casatapputi.com.mx/assets/css/main.glaciar-20261211.css; fi
-              if curl -sSL --max-time 12 "${args[@]}" -D hdr -o body "$url"; then
-                echo "RESULTADO=$endpoint"
-                grep -Ei '^HTTP/|^age:|^cf-cache-status:|^last-modified:|^etag:' hdr || true
-                if grep -q 'main.glaciar-20261211.css' body; then echo HTML_NUEVO=SI; else echo HTML_NUEVO=NO; fi
-                if grep -q 'Contraste de WhatsApp, incluso' body; then echo CSS_NUEVO=SI; else echo CSS_NUEVO=NO; fi
-              fi
-            done
-            sleep 8
-          done
+          cat > verify.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+          const b=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+          const failures=[];
+          for(const route of ['/','/talleres/','/productos/','/eventos/','/productos/talabarteria/','/tienda/carrito.html','/nosotros/','/experiencias/','/servicios/','/productos/jabones/','/productos/paquete-3-talleres/','/productos/talabarteria/estilo-100-cocodrilo-gris/']){
+          for(const width of [390,1440]){
+          const p=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+          try{
+          const res=await p.goto('https://casatapputi.com.mx'+route,{waitUntil:'domcontentloaded',timeout:20000});
+          const d=await p.evaluate(()=>({styles:[...document.styleSheets].map(x=>x.href).filter(Boolean),nav:getComputedStyle(document.querySelector('body>nav')).backgroundColor,footer:getComputedStyle(document.querySelector('body>footer')).backgroundColor,width:document.documentElement.scrollWidth,viewport:innerWidth}));
+          assert.equal(res.status(),200);assert(d.styles.some(x=>x.includes('main.glaciar-20261211.css')));assert.equal(d.nav,'rgb(16, 18, 20)');assert.equal(d.footer,'rgb(16, 18, 20)');assert(d.width<=width+2);
+          if(route==='/'){assert(d.styles.some(x=>x.includes('home.glaciar-20261211.css')));assert.equal(await p.locator('#home-title').evaluate(e=>getComputedStyle(e).color),'rgb(238, 240, 241)');}
+          if(route==='/talleres/'){await p.locator('#c27-reservations[data-enhanced=true]').waitFor({state:'attached',timeout:5000});assert.equal(await p.locator('.c27-card').count(),8);assert.equal(await p.locator('.c27-session[data-course]').count(),47);assert.equal(await p.locator('#c27-reservations').evaluate(e=>e.open),false);}
+          if(route.includes('estilo-100'))assert.equal(await p.locator('.add-to-cart-wrapper .btn-wa-message').first().evaluate(e=>getComputedStyle(e).color),'rgb(16, 18, 20)');
+          console.log('PUBLICO_OK',route,width);
+          if(['/','/talleres/','/productos/'].includes(route)){await p.evaluate(async()=>{for(const im of document.images){im.loading='eager';try{await im.decode()}catch{}}await document.fonts.ready});await p.screenshot({path:(route==='/'?'inicio':route.split('/')[1])+'-'+width+'.jpg',type:'jpeg',quality:80,fullPage:true,animations:'disabled'});}
+          }catch(e){failures.push(route+' '+width+' '+e.message);}
+          await p.close();
+          }}
+          await b.close();console.log('FALLOS_PUBLICOS',JSON.stringify(failures));if(failures.length)process.exit(1);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node verify.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-publicas-definitivas
+          path: '*.jpg'
+          if-no-files-found: warn
