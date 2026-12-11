@@ -154,12 +154,12 @@
 /* Editorial glaciar: revisión integral, exclusivamente en talleres. */
 body.talleres-editorial-2027{--crema:#101214;--crema-2:#191b1e;--crema-3:#272b2e;--tinta:#f0f0ed;--tinta-suave:#b9c0c4;--oscuro:#0e1012;--oscuro-2:#1b1e21;--crema-texto:#f2f1ed;--miel:#b8c0c5;--miel-claro:#dbe1e3;--linea:rgba(208,216,221,.20);--linea-clara:rgba(208,216,221,.24);background:#101214;color:#eee; color-scheme:dark}
 body.talleres-editorial-2027 .topbar{background:#0b0d0f;color:#c6cbd0;border-bottom:1px solid #303438;font-size:.69rem;letter-spacing:.12em;padding:5px 12px}
-body.talleres-editorial-2027 nav,body.talleres-editorial-2027 footer,body.talleres-editorial-2027 .mobile-menu{background:#141719 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22360%22%3E%3Cfilter%20id%3D%22s%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.025%20.038%22%20numOctaves%3D%225%22%20seed%3D%2219%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%22linear%22%20slope%3D%22.24%22%2F%3E%3CfeFuncG%20type%3D%22linear%22%20slope%3D%22.25%22%2F%3E%3CfeFuncB%20type%3D%22linear%22%20slope%3D%22.26%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cpath%20d%3D%22M0%200h360v360H0z%22%20filter%3D%22url(%23s)%22%20opacity%3D%22.62%22%2F%3E%3C%2Fsvg%3E");color:#efefed;border-color:#3c4246}
+body.talleres-editorial-2027 nav,body.talleres-editorial-2027 footer,body.talleres-editorial-2027 .mobile-menu{background:#141719;color:#efefed;border-color:#3c4246}
 body.talleres-editorial-2027 .nav-links a,body.talleres-editorial-2027 .nav-logo .wordmark,body.talleres-editorial-2027 .mobile-menu a,body.talleres-editorial-2027 .nav-social a,body.talleres-editorial-2027 footer a,body.talleres-editorial-2027 footer h4,body.talleres-editorial-2027 footer p,body.talleres-editorial-2027 footer li,body.talleres-editorial-2027 .footer-bottom{color:#e4e7e8}
 body.talleres-editorial-2027 .nav-search-input{color:#e3e8ea;background:#1b1e20;border-color:#555b5f}
 body.talleres-editorial-2027 .nav-search-input::placeholder{color:#b8bec2}
 body.talleres-editorial-2027 .nav-links a[href="../talleres/"]{border-bottom:1px solid #e2e6e9;color:#fff}
-body.talleres-editorial-2027 .c27{--bg:#111315;--panel:#1b1e20;--line:#42484c;--text:#f4f2ee;--muted:#c6cbd0;background:#111315 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22360%22%3E%3Cfilter%20id%3D%22s%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.025%20.038%22%20numOctaves%3D%225%22%20seed%3D%2219%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%22linear%22%20slope%3D%22.24%22%2F%3E%3CfeFuncG%20type%3D%22linear%22%20slope%3D%22.25%22%2F%3E%3CfeFuncB%20type%3D%22linear%22%20slope%3D%22.26%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cpath%20d%3D%22M0%200h360v360H0z%22%20filter%3D%22url(%23s)%22%20opacity%3D%22.62%22%2F%3E%3C%2Fsvg%3E");color:var(--text)}
+body.talleres-editorial-2027 .c27{--bg:#111315;--panel:#1b1e20;--line:#42484c;--text:#f4f2ee;--muted:#c6cbd0;background:#111315;color:var(--text)}
 .c27 .c27-wrap{width:min(1320px,94%);margin-inline:auto}
 .c27 .c27-hero{min-height:0;height:clamp(300px,32vw,460px);padding:0;display:flex;align-items:center;background:#0c0e10;border-bottom:1px solid #53585b}
 .c27 .c27-hero-visual{width:72%;height:100%;position:absolute;inset:0 0 0 auto;z-index:-1}
@@ -202,6 +202,29 @@ body.talleres-editorial-2027 .c27{--bg:#111315;--panel:#1b1e20;--line:#42484c;--
 @media(max-width:900px){.c27 .c27-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.c27 .c27-price-grid,.c27 .c27-facts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 0}.c27 .c27-price-grid>div:nth-child(2),.c27 .c27-facts-grid>div:nth-child(2){border-right:0}}
 @media(max-width:560px){.c27 .c27-wrap{width:calc(100% - 28px)}.c27 .c27-hero{height:310px;align-items:flex-end;padding-bottom:1.55rem}.c27 .c27-hero-visual{width:100%;height:100%;position:absolute;inset:0;z-index:-1}.c27 .c27-hero-visual img{object-position:64% center}.c27 .c27-hero-visual::after{background:linear-gradient(0deg,#0c0e10 0%,rgba(12,14,16,.9) 26%,rgba(12,14,16,.2) 80%)}.c27 .c27-hero>.c27-wrap{padding:0 .35rem}.c27 .c27-hero h1{font-size:5.3rem}.c27 .c27-hero-label{font-size:1.1rem}.c27 .c27-intro{font-size:1.5rem}.c27 .c27-price-grid,.c27 .c27-facts-grid{padding:.9rem 0;gap:1rem 0}.c27 .c27-price-grid>div,.c27 .c27-facts-grid>div{padding:0 .65rem}.c27 .c27-price-grid strong{font-size:2.7rem}.c27 .c27-price-grid p{font-size:1.1rem}.c27 .c27-facts span,.c27 .c27-price-grid>div>span{font-size:.72rem}.c27 .c27-price-grid .c27-jump{font-size:.7rem;padding:.45rem}.c27 .c27-grid{gap:.65rem}.c27 .c27-card .c27-card-body,.c27 .c27-card#curso-jabones .c27-card-body{padding:.65rem}.c27 .c27-card h3,.c27 .c27-card#curso-jabones h3{font-size:1.3rem}.c27 .c27-card p{font-size:.73rem}.c27 .c27-card .c27-kicker{font-size:.57rem}.c27 .c27-card a{font-size:.72rem}.c27 .c27-gallery-title{font-size:1.45rem;letter-spacing:.12em;gap:.5rem}}
 @media(max-width:350px){.c27 .c27-grid{grid-template-columns:1fr}.c27 .c27-price-grid strong{font-size:2.3rem}}
+
+
+/* Acabado continuo mate: sin mosaicos ni ruido repetido. */
+body.talleres-editorial-2027 nav{background:#101214;border-bottom:1px solid #353a3e}
+body.talleres-editorial-2027 .mobile-menu{background:#141719}
+body.talleres-editorial-2027 .c27{background:linear-gradient(180deg,#131517 0%,#101214 75%,#111315 100%);background-repeat:no-repeat}
+body.talleres-editorial-2027 .c27-facts,body.talleres-editorial-2027 .c27-pricing{background:#191c1f}
+body.talleres-editorial-2027 footer{background:#101214;border-top:1px solid #353a3e;padding:36px 0 22px;color:#dce0e2}
+body.talleres-editorial-2027 footer .footer-inner{gap:24px}
+body.talleres-editorial-2027 footer .footer-brand .wordmark{font-size:1.35rem;color:#f0f0ee}
+body.talleres-editorial-2027 footer .footer-brand p,body.talleres-editorial-2027 footer .footer-col li{font-size:.83rem;line-height:1.6;color:#c1c6c9}
+body.talleres-editorial-2027 footer .footer-col h4{font-size:.68rem;letter-spacing:.13em;margin:0 0 .6rem}
+body.talleres-editorial-2027 footer .footer-bottom{margin-top:24px;padding-top:15px;padding-right:72px;font-size:.7rem;gap:.5rem;color:#b8bec2}
+@media(max-width:700px){
+body.talleres-editorial-2027 footer{padding:26px 0 24px}
+body.talleres-editorial-2027 footer .container{padding-inline:20px}
+body.talleres-editorial-2027 footer .footer-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px 16px}
+body.talleres-editorial-2027 footer .footer-brand{grid-column:1/-1}
+body.talleres-editorial-2027 footer .footer-brand p{max-width:100%;margin-top:.45rem}
+body.talleres-editorial-2027 footer .footer-col li{margin-bottom:.4rem;overflow-wrap:break-word}
+body.talleres-editorial-2027 footer .footer-bottom{display:block;margin-top:18px;padding-top:12px;padding-right:58px}
+body.talleres-editorial-2027 footer .footer-bottom span{display:block;margin-bottom:.4rem}
+}
 
 </style>
 </head>
