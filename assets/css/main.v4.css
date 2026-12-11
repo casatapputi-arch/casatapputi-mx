@@ -137,3 +137,6 @@ body>footer .footer-col a:hover{transform:none;text-decoration:underline}
 
 /* El contenido debe ser visible incluso antes de la animación o sin JavaScript. */
 .hero h1,.hero .hero-lead,.hero .btn,.page-hero h1,.page-hero p,.reveal,.reveal-left,.reveal-right{opacity:1;transform:none;animation:none}
+
+/* Contraste de WhatsApp, incluso en fichas con color en línea. */
+a.btn-wa-message,a.btn-wa-checkout,a.btn-wa-message:hover,a.btn-wa-checkout:hover{color:#101214!important}
