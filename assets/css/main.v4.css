@@ -122,6 +122,15 @@ body>footer .footer-bottom{margin-top:24px;padding-top:15px;padding-right:72px;f
 .btn-add-cart,.marquee-add,.cart-count{color:#101214!important}
 .btn-continue-shopping:hover{color:#101214}
 .prod-variant-radio{background:#22272a;color:#eef0f1}
-input:not([type=checkbox]):not([type=radio]):not([type=range]):not(.nav-search-input),select,textarea{color:#eef0f1}
 .form-group input,.form-group select,.form-group textarea{background:#1c2023;color:#eef0f1}
 @media(max-width:700px){body>footer{padding:26px 0 24px}body>footer .container{padding-inline:20px}body>footer .footer-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px 16px}body>footer .footer-brand{grid-column:1/-1}body>footer .footer-brand p{max-width:100%;margin-top:.45rem}body>footer .footer-col li{margin-bottom:.4rem;overflow-wrap:break-word}body>footer .footer-bottom{display:block;margin-top:18px;padding-top:12px;padding-right:58px}body>footer .footer-bottom span{display:block;margin-bottom:.4rem}}
+
+/* Segunda revisión: contraste de controles y superficies, sin afectar sus acciones. */
+body{accent-color:#aeb8be}
+body>nav .cart-count{color:#101214!important}
+.btn-wa-checkout,.btn-wa-message{color:#101214}
+.btn-wa-checkout:hover,.btn-wa-message:hover{color:#101214}
+.prod-variant-radio{background:#22272a;color:#eef0f1}
+.prod-breadcrumb{position:relative;top:auto;z-index:auto}
+body>footer .footer-bottom a{color:#d6dde1}
+body>footer .footer-col a:hover{transform:none;text-decoration:underline}

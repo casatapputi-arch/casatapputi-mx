@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Instalar navegador de pruebas
-        run: npm install --no-save playwright
+        run: npm install --no-save playwright axe-core
       - name: Revisar navegacion, diseno y compras sin transacciones
         run: |
           python3 -m http.server 8765 > /tmp/casa-preview.log 2>&1 &
@@ -19,19 +19,23 @@ jobs:
           const assert=require('node:assert/strict');
           (async()=>{
           const b=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
-          const routes=[['inicio','/'],['talleres','/talleres/'],['productos','/productos/'],['eventos','/eventos/'],['talabarteria','/productos/talabarteria/'],['carrito','/tienda/carrito.html'],['nosotros','/nosotros/'],['experiencias','/experiencias/'],['servicios','/servicios/']];
+          const routes=[['inicio','/'],['talleres','/talleres/'],['productos','/productos/'],['eventos','/eventos/'],['talabarteria','/productos/talabarteria/'],['carrito','/tienda/carrito.html'],['nosotros','/nosotros/'],['experiencias','/experiencias/'],['servicios','/servicios/'],['jabones','/productos/jabones/'],['paquete','/productos/paquete-3-talleres/'],['calzado','/productos/talabarteria/estilo-100-cocodrilo-gris/']];
           const failures=[];
           for(const [name,route] of routes){for(const w of [390,1440]){
           const p=await b.newPage({viewport:{width:w,height:900},deviceScaleFactor:1});
           await p.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8765')?r.continue():r.abort());
           try{
           const res=await p.goto('http://127.0.0.1:8765'+route,{waitUntil:'domcontentloaded'});
-          await p.evaluate(async()=>{await document.fonts.ready;});
+          await p.evaluate(async()=>{for(const im of document.images){im.loading='eager';try{await im.decode()}catch{}}await document.fonts.ready;});
           const d=await p.evaluate(()=>({body:getComputedStyle(document.body).backgroundColor,nav:document.querySelector('body>nav')?getComputedStyle(document.querySelector('body>nav')).backgroundColor:null,footer:document.querySelector('body>footer')?getComputedStyle(document.querySelector('body>footer')).backgroundColor:null,width:document.documentElement.scrollWidth,viewport:innerWidth,broken:[...document.images].filter(x=>x.complete&&x.naturalWidth===0).map(x=>x.getAttribute('src')).slice(0,6)}));
           console.log(name,w,res.status(),JSON.stringify(d));
-          assert.equal(res.status(),200);assert(d.width<=w+2,'desbordamiento horizontal');assert.equal(d.body,'rgb(17, 19, 21)');
+          assert.equal(res.status(),200);assert(d.width<=w+2,'desbordamiento horizontal');assert(['rgb(17, 19, 21)','rgb(16, 18, 20)'].includes(d.body),'fondo carbón');assert.equal(d.nav,'rgb(16, 18, 20)');assert.equal(d.footer,'rgb(16, 18, 20)');
           if(name==='talleres'){assert.equal(await p.locator('.c27-card').count(),8);assert.equal(await p.locator('.c27-session[data-course]').count(),47);assert.equal(await p.locator('#c27-reservations').evaluate(e=>e.open),false);}
           await p.screenshot({path:name+'-'+w+'.png',fullPage:true});
+          await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+          const axe=await p.evaluate(async()=>{const r=await axe.run({runOnly:{type:'rule',values:['color-contrast']}});return r.violations.map(v=>({id:v.id,nodes:v.nodes.slice(0,12).map(n=>({target:n.target,summary:n.failureSummary}))}));});
+          console.log('CONTRASTE',name,w,JSON.stringify(axe));
+          if(name==='talleres'){await p.locator('#curso-jabones [data-select-course]').click();assert.equal(await p.locator('#c27-course').inputValue(),'jabones');assert.equal(await p.locator('.c27-session[data-course]:visible').count(),1);}
           }catch(e){failures.push(name+' '+w+' '+e.message)}
           await p.close();
           }}

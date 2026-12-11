@@ -15,3 +15,7 @@ body.home-premium .mobile-menu{background:#16191c}
 body.home-premium .mobile-menu a{color:#eef0f1}
 body.home-premium .home-manifesto::after{background:#79858d}
 body.home-premium .home-hero-image{background:#111315}
+
+body.home-premium .home-hero-secondary{color:#d1d8dc}
+body.home-premium .home-manifesto .section-title,body.home-premium .cluster-section h2,body.home-premium #origen h2,body.home-premium .biz-section h2{color:#eef0f1}
+body.home-premium .quote-block{background:#202529}
