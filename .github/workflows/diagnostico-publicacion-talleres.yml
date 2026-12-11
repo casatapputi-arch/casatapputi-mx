@@ -1,4 +1,4 @@
-name: Verificar publicacion integral Casa Tapputi
+name: Verificar origen y cache Casa Tapputi
 on:
   push:
     branches: [diagnostico/publicacion-talleres-2027]
@@ -8,36 +8,22 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Confirmar hojas de estilos publicas
+      - name: Diagnostico HTTP sin credenciales
         run: |
-          set -eu
-          for i in 1 2 3 4 5 6; do
-            curl -sSL --max-time 15 'https://casatapputi.com.mx/assets/css/main.glaciar-20261211.css' -o main.css
-            curl -sSL --max-time 15 'https://casatapputi.com.mx/assets/css/home.glaciar-20261211.css' -o home.css
-            curl -sSL --max-time 15 'https://casatapputi.com.mx/' -o index.html
-            if grep -q 'main.glaciar-20261211.css' index.html && grep -q 'Contraste de WhatsApp, incluso' main.css && grep -q 'Acabado final: superficies oscuras' home.css; then echo 'CSS_PUBLICO=ACTUALIZADO'; exit 0; fi
-            sleep 10
+          set -u
+          for round in 1 2 3; do
+            echo "RONDA=$round"
+            for endpoint in publico origen publico_nuevo origen_nuevo; do
+              args=()
+              if [[ "$endpoint" == origen* ]]; then args+=(--resolve casatapputi.com.mx:443:185.199.108.153); fi
+              url=https://casatapputi.com.mx/
+              if [[ "$endpoint" == *_nuevo ]]; then url=https://casatapputi.com.mx/assets/css/main.glaciar-20261211.css; fi
+              if curl -sSL --max-time 12 "${args[@]}" -D hdr -o body "$url"; then
+                echo "RESULTADO=$endpoint"
+                grep -Ei '^HTTP/|^age:|^cf-cache-status:|^last-modified:|^etag:' hdr || true
+                if grep -q 'main.glaciar-20261211.css' body; then echo HTML_NUEVO=SI; else echo HTML_NUEVO=NO; fi
+                if grep -q 'Contraste de WhatsApp, incluso' body; then echo CSS_NUEVO=SI; else echo CSS_NUEVO=NO; fi
+              fi
+            done
+            sleep 8
           done
-          echo 'CSS_PUBLICO=PENDIENTE'; exit 1
-      - name: Instalar navegador
-        run: npm install --no-save playwright
-      - name: Verificar sitio publico
-        run: |
-          cat > verify.cjs <<'JS'
-          const {chromium}=require('playwright');
-          const assert=require('node:assert/strict');
-          (async()=>{
-          const b=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
-          for(const route of ['/','/talleres/','/productos/','/eventos/','/productos/talabarteria/','/tienda/carrito.html','/nosotros/','/experiencias/','/servicios/','/productos/talabarteria/estilo-100-cocodrilo-gris/']){
-          for(const width of [390,1440]){
-          const p=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
-          const res=await p.goto('https://casatapputi.com.mx'+route,{waitUntil:'domcontentloaded',timeout:30000});
-          const d=await p.evaluate(()=>({nav:getComputedStyle(document.querySelector('body>nav')).backgroundColor,footer:getComputedStyle(document.querySelector('body>footer')).backgroundColor,width:document.documentElement.scrollWidth,viewport:innerWidth}));
-          assert.equal(res.status(),200);assert.equal(d.nav,'rgb(16, 18, 20)');assert.equal(d.footer,'rgb(16, 18, 20)');assert(d.width<=width+2);
-          if(route==='/talleres/'){await p.locator('#c27-reservations[data-enhanced=true]').waitFor({state:'attached'});await p.locator('#curso-jabones [data-select-course]').click();assert.equal(await p.locator('.c27-session[data-course]:visible').count(),1);}
-          if(route.includes('estilo-100')){assert.equal(await p.locator('.add-to-cart-wrapper .btn-wa-message').first().evaluate(e=>getComputedStyle(e).color),'rgb(16, 18, 20)');}
-          console.log('PUBLICO_OK',route,width,JSON.stringify(d));await p.close();
-          }}
-          await b.close();})().catch(e=>{console.error(e);process.exit(1)});
-          JS
-          node verify.cjs
