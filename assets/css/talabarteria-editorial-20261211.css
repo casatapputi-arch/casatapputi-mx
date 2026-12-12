@@ -1,0 +1,39 @@
+/* Show the complete portrait card; do not crop product text or soles. */
+.prod-hero.talabarteria-editorial-hero {
+  background: linear-gradient(110deg,#303437 0%,#191c1e 53%,#101214 100%);
+}
+.talabarteria-ficha,
+.shop-card img.talabarteria-ficha,
+.prod-img-wrap img.talabarteria-ficha {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:4 / 5;
+  object-fit:contain;
+  opacity:1;
+  background:#141618;
+}
+.talabarteria-original {
+  margin-top:0.9rem;
+  color:#e7e8e6;
+}
+.talabarteria-original summary {
+  cursor:pointer;
+  padding:0.6rem 0.25rem;
+  text-decoration:underline;
+  text-underline-offset:0.22rem;
+}
+.talabarteria-original img {
+  display:block;
+  width:100%;
+  height:auto;
+  margin-top:0.5rem;
+  object-fit:contain;
+  opacity:1;
+}
+.specimen-media img[src*="/talabarteria/ficha-"],
+.specimen-card img[src*="/talabarteria/ficha-"] {
+  object-fit:contain !important;
+  object-position:center !important;
+  background:#141618;
+}
