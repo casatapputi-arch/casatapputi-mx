@@ -34,6 +34,21 @@
   plausible.init()
 </script>
   <link rel="stylesheet" href="../assets/css/talabarteria-editorial-20261211.css" />
+  <style>
+    .page-hero-productos::after { content: none; }
+    .page-hero-productos > .container {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 4rem);
+      padding-block: clamp(1.5rem, 3vw, 3rem);
+    }
+    .page-hero-productos > .container > img { width: 100%; height: auto; }
+    @media (max-width: 700px) {
+      .page-hero-productos > .container { grid-template-columns: 1fr; }
+      .page-hero-productos > .container > img { width: min(100%, 26rem); justify-self: center; }
+    }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -77,12 +92,15 @@
 </div>
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
 
-<header class="page-hero" style="background-image:url('../assets/images/honey-hero.webp')">
+<header class="page-hero page-hero-productos">
   <div class="container">
+    <div class="page-hero-productos-copy">
     <nav class="prod-breadcrumb" aria-label="Breadcrumb"><a href="../">Inicio</a> <span class="breadcrumb-sep">›</span> <span aria-current="page">Productos</span></nav>
     <p class="eyebrow">Catálogo 2026</p>
     <h1>Productos</h1>
     <p>Elaborados artesanalmente en el taller de herbolaria de Huerto Roma Verde.</p>
+    </div>
+    <img src="../assets/images/productos-portada-miel-casa-tapputi-20261212.webp?v=6097c03943f4" alt="Tres frascos de esencia en diagonal sobre piedra volcánica" width="999" height="1250" fetchpriority="high" decoding="async">
   </div>
 </header>
 
