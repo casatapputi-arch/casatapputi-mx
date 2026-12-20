@@ -16,7 +16,7 @@
   <!-- Open Graph -->
   <meta property="og:title" content="Óleo para Masaje — Casa Tapputi">
   <meta property="og:description" content="Óleo para masaje con base de aceites vegetales y esencias de Casa Tapputi.">
-  <meta property="og:image" content="https://casatapputi.com.mx/assets/images/oleo-masaje-35ml-editorial-casa-tapputi.webp">
+  <meta property="og:image" content="https://casatapputi.com.mx/assets/images/oleo-masaje-35ml-mortero-casa-tapputi.webp">
   <meta property="og:url" content="https://casatapputi.com.mx/productos/oleo-masaje/">
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="Casa Tapputi">
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Óleo para Masaje — Casa Tapputi">
   <meta name="twitter:description" content="Óleo para masaje con base de aceites vegetales y esencias de Casa Tapputi.">
-  <meta name="twitter:image" content="https://casatapputi.com.mx/assets/images/oleo-masaje-35ml-editorial-casa-tapputi.webp">
+  <meta name="twitter:image" content="https://casatapputi.com.mx/assets/images/oleo-masaje-35ml-mortero-casa-tapputi.webp">
   <!-- Plausible Analytics -->
   <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://plausible.io/js/pa-KVB5ye4NhSFIsTbFNkW0V.js"></script>
@@ -46,7 +46,12 @@
 .oleo-consulta strong,.oleo-consulta span{display:block}
 .oleo-consulta a{color:#e8d4ae;text-decoration:underline;text-underline-offset:.25em}
 @media(max-width:600px){.wa-float{display:none!important}.prod-layout{grid-template-columns:minmax(0,1fr)}}
-.oleo-fotos{align-self:start;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.5rem,1.7vw,1.25rem)}
+.oleo-fotos{align-self:start;min-width:0;display:grid;gap:.75rem}
+.oleo-fotos figure[hidden],.oleo-fotos .oleo-selector[hidden]{display:none!important}
+.oleo-selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.oleo-selector button{font:inherit;padding:.68rem .3rem;min-height:44px;background:#181c1b;color:#e2dfd7;border:1px solid #535c55;cursor:pointer}
+.oleo-selector button[aria-pressed=true]{background:#cad1cc;color:#191d1b;border-color:#cad1cc}
+.oleo-selector button:focus-visible{outline:2px solid #d9bf96;outline-offset:3px}
 .oleo-fotos figure{min-width:0;align-self:start}
 .oleo-fotos img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain!important;object-position:center}
 .oleo-fotos figcaption{text-align:center;font-size:.92rem}
@@ -106,12 +111,16 @@
   <div class="container">
     <div class="prod-layout">
       <div class="oleo-fotos" aria-label="Fotos de las presentaciones">
-      <figure class="prod-img-wrap oleo-image">
-        <img src="../../assets/images/oleo-masaje-35ml-editorial-casa-tapputi.webp" alt="Tres frascos de Óleo para Masaje de 35 ml con tapas doradas, sobre acero" decoding="async" />
+      <div class="oleo-selector" role="group" aria-label="Seleccionar foto por tamaño" hidden>
+        <button type="button" data-oleo="35" aria-controls="foto-oleo-35" aria-pressed="true">Ver 35 ml</button>
+        <button type="button" data-oleo="125" aria-controls="foto-oleo-125" aria-pressed="false">Ver 125 ml</button>
+      </div>
+      <figure id="foto-oleo-35" class="prod-img-wrap oleo-image">
+        <img src="../../assets/images/oleo-masaje-35ml-mortero-casa-tapputi.webp" alt="Tres frascos de Óleo para Masaje de 35 ml con tapas doradas, sobre acero junto a un mortero de latón" decoding="async" />
         <figcaption>35 ml</figcaption>
       </figure>
-      <figure class="prod-img-wrap oleo-image">
-        <img src="../../assets/images/oleo-masaje-125ml-editorial-casa-tapputi.webp" alt="Frasco de Óleo para Masaje de 125 ml con tapón de corcho, sobre bandeja de acero" decoding="async" />
+      <figure id="foto-oleo-125" class="prod-img-wrap oleo-image">
+        <img src="../../assets/images/oleo-masaje-125ml-editorial-casa-tapputi.webp" alt="Frasco de Óleo para Masaje de 125 ml con tapón de corcho sobre bandeja de acero y lino oscuro" decoding="async" />
         <figcaption>125 ml</figcaption>
       </figure>
     </div>
@@ -221,6 +230,23 @@
 </section>
 
 </main>
+<script>
+(function(){
+  const gallery=document.querySelector('.oleo-fotos');
+  const controls=gallery.querySelector('.oleo-selector');
+  const buttons=Array.from(controls.querySelectorAll('button'));
+  function show(size){
+    buttons.forEach(button=>{
+      const active=button.dataset.oleo===size;
+      button.setAttribute('aria-pressed',String(active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden=!active;
+    });
+  }
+  buttons.forEach(button=>button.addEventListener('click',()=>show(button.dataset.oleo)));
+  show('35');
+  controls.hidden=false;
+})();
+</script>
 <footer>
   <div class="container">
     <div class="footer-inner">
@@ -269,7 +295,7 @@ function addCurrentProduct(){
     name:'Óleo para Masaje',
     price:150,
     priceLabel:'$150 MXN',
-    image:'../../assets/images/oleo-masaje-35ml-editorial-casa-tapputi.webp',
+    image:'../../assets/images/oleo-masaje-35ml-mortero-casa-tapputi.webp',
     quantity:Math.max(1,parseInt(document.getElementById("productQty").value)||1)
   });
 }
@@ -287,7 +313,7 @@ function addCurrentProduct(){
   "@type": "Product",
   "name": "Óleo para Masaje",
   "description": "Óleo para masaje con base de aceites vegetales y esencias de Casa Tapputi.",
-  "image": "https://casatapputi.com.mx/assets/images/oleo-masaje-35ml-editorial-casa-tapputi.webp",
+  "image": "https://casatapputi.com.mx/assets/images/oleo-masaje-35ml-mortero-casa-tapputi.webp",
   "url": "https://casatapputi.com.mx/productos/oleo-masaje/",
   "brand": {
     "@type": "Brand",
