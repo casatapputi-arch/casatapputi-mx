@@ -531,6 +531,7 @@ dialog small {color:var(--pearl);font-size:.8125rem}
   })
   input.addEventListener('input',render)
   input.addEventListener('keydown',event=>{
+    if (event.key === 'Escape') { event.preventDefault(); finder.close(); return }
     const first = list.querySelector('a')
     if(event.key === 'Enter' && !event.isComposing && first) {
       event.preventDefault()
