@@ -33,6 +33,27 @@
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script>
+<style>
+.prod-hero{background:#111416!important;padding:clamp(1.6rem,5vw,4.25rem) 0 1.6rem!important;text-align:left!important;min-height:0!important}
+.prod-hero .container{padding-block:0!important}
+.prod-hero::after{display:none}
+.prod-hero .prod-breadcrumb{justify-content:flex-start;margin-bottom:1.35rem}
+.prod-title{color:#f2eee4;line-height:1.03;font-size:clamp(3rem,8vw,6.4rem)}
+.prod-subtitle{color:#c0c2bb}
+.prod-section{padding-block:clamp(1.6rem,4vw,4rem)!important}
+.prod-layout{align-items:start;gap:clamp(1.4rem,5vw,5rem)}
+figure.prod-img-wrap{margin:0;background:#16191a;border:1px solid #373b3a}
+.prod-img-wrap img{height:auto!important;max-height:none!important;object-fit:contain!important}
+.prod-img-wrap figcaption{padding:.65rem 1rem;color:#c3c5bf;font-size:.81rem}
+.prod-info-title{margin:0 0 .4rem;font-size:clamp(1.9rem,3vw,3.2rem);line-height:1.05;color:#f2eee4}
+.prod-variant-radios{margin-block:1.35rem}
+.prod-variant-content{border-radius:0!important}
+.prod-price-box{background:#191c1d!important}
+.prod-add-btn{color:#141716!important;background:#e1ddd0!important;border-color:#e1ddd0!important}
+.wa-float{background:#242928!important;border:1px solid #626862!important;box-shadow:none!important}
+.honey-profile p:not(.eyebrow){max-width:38rem;color:#c8cac2}
+@media(max-width:600px){.wa-float{display:none!important}.prod-hero .prod-subtitle{font-size:.94rem}.prod-layout{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -75,10 +96,11 @@
   </div>
 
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+<main id="main-content">
 <header class="prod-hero">
   <div class="container">
     <nav class="prod-breadcrumb" aria-label="Breadcrumb"><a href="../../">Inicio</a> <span class="breadcrumb-sep">›</span> <a href="../../productos/">Productos</a> <span class="breadcrumb-sep">›</span> <span aria-current="page">Esencia de Miel</span></nav>
-    <main id="main-content">
+
 <p class="prod-eyebrow">Esencias</p>
     <h1 class="prod-title">Esencia de Miel</h1>
     <p class="prod-subtitle">Destilación alámbica de floración natural · Néctar aromático de la colmena</p>
@@ -88,15 +110,12 @@
 <section class="prod-section">
   <div class="container">
     <div class="prod-layout">
-      <div class="prod-img-wrap">
-        <img src="../../assets/images/esencia-de-miel-casa-tapputi-20261212.webp?v=bbbc5370899e" alt="Frasco de Esencia de Miel sobre piedra volcánica" loading="lazy" />
-      </div>
+      <figure class="prod-img-wrap">
+        <img src="../../assets/images/esencia-de-miel-casa-tapputi-20261212.webp?v=bbbc5370899e" alt="Frasco de Esencia de Miel sobre piedra volcánica" fetchpriority="high" />
+        <figcaption>Imagen de la colección · El envase varía según la presentación.</figcaption>
+      </figure>
       <div class="prod-info">
-        <p class="eyebrow">Colección Esencias</p>
-        <h2 class="prod-info-title">Esencia de Miel</h2>
-        <p class="prod-subtitle">Destilación alámbica de floración natural</p>
-        
-        <p class="eyebrow" style="margin-bottom:.6rem">Elige tu presentación</p>
+        <h2 class="prod-info-title">Elige tu presentación</h2><p class="prod-subtitle">Notas florales y el aroma cálido de la miel.</p>
         <div class="prod-variant-radios">
           <label class="prod-variant-radio">
             <input type="radio" name="presSelect" value="1 ml" data-price="100" data-variant-id="variant_01KY8YPYFRVB5281NN2MXG7SX8" checked onchange="updateProductPrice()">
@@ -126,39 +145,23 @@
             <input type="number" id="productQty" value="1" min="1" aria-label="Cantidad"/>
             <button type="button" aria-label="Sumar cantidad" onclick="incrementQty()">+</button>
           </div>
-          <button class="btn btn-add-cart prod-add-btn" data-product-id="esencia-miel" onclick="addCurrentProduct()">🛒 Agregar al carrito</button>
+          <button class="btn btn-add-cart prod-add-btn" data-product-id="esencia-miel" onclick="addCurrentProduct()">Agregar al carrito</button>
         </div>
         <p class="prod-meta-note">Elaborado artesanalmente en Huerto Roma Verde. Envíos a toda CDMX.</p>
         
         <hr class="prod-divider" />
         <div class="prod-desc">
-        <p>Destilada por alambique de floración natural, esta esencia pura se activa al contacto con la piel y despliega sus capas en el tiempo. Su acción sutil favorece la producción de dopamina y oxitocina, acompañando la jornada como un ritual silencioso.</p>
-        <p>Es una danza simbiótica entre flores y resinas. Cada gota es un instante donde el cuerpo responde y el efecto se siente de inmediato.</p>
+          <p>Esencia de perfil floral, con el dulzor característico de la miel. Destilada por alambique a partir de floración natural.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
-<section class="prod-section prod-section-dark">
+<section class="prod-section prod-section-dark honey-profile">
   <div class="container">
-    <p class="eyebrow">Cómo integrarlo a tu día</p>
-    <h2 class="section-title">Tres formas de uso</h2>
-    <div class="prod-howto-grid">
-      <div class="prod-howto reveal"><span class="prod-howto-num">1</span><h3>Aplicación corporal</h3><p>Una o dos gotas en sienes, detrás de las orejas o en el pulso. Frotar suavemente para que el calor de la piel active la esencia.</p></div>
-      <div class="prod-howto reveal"><span class="prod-howto-num">2</span><h3>Difusor de vela</h3><p>Añade 4-5 gotas en agua para armonizar tu recámara o estudio con el dulce aroma floral de la miel.</p></div>
-      <div class="prod-howto reveal"><span class="prod-howto-num">3</span><h3>Masaje ritual</h3><p>Combinado con óleo base, transforma un masaje cotidiano en un cuidado profundo para cuerpo y emociones.</p></div>
-    </div>
-  </div>
-</section>
-<section class="prod-section">
-  <div class="container">
-    <p class="eyebrow">Por qué la elegimos</p>
-    <h2 class="section-title">Beneficios principales</h2>
-    <div class="prod-benefits">
-      <div class="prod-benefit reveal"><span class="prod-benefit-icon">🌼</span><h3>Dopamina natural</h3><p>Al inhalar o aplicar, el cerebro experimenta una estimulación suave que eleva el estado de ánimo de forma natural.</p></div>
-      <div class="prod-benefit reveal"><span class="prod-benefit-icon">🌙</span><h3>Relajación profunda</h3><p>Ideal para combatir el estrés acumulado al final del día gracias a sus notas cálidas y envolventes.</p></div>
-      <div class="prod-benefit reveal"><span class="prod-benefit-icon">✨</span><h3>Concentración consciente</h3><p>Ayuda a centrar la mente, optimizando la atención en actividades que requieren presencia y reflexión.</p></div>
-    </div>
+    <p class="eyebrow">Perfumería botánica</p>
+    <h2 class="section-title">El aroma de la miel</h2>
+    <p>Un perfil floral y dulce, destilado por alambique. Para elegir una presentación o consultar cómo usarla, escríbenos.</p>
   </div>
 </section>
 <section class="prod-section prod-section-dark">
@@ -178,7 +181,7 @@
               <input type="number" class="catalog-qty" value="1" min="1" aria-label="Cantidad" readonly>
               <button type="button" aria-label="Sumar" onclick="stepperChange(this,1)">+</button>
             </div>
-            <button class="btn btn-add-cart shop-cta" data-product-id="perfume-solido" onclick="addToCart(getProductData(this))">🛒 Agregar</button>
+            <button class="btn btn-add-cart shop-cta" data-product-id="perfume-solido" onclick="addToCart(getProductData(this))">Agregar</button>
           </div>
         </div>
       </article>
@@ -194,7 +197,7 @@
               <input type="number" class="catalog-qty" value="1" min="1" aria-label="Cantidad" readonly>
               <button type="button" aria-label="Sumar" onclick="stepperChange(this,1)">+</button>
             </div>
-            <button class="btn btn-add-cart shop-cta" data-product-id="lagrimas-rosas" onclick="addToCart(getProductData(this))">🛒 Agregar</button>
+            <button class="btn btn-add-cart shop-cta" data-product-id="lagrimas-rosas" onclick="addToCart(getProductData(this))">Agregar</button>
           </div>
         </div>
       </article>
@@ -210,26 +213,11 @@
               <input type="number" class="catalog-qty" value="1" min="1" aria-label="Cantidad" readonly>
               <button type="button" aria-label="Sumar" onclick="stepperChange(this,1)">+</button>
             </div>
-            <button class="btn btn-add-cart shop-cta" data-product-id="oleo-masaje" onclick="addToCart(getProductData(this))">🛒 Agregar</button>
+            <button class="btn btn-add-cart shop-cta" data-product-id="oleo-masaje" onclick="addToCart(getProductData(this))">Agregar</button>
           </div>
         </div>
       </article>
-      <article class="shop-card" data-product-id="perfume-solido" data-product-name="Perfume Sólido" data-product-price="220" data-product-price-label="$220 MXN" data-product-image="../../assets/images/perfume-solido-casa-tapputi-20261212.webp?v=00fa2751ca6d">
-        <a href="../perfume-solido/"><img src="../../assets/images/perfume-solido-casa-tapputi-20261212.webp?v=00fa2751ca6d" alt="Perfume Sólido" loading="lazy"></a>
-        <div class="shop-body">
-          <h3><a href="../perfume-solido/">Perfume Sólido</a></h3>
-          <p class="shop-desc">Cera de abeja y aceites botánicos.</p>
-          <span class="shop-price">$220 MXN</span>
-          <div class="catalog-cart-row">
-            <div class="qty-stepper qty-stepper-sm">
-              <button type="button" aria-label="Restar" onclick="stepperChange(this,-1)">−</button>
-              <input type="number" class="catalog-qty" value="1" min="1" aria-label="Cantidad" readonly>
-              <button type="button" aria-label="Sumar" onclick="stepperChange(this,1)">+</button>
-            </div>
-            <button class="btn btn-add-cart shop-cta" data-product-id="perfume-solido" onclick="addToCart(getProductData(this))">🛒 Agregar</button>
-          </div>
-        </div>
-      </article>
+
     </div>
   </div>
 </section>
@@ -287,6 +275,7 @@ function updateProductPrice(){
   const pres=document.querySelector('input[name="presSelect"]:checked');
   const price=parseInt(pres.dataset.price);
   document.getElementById('displayPrice').textContent='$'+price.toLocaleString('es-MX')+' MXN';
+  document.querySelector('.prod-price-present').textContent=pres.value;
   if(window._productTotalRefresh)window._productTotalRefresh();
 }
 updateProductPrice();
