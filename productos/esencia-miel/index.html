@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Esencia de Miel — Casa Tapputi</title>
-  <meta name="description" content="Extraída por alambique de floración natural. Favorece dopamina y oxitocina; promueve relajación y concentración." />
+  <meta name="description" content="Esencia de miel de Casa Tapputi, de aroma cálido y notas florales." />
   <link rel="stylesheet" href="../../assets/css/main.glaciar-20261211.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://casatapputi.com.mx/productos/esencia-miel/">
   <!-- Open Graph -->
   <meta property="og:title" content="Esencia de Miel — Casa Tapputi">
-  <meta property="og:description" content="Extraída por alambique de floración natural. Favorece dopamina y oxitocina; promueve relajación y concentración.">
+  <meta property="og:description" content="Esencia de miel de Casa Tapputi, de aroma cálido y notas florales.">
   <meta property="og:image" content="https://casatapputi.com.mx/assets/images/esencia-de-miel-casa-tapputi-20261212.webp?v=bbbc5370899e">
   <meta property="og:url" content="https://casatapputi.com.mx/productos/esencia-miel/">
   <meta property="og:type" content="product">
@@ -24,7 +24,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Esencia de Miel — Casa Tapputi">
-  <meta name="twitter:description" content="Extraída por alambique de floración natural. Favorece dopamina y oxitocina; promueve relajación y concentración.">
+  <meta name="twitter:description" content="Esencia de miel de Casa Tapputi, de aroma cálido y notas florales.">
   <meta name="twitter:image" content="https://casatapputi.com.mx/assets/images/esencia-de-miel-casa-tapputi-20261212.webp?v=bbbc5370899e">
   <!-- Plausible Analytics -->
   <!-- Privacy-friendly analytics by Plausible -->
@@ -43,7 +43,7 @@
 .prod-section{padding-block:clamp(1.6rem,4vw,4rem)!important}
 .prod-layout{align-items:start;gap:clamp(1.4rem,5vw,5rem)}
 figure.prod-img-wrap{margin:0;background:#16191a;border:1px solid #373b3a}
-.prod-img-wrap img{height:auto!important;max-height:none!important;object-fit:contain!important}
+.prod-img-wrap img{display:block;width:100%;height:auto!important;aspect-ratio:4/5;max-height:none!important;object-fit:contain!important}
 .prod-img-wrap figcaption{padding:.65rem 1rem;color:#c3c5bf;font-size:.81rem}
 .prod-info-title{margin:0 0 .4rem;font-size:clamp(1.9rem,3vw,3.2rem);line-height:1.05;color:#f2eee4}
 .prod-variant-radios{margin-block:1.35rem}
@@ -111,8 +111,8 @@ figure.prod-img-wrap{margin:0;background:#16191a;border:1px solid #373b3a}
   <div class="container">
     <div class="prod-layout">
       <figure class="prod-img-wrap">
-        <img src="../../assets/images/esencia-de-miel-casa-tapputi-20261212.webp?v=bbbc5370899e" alt="Frasco de Esencia de Miel sobre piedra volcánica" fetchpriority="high" />
-        <figcaption>Imagen de la colección · El envase varía según la presentación.</figcaption>
+        <img src="../../assets/images/esencia-de-miel-casa-tapputi-20261212.webp?v=bbbc5370899e" alt="Frasco de Esencia de Miel sobre piedra volcánica" id="mielVariantImage" fetchpriority="high" decoding="async" />
+        <figcaption id="mielVariantCaption" aria-live="polite">Imagen de la colección. No corresponde a una presentación específica.</figcaption>
       </figure>
       <div class="prod-info">
         <h2 class="prod-info-title">Elige tu presentación</h2><p class="prod-subtitle">Notas florales y el aroma cálido de la miel.</p>
@@ -271,11 +271,29 @@ figure.prod-img-wrap{margin:0;background:#16191a;border:1px solid #373b3a}
 <script>
 function incrementQty(){const i=document.getElementById('productQty');i.value=parseInt(i.value)+1;}
 function decrementQty(){const i=document.getElementById('productQty');if(parseInt(i.value)>1)i.value=parseInt(i.value)-1;}
+const mielCollection = {
+  src:'../../assets/images/esencia-de-miel-casa-tapputi-20261212.webp?v=bbbc5370899e',
+  alt:'Frasco de Esencia de Miel sobre piedra volcánica',
+  caption:'Imagen de la colección. No corresponde a una presentación específica.'
+};
+const mielPhotos = {
+  '4 ml':{src:'../../assets/images/esencia-miel-4ml-tapputi.webp',alt:'Vial de Esencia de Miel de 4 ml sobre acero'},
+  '8 ml':{src:'../../assets/images/esencia-miel-8ml-tapputi.webp',alt:'Frasco cuadrado de Esencia de Miel de 8 ml sobre pizarra negra'},
+  '15 ml':{src:'../../assets/images/esencia-miel-15ml-tapputi.webp',alt:'Frasco esférico de Esencia de Miel de 15 ml en una mesa de destilación'}
+};
+function updateMielPhoto(size){
+  const photo=mielPhotos[size]||mielCollection;
+  const img=document.getElementById('mielVariantImage');
+  if(img.getAttribute('src')!==photo.src)img.src=photo.src;
+  img.alt=photo.alt;
+  document.getElementById('mielVariantCaption').textContent=photo.caption||('Esencia de Miel · '+size);
+}
 function updateProductPrice(){
   const pres=document.querySelector('input[name="presSelect"]:checked');
   const price=parseInt(pres.dataset.price);
   document.getElementById('displayPrice').textContent='$'+price.toLocaleString('es-MX')+' MXN';
   document.querySelector('.prod-price-present').textContent=pres.value;
+  updateMielPhoto(pres.value);
   if(window._productTotalRefresh)window._productTotalRefresh();
 }
 updateProductPrice();
@@ -290,7 +308,7 @@ function addCurrentProduct(){
     name:'Esencia de Miel '+size,
     price:price,
     priceLabel:'$'+price.toLocaleString('es-MX')+' MXN',
-    image:'../../assets/images/esencia-de-miel-casa-tapputi-20261212.webp?v=bbbc5370899e',
+    image:(mielPhotos[size]||mielCollection).src,
     quantity:Math.max(1,parseInt(document.getElementById("productQty").value)||1)
   });
 }
@@ -307,7 +325,7 @@ function addCurrentProduct(){
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Esencia de Miel",
-  "description": "Extraída por alambique de floración natural. Favorece dopamina y oxitocina; promueve relajación y concentración.",
+  "description": "Esencia de miel de Casa Tapputi, de aroma cálido y notas florales.",
   "image": "https://casatapputi.com.mx/assets/images/esencia-de-miel-casa-tapputi-20261212.webp?v=bbbc5370899e",
   "url": "https://casatapputi.com.mx/productos/esencia-miel/",
   "brand": {
