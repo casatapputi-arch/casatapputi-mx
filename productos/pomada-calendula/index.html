@@ -33,8 +33,14 @@
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script>
+<style>
+.calendula-page [hidden]{display:none!important}
+.calendula-page .wa-float{background:#30383e;color:#f2f3f4;border:1px solid #87939d;box-shadow:none;animation:none}
+.calendula-page .btn-wa-message{background:#262d32;color:#f2f3f4!important;border:1px solid #8c969f;box-shadow:none}
+.calendula-page .wa-float:hover,.calendula-page .btn-wa-message:hover{background:#3e4a53;box-shadow:none}
+</style>
 </head>
-<body>
+<body class="calendula-page">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
 <div class="topbar">Llevando la salud natural a tu hogar</div>
@@ -92,24 +98,28 @@
       </div>
       <div class="prod-info">
         <p class="eyebrow">Colección Facial</p>
-        <h1>Pomada de Caléndula</h1>
+        <h2 class="prod-info-title">Pomada de Caléndula</h2>
         <p class="prod-subtitle">Cuidado natural de la piel con cera de abeja y caléndula</p>
-        <p class="eyebrow" style="margin-bottom:.6rem">Presentaciones</p>
-        <div class="prod-variants">
-          <span class="prod-variant">30 gr <strong>$100 MXN</strong></span> <span class="prod-variant">50 gr <strong>$150 MXN</strong></span>
-        </div>
+        <label class="eyebrow" style="display:block;margin-bottom:.6rem" for="calendula-tamano">Presentación</label>
+        <select id="calendula-tamano" class="prod-aroma-select">
+          <option value="30">30 g · $100 MXN</option>
+          <option value="50">50 g · $150 MXN</option>
+        </select>
         <div class="prod-price-box">
           <div class="prod-price-label">Precio</div>
-          <div class="prod-price" >desde $100 MXN</div>
-          <div class="prod-price-present">30 gr / 50 gr</div>
+          <div class="prod-price" id="calendula-precio" aria-live="polite">$100 MXN</div>
+          <div class="prod-price-present" id="calendula-gramos">30 g</div>
         </div>
-        <div class="add-to-cart-wrapper">
+        <div class="add-to-cart-wrapper" id="calendula-carrito">
           <div class="qty-stepper">
             <button type="button" aria-label="Restar cantidad" onclick="decrementQty()">−</button>
             <input type="number" id="productQty" value="1" min="1" aria-label="Cantidad"/>
             <button type="button" aria-label="Sumar cantidad" onclick="incrementQty()">+</button>
           </div>
           <button class="btn btn-add-cart prod-add-btn" data-product-id="pomada-calendula" onclick="addCurrentProduct()">🛒 Agregar al carrito</button>
+        </div>
+        <div id="calendula-whatsapp" hidden>
+          <a class="btn btn-add-cart" href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20quiero%20pedir%20la%20Pomada%20de%20Cal%C3%A9ndula%20de%2050%20g%20por%20%24150%20MXN." target="_blank" rel="noopener">Pedir 50 g por WhatsApp</a>
         </div>
         <p class="prod-meta-note">Caléndula cultivada en Huerto Roma Verde.</p>
         <hr class="prod-divider" />
@@ -196,22 +206,7 @@
           </div>
         </div>
       </article>
-      <article class="shop-card" data-product-id="agua-rosas" data-product-name="Agua de Rosas" data-product-price="150" data-product-price-label="$150 MXN" data-product-image="../../assets/images/agua-de-rosas-casa-tapputi-20261212.webp?v=76d1c4855f09">
-        <a href="../agua-rosas/"><img src="../../assets/images/agua-de-rosas-casa-tapputi-20261212.webp?v=76d1c4855f09" alt="Agua de Rosas" loading="lazy"></a>
-        <div class="shop-body">
-          <h3><a href="../agua-rosas/">Agua de Rosas</a></h3>
-          <p class="shop-desc">Tónico de pétalos frescos.</p>
-          <span class="shop-price">$150 MXN</span>
-          <div class="catalog-cart-row">
-            <div class="qty-stepper qty-stepper-sm">
-              <button type="button" aria-label="Restar" onclick="stepperChange(this,-1)">−</button>
-              <input type="number" class="catalog-qty" value="1" min="1" aria-label="Cantidad" readonly>
-              <button type="button" aria-label="Sumar" onclick="stepperChange(this,1)">+</button>
-            </div>
-            <button class="btn btn-add-cart shop-cta" data-product-id="agua-rosas" onclick="addToCart(getProductData(this))">🛒 Agregar</button>
-          </div>
-        </div>
-      </article>
+      
     </div>
   </div>
 </section>
@@ -267,16 +262,27 @@
 <script>
 function incrementQty(){const i=document.getElementById('productQty');i.value=parseInt(i.value)+1;}
 function decrementQty(){const i=document.getElementById('productQty');if(parseInt(i.value)>1)i.value=parseInt(i.value)-1;}
+const presentacionesCal={"30": {"price": 100, "id": "variant_01KXKRE4Y7BRJ43SP68NJCQP2A"}, "50": {"price": 150, "id": ""}};
+const selectorCal=document.getElementById('calendula-tamano');
+selectorCal.addEventListener('change',()=>{
+ const g=selectorCal.value,p=presentacionesCal[g];
+ document.getElementById('calendula-precio').textContent='$'+p.price+' MXN';
+ document.getElementById('calendula-gramos').textContent=g+' g';
+ document.getElementById('calendula-carrito').hidden=!p.id;
+ const wa=document.getElementById('calendula-whatsapp');
+ if(wa)wa.hidden=Boolean(p.id);
+});
 function addCurrentProduct(){
-  addToCart({
-    id:'pomada-calendula',
-    variantId:'variant_01KXKRE4Y7BRJ43SP68NJCQP2A',
-    name:'Pomada de Caléndula',
-    price:100,
-    priceLabel:'desde $100 MXN',
-    image:'../../assets/images/pomada-calendula-casa-tapputi-20261212.webp?v=148874aef180',
-    quantity:Math.max(1,parseInt(document.getElementById("productQty").value)||1)
-  });
+ const g=selectorCal.value,p=presentacionesCal[g];
+ if(!p.id)return;
+ addToCart({
+  id:'pomada-calendula-'+g,
+  variantId:p.id,
+  name:'Pomada de Caléndula ('+g+' g)',
+  price:p.price,priceLabel:'$'+p.price+' MXN',
+  image:'../../assets/images/pomada-calendula-casa-tapputi-20261212.webp?v=148874aef180',
+  quantity:Math.max(1,parseInt(document.getElementById('productQty').value)||1)
+ });
 }
 </script>
 
