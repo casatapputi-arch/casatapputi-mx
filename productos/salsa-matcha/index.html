@@ -33,8 +33,15 @@
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script>
+<style>
+.ficha-salsas .wa-float{background:#30383e;color:#f2f3f4;border:1px solid #87939d;box-shadow:none;animation:none}
+.ficha-salsas .btn-wa-message{background:#262d32;color:#f2f3f4!important;border:1px solid #8c969f;box-shadow:none}
+.ficha-salsas .wa-float:hover,.ficha-salsas .btn-wa-message:hover{background:#3e4a53;box-shadow:none}
+.salsa-selector{display:grid;gap:.35rem;margin:.6rem 0 1rem}
+.salsa-selector select{max-width:100%;width:fit-content;padding:.55rem .8rem;background:#262d32;color:#f2f3f4;border:1px solid #87939d;border-radius:.35rem;font:inherit}
+</style>
 </head>
-<body>
+<body class="ficha-salsas">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
 <div class="topbar">Llevando la salud natural a tu hogar</div>
@@ -105,13 +112,23 @@
           <div class="prod-price" >$200 MXN</div>
           <div class="prod-price-present">200 ml — 4 variedades disponibles</div>
         </div>
+        <div class="salsa-selector">
+          <label for="salsa-variedad">Elige tu variedad</label>
+          <select id="salsa-variedad" required>
+            <option value="">Selecciona una variedad</option>
+            <option value="variant_01KXKRE53AJPQJX7GQVZ7SDYVG">Chapulines</option>
+            <option value="variant_01KXKRE53A5BJJN6CDNH74X5C7">Frutos Rojos</option>
+            <option value="variant_01KXKRE53C1SMFYX52484PN3M4">Ajo</option>
+            <option value="variant_01KXKRE53CCNPKASP19MGW4CBC">Habanero</option>
+          </select>
+        </div>
         <div class="add-to-cart-wrapper">
           <div class="qty-stepper">
             <button type="button" aria-label="Restar cantidad" onclick="decrementQty()">−</button>
             <input type="number" id="productQty" value="1" min="1" aria-label="Cantidad"/>
             <button type="button" aria-label="Sumar cantidad" onclick="incrementQty()">+</button>
           </div>
-          <button class="btn btn-add-cart prod-add-btn" data-product-id="salsa-matcha" onclick="addCurrentProduct()">🛒 Agregar al carrito</button>
+          <button class="btn btn-add-cart prod-add-btn" data-product-id="salsa-matcha" onclick="addCurrentProduct()" id="salsa-agregar" disabled>🛒 Agregar al carrito</button>
         </div>
         <p class="prod-meta-note">Chiles secos de Milpa Alta. Elaboración en molcajete tradicional.</p>
         
@@ -132,6 +149,7 @@
       <div class="prod-howto reveal"><span class="prod-howto-num">1</span><h3>Chapulines</h3><p>La más atrevida. Chapulines tostados con chile guajillo y ajo. Umami profundo para tacos, quesadillas y huevos.</p></div>
       <div class="prod-howto reveal"><span class="prod-howto-num">2</span><h3>Frutos Rojos</h3><p>La más sorprendente. Zarzamora y frambuesa con chile de árbol. Dulce, ácida y picosita. Perfecta para carnes blancas.</p></div>
       <div class="prod-howto reveal"><span class="prod-howto-num">3</span><h3>Ajo</h3><p>La clásica. Ajo confitado con chile cascabel. Suave pero presente. La favorita para botanear con totopos.</p></div>
+      <div class="prod-howto reveal"><span class="prod-howto-num">4</span><h3>Habanero</h3><p>Variedad tropical.</p></div>
     </div>
   </div>
 </section>
@@ -254,11 +272,19 @@
 <script>
 function incrementQty(){const i=document.getElementById('productQty');i.value=parseInt(i.value)+1;}
 function decrementQty(){const i=document.getElementById('productQty');if(parseInt(i.value)>1)i.value=parseInt(i.value)-1;}
+const salsaVariedad=document.getElementById('salsa-variedad');
+const salsaAgregar=document.getElementById('salsa-agregar');
+function syncSalsa(){salsaAgregar.disabled=!salsaVariedad.value;}
+salsaVariedad.addEventListener('change',syncSalsa);
+window.addEventListener('pageshow',syncSalsa);
+syncSalsa();
 function addCurrentProduct(){
+  if(!salsaVariedad.value)return;
+  const variedad=salsaVariedad.options[salsaVariedad.selectedIndex];
   addToCart({
     id:'salsa-matcha',
-    variantId:'variant_01KXKRE5AJPQJX7GQVZ7SDYVG',
-    name:'Salsas Matcha',
+    variantId:variedad.value,
+    name:'Salsas Matcha · '+variedad.textContent,
     price:200,
     priceLabel:'$200 MXN / pz',
     image:'../../assets/images/salsas-macha-casa-tapputi-20261212.webp?v=b9df33db2390',
