@@ -21,11 +21,11 @@
       border-radius: 12px; padding: 32px 28px; margin-bottom: 28px;
     }
     .auth-header { text-align: center; margin-bottom: 24px; }
-    .auth-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--miel); margin-bottom: 8px; }
+    .auth-header h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color:#e2e7ea; margin-bottom:8px; }
     .auth-header p { font-size: .95rem; color: var(--tinta-suave); }
     
     .auth-methods {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px;
     }
     .auth-box {
       background: rgba(0,0,0,.2); border: 1px solid rgba(239,230,214,.1);
@@ -45,12 +45,12 @@
     .btn-auth {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       width: 100%; padding: 12px; border-radius: 6px; font-weight: 500; font-size: .95rem;
-      cursor: pointer; border: 1px solid var(--miel); background: rgba(212,175,55,.15);
+      cursor: pointer; border:1px solid #8c969f; background:#262d32;
       color: var(--tinta); transition: all .2s; font-family: inherit; margin-top: 6px;
     }
-    .btn-auth:hover { background: rgba(212,175,55,.28); border-color: var(--miel); }
+    .btn-auth:hover { background:#3e4a53; border-color:#aab5bd; }
     .btn-google {
-      background: #ffffff; color: #333333; border: 1px solid #cccccc;
+      background:#c4cdd4;color:#171b1f;border:1px solid #c4cdd4;
     }
     .btn-google:hover { background: #f5f5f5; color: #000000; }
     
@@ -79,6 +79,7 @@
       .auth-card { padding: 20px 16px; }
       .ticket-item { flex-direction: column; align-items: flex-start; }
     }
+      .btn-auth:focus-visible,.form-control:focus-visible{outline:2px solid #d4dce2;outline-offset:3px}
   </style>
 </head>
 <body>
@@ -113,8 +114,8 @@
 
 <main id="main-content" class="auth-container">
   <div class="auth-header">
-    <p class="eyebrow">Gestión de Accesos</p>
-    <h2>Mis Boletos y Comprobantes</h2>
+    <p class="eyebrow">Talleres Casa Tapputi</p>
+    <h1>Mis boletos y comprobantes</h1>
     <p>Consulta tus comprobantes digitales para los talleres de Casa Tapputi o inicia sesión para asociarlos a tu cuenta.</p>
   </div>
 
@@ -122,27 +123,27 @@
 
   <!-- SECCIÓN DE INICIO DE SESIÓN -->
   <div class="auth-card" id="authBox">
-    <h3 style="font-family:'Cormorant Garamond', serif; font-size:1.6rem; color:var(--miel); margin-top:0;">Acceso a tu Cuenta</h3>
-    <p style="font-size:.9rem; color:var(--tinta-suave); margin-bottom:20px;">Puedes consultar tus comprobantes comprados como invitado o asociarlos mediante tu correo institucional/personal.</p>
+    <h3 style="font-family:'Cormorant Garamond', serif; font-size:1.6rem; color:var(--miel); margin-top:0;">Entra a tu cuenta</h3>
+    <p style="font-size:.9rem; color:var(--tinta-suave); margin-bottom:20px;">Para asociar tus boletos con una cuenta, usa el correo con el que hiciste la compra.</p>
     
     <div class="auth-methods">
       <!-- Opción 1: Enlace Mágico por Correo -->
       <div class="auth-box">
-        <h3>Enlace Mágico por Correo</h3>
+        <h3>Entrar por correo</h3>
         <p style="font-size:.82rem; color:var(--tinta-suave); margin-bottom:12px;">Recibe un enlace directo sin necesidad de recordar contraseña.</p>
         <form id="magicLinkForm" onsubmit="handleMagicLink(event)">
           <div class="form-group">
             <label for="magicEmail">Correo Electrónico</label>
             <input type="email" id="magicEmail" class="form-control" placeholder="tu@correo.com" required />
           </div>
-          <button type="submit" class="btn-auth">Enviar Enlace</button>
+          <button type="submit" class="btn-auth">Recibir enlace</button>
         </form>
       </div>
 
       <!-- Opción 2: Google SSO -->
       <div class="auth-box">
-        <h3>Google SSO</h3>
-        <p style="font-size:.82rem; color:var(--tinta-suave); margin-bottom:16px;">Acceso rápido con tu cuenta institucional o personal de Google.</p>
+        <h3>Entrar con Google</h3>
+        <p style="font-size:.82rem; color:var(--tinta-suave); margin-bottom:16px;">Usa tu cuenta de Google para iniciar sesión.</p>
         <button onclick="handleGoogleLogin()" class="btn-auth btn-google">
           <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3h3.88c2.27-2.09 3.665-5.17 3.665-9.12z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.09C3.25 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.62H1.26C.46 8.23 0 10.06 0 12s.46 3.77 1.26 5.38l4.02-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.7 1.26 6.62l4.02 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>
           Continuar con Google
