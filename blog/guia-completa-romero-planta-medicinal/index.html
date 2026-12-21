@@ -6,9 +6,6 @@
   <title>Guía Completa del Romero: Propiedades, Usos y Preparaciones — Casa Tapputi</title>
   <meta name="description" content="Guía completa del romero (Rosmarinus officinalis): propiedades medicinales, usos tradicionales, cómo preparar aceite, tintura y bálsamo. Respaldo científico y experiencia artesanal en Huerto Roma Verde." />
   <link rel="stylesheet" href="../../assets/css/main.glaciar-20261211.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../../assets/images/aceites.webp">
 
   <link rel="canonical" href="https://casatapputi.com.mx/blog/guia-completa-romero-planta-medicinal/">
@@ -38,55 +35,64 @@
 .blog-casa .wa-float{background:#30383e;color:#f2f3f4;border:1px solid #87939d;box-shadow:none;animation:none}
 .blog-casa .wa-float:hover{background:#3e4a53;box-shadow:none}
 </style>
+  <link rel="stylesheet" href="/assets/css/casa-20261220.css">
 </head>
 <body class="blog-casa">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-<div class="topbar">Llevando la salud natural a tu hogar</div>
-
-<nav>
+<nav class="casa-nav" aria-label="Principal">
   <div class="nav-inner">
-    <a href="../../" class="nav-logo"><img src="../../assets/images/casa-tapputi-logo.webp" alt="Casa Tapputi" /><span class="wordmark">CASA TAPPUTI</span></a>
+    <button type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h14"/></svg></button>
+    <a href="/" class="nav-logo"><img src="/assets/images/inicio-2027-0b6375b2f66d86.png" width="2109" height="370" alt="Casa Tapputi"></a>
     <ul class="nav-links">
-      <li><a href="../../productos/">Productos</a></li>
+      <li><a href="/productos/">Productos</a></li>
+      <li><a href="/talleres/">Talleres</a></li>
       <li><a href="/productos/talabarteria/">Talabartería</a></li>
-      <li><a href="../../eventos/">Eventos</a></li>
-      <li><a href="../../talleres/">Talleres</a></li>
-      </ul>
-    <div class="nav-search-bar" id="openSpotlightBtn" role="button" tabindex="0" aria-label="Abrir buscador Spotlight">
-        <input type="text" class="nav-search-input" placeholder="Buscar en la botica..." readonly tabindex="-1" />
+      <li><a href="/eventos/">Eventos</a></li>
+      <li><a href="/nosotros/">La casa</a></li>
+      <li class="casa-cuenta"><a href="/mis-boletos.html" aria-label="Mi cuenta y mis boletos" title="Mis boletos">Mis boletos</a><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></li>
+    </ul>
+    <div class="casa-tools">
+      <button type="button" id="openSpotlightBtn" aria-label="Buscar en Casa Tapputi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg></button>
+      <a href="/tienda/carrito.html" class="cart-icon" aria-label="Carrito de compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.75h15l1 13.5h-17z"/><path d="M8 10V6.5a4 4 0 0 1 8 0V10"/></svg><span class="cart-count" aria-live="polite" style="display:none">0</span></a>
     </div>
-    <a href="../../tienda/carrito.html" class="cart-icon" aria-label="Carrito de compras">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      <span class="cart-count" style="display:none">0</span>
-    </a>
-    <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú"><span></span><span></span><span></span></button>
-  </div></nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="../../productos/" onclick="toggleMenu()">Productos</a>
-  <a href="/productos/talabarteria/" onclick="toggleMenu()">Talabartería</a>
-  <a href="../../eventos/" onclick="toggleMenu()">Eventos</a>
-  <a href="../../talleres/" onclick="toggleMenu()">Talleres</a>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú de Casa Tapputi" inert>
+  <button type="button" class="cerrar-menu" aria-label="Cerrar menú" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14 M19 5 5 19"/></svg></button>
+  <a href="/productos/">Productos</a>
+    <a href="/talleres/">Talleres</a>
+    <a href="/productos/talabarteria/">Talabartería</a>
+    <a href="/eventos/">Eventos</a>
+    <a href="/nosotros/">La casa</a>
+    <a href="/experiencias/">Experiencias</a>
+    <a href="/servicios/">Marca privada</a>
+    <a href="/blog/">Blog</a>
+    <a href="/mis-boletos.html">Mis boletos</a>
+    <a href="https://wa.me/525563707034" rel="noopener" target="_blank">WhatsApp de la casa</a>
 </div>
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+
 <main id="main-content">
 <article class="blog-article">
-  <nav aria-label="Breadcrumb" style="font-size:.82rem;margin-bottom:2rem;color:var(--tinta-suave)">
+  <nav aria-label="Ruta de navegación" style="font-size:.82rem;margin-bottom:2rem;color:var(--tinta-suave)">
     <a href="../../">Inicio</a> › <a href="../">Blog</a> › <span aria-current="page">Guía del Romero</span>
   </nav>
 
   <p class="blog-byline">Herbolaria Mexicana Aplicada · 19 de julio, 2026</p>
-  <h1>Guía Completa del Romero: Propiedades, Usos y Preparaciones</h1>
+  <h1>Guía del romero</h1>
+  <details class="guia-indice"><summary>En esta guía</summary><ol><li><a href="#tema-1">¿Qué es el romero?</a></li><li><a href="#tema-2">Propiedades medicinales del romero</a></li><li><a href="#tema-3">Cómo usar el romero: 4 preparaciones esenciales</a></li><li><a href="#tema-4">Quimiotipos del romero: ¿cuál usar?</a></li><li><a href="#tema-5">Preguntas frecuentes sobre el romero</a></li></ol></details>
   <p class="lead" style="font-size:1.22rem;color:var(--tinta-suave);margin-bottom:2rem">El romero es mucho más que una hierba aromática para cocinar. Es una de las plantas medicinales más potentes del Mediterráneo: mejora la memoria, activa la circulación, alivia dolores musculares y es uno de los antioxidantes naturales más estudiados. Esta guía reúne todo lo que necesitas saber.</p>
 
-  <img src="../../assets/images/casa-tapputi-logo.webp" alt="Romero - Rosmarinus officinalis - Casa Tapputi" class="article-hero-img" loading="lazy">
+  <img src="../../assets/images/inicio-2027-ceac9c526a7f65.webp" alt="Manos deshojando romero sobre un mortero de piedra" class="article-hero-img" loading="lazy">
 
-  <h2>¿Qué es el romero?</h2>
+  <h2 id="tema-1">¿Qué es el romero?</h2>
   <p>El romero (<em>Rosmarinus officinalis</em> L.) es un arbusto perenne de la familia Lamiaceae, nativo de la región mediterránea pero ampliamente cultivado en México. Su nombre en latín significa "rocío del mar" (<em>ros marinus</em>), una alusión poética a su capacidad de crecer en acantilados costeros sin más agua que la brisa marina.</p>
   <p>En la herbolaria mexicana, el romero fue una de las primeras plantas europeas en integrarse al repertorio local tras la Colonia. Hoy se encuentra en mercados, tianguis y jardines de todo el país. En Huerto Roma Verde lo cultivamos a pleno sol, en suelo bien drenado, y lo cosechamos para nuestras preparaciones artesanales.</p>
   <blockquote>"El romero es la planta de la memoria, la circulación y el vigor. Los antiguos griegos se coronaban con romero antes de los exámenes. La ciencia moderna les ha dado la razón: el 1,8-cineol del romero mejora el rendimiento cognitivo en pruebas controladas."</blockquote>
 
-  <h2>Propiedades medicinales del romero</h2>
+  <h2 id="tema-2">Propiedades medicinales del romero</h2>
   <p>El romero tiene uno de los perfiles fitoquímicos más diversos y mejor estudiados de toda la herbolaria. Estos son sus efectos mejor documentados:</p>
 
   <h3>1. Estimulante cognitivo y neuroprotector</h3>
@@ -104,7 +110,7 @@
   <h3>5. Antimicrobiano</h3>
   <p>Los aceites esenciales de romero muestran actividad antibacteriana contra gram-positivos como <em>Staphylococcus aureus</em> y <em>Bacillus subtilis</em>, así como actividad antifúngica moderada. Esta propiedad lo hace útil como ingrediente en sprays desinfectantes herbales y en conservación de preparaciones.</p>
 
-  <h2>Cómo usar el romero: 4 preparaciones esenciales</h2>
+  <h2 id="tema-3">Cómo usar el romero: 4 preparaciones esenciales</h2>
 
   <h3>1. Aceite de romero (macerado)</h3>
   <p>La forma más versátil. Las hojas de romero ligeramente marchitadas (para reducir el contenido de agua y prevenir moho) se maceran en aceite de oliva virgen extra durante 3-4 semanas. El aceite extrae los compuestos liposolubles: ácido carnósico, carnosol, 1,8-cineol y alcanfor.</p>
@@ -123,7 +129,7 @@
   <p>El romero macerado en alcohol de 70° produce una tintura con propiedades antisépticas. Combinado con tomillo y lavanda, se obtiene un spray dérmico de amplio espectro antimicrobiano.</p>
   <p><strong>Usos:</strong> desinfección de manos, limpieza de heridas menores, spray refrescante para pies.</p>
 
-  <h2>Quimiotipos del romero: ¿cuál usar?</h2>
+  <h2 id="tema-4">Quimiotipos del romero: ¿cuál usar?</h2>
   <p>Una particularidad del romero es que su composición química varía significativamente según la región de cultivo. Existen tres quimiotipos principales:</p>
   <ul>
     <li><strong>Quimiotipo cineol (1,8-cineol):</strong> el más común en México. Expectorante, estimulante cognitivo, antiséptico respiratorio. Es el más versátil y el que recomendamos para uso general.</li>
@@ -132,7 +138,7 @@
   </ul>
   <p>Para la mayoría de las preparaciones caseras, el quimiotipo cineol —que es el que se encuentra en la mayoría de los romeros cultivados en México— funciona perfectamente.</p>
 
-  <h2>Preguntas frecuentes sobre el romero</h2>
+  <h2 id="tema-5">Preguntas frecuentes sobre el romero</h2>
   <div class="faq-section">
     <details>
       <summary>¿El romero tiene contraindicaciones?</summary>
@@ -157,11 +163,10 @@
   </div>
 
   <div class="blog-cta-box">
-    <h2>🌿 Aprende a preparar tus propios bálsamos con romero</h2>
-    <p>En nuestro taller presencial de Bálsamo Reparador Herbal en Huerto Roma Verde, aprendes a formular bálsamos con romero, lavanda y otras plantas medicinales. Te llevas tu producto a casa.</p>
-    <p><strong>$500 MXN</strong> · Sábado 10 de octubre · 11:30 a.m. – 2:30 p.m.</p>
-    <a href="../../talleres/" class="btn btn-light plausible-event-name=Clic+Taller+Balsamo+Blog+Romero">Ver taller</a>
-    <p style="margin-top:1rem;font-size:.88rem">¿Prefieres productos ya elaborados? Conoce nuestro <a href="../../productos/oleo-masaje/" style="color:var(--miel-claro);text-decoration:underline">Óleo de Masaje</a> con romero y árnica, o escríbenos por <a href="https://wa.me/525563707034" style="color:var(--miel-claro);text-decoration:underline">WhatsApp</a>.</p>
+    <h2>Aprende a preparar un bálsamo herbal</h2>
+    <p>El taller de Bálsamo Herbal se imparte en Huerto Roma Verde. Consulta las próximas fechas, el precio y las opciones para apartar tu lugar.</p>
+    <a href="../../talleres/" class="btn btn-light plausible-event-name=Clic+Taller+Balsamo+Blog+Romero">Consultar el calendario de talleres</a>
+    <p style="margin-top:1rem;font-size:.88rem">¿Prefieres productos ya elaborados? Conoce nuestro <a href="../../productos/oleo-masaje/" style="color:var(--miel-claro);text-decoration:underline">Óleo para Masaje</a> con aroma a romero, o escríbenos por <a href="https://wa.me/525563707034" style="color:var(--miel-claro);text-decoration:underline">WhatsApp</a>.</p>
   </div>
 
   <div class="references">
@@ -179,20 +184,40 @@
 </article>
 </main>
 
-<footer>
+<footer class="casa-pie">
   <div class="container">
     <div class="footer-inner">
-      <div class="footer-brand"><span class="wordmark">CASA TAPPUTI</span><p>Taller de herbolaria<br>Conservando las fórmulas de Tapputi, la primera química y perfumista de la historia.</p></div>
-      <div class="footer-col"><h4>Explorar</h4><ul><li><a href="../../productos/">Productos</a></li><li><a href="../../experiencias/">Experiencias</a></li><li><a href="../../servicios/">Servicios</a></li><li><a href="../../talleres/">Talleres</a></li></ul></div>
-      <div class="footer-col"><h4>Contacto</h4><ul><li>Lunes – Domingo · 10am – 6pm</li><li>Jalapa 234, Roma Sur, CDMX</li><li><a href="tel:+525563707034">55-6370-7034</a></li></ul></div>
+      <a href="/" class="marca-pie"><img src="/assets/images/inicio-2027-0b6375b2f66d86.png" width="2109" height="370" alt="Casa Tapputi"></a>
+      <div class="footer-col">
+        <h4>Visítanos</h4>
+        <p>Huerto Roma Verde<br>Jalapa 234, Roma Sur<br>Ciudad de México</p>
+        <p>Lunes a domingo · 10 a 18 h</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/525563707034" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="tel:+525563707034">55 6370 7034</a></li>
+          <li><a href="https://www.instagram.com/casatapputi/" rel="noopener" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="/experiencias/">Experiencias</a></li>
+          <li><a href="/servicios/">Marca privada y servicios</a></li>
+          <li><a href="/blog/">Blog de herbolaria</a></li>
+          <li><a href="/sitemap.html">Mapa del sitio</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-bottom"><span>© 2026 Casa Tapputi</span><span>Llevando la salud natural a tu hogar.</span></div>
+    <div class="footer-bottom">© 2026 Casa Tapputi · Ciudad de México</div>
   </div>
 </footer>
 
-<script src="../../assets/js/main.js"></script>
-<script src="../../assets/js/catalog.js?v=20261106b"></script>
-<script src="../../assets/js/cart-fixed.js?v=20261104a"></script>
+<script src="../../assets/js/main.js?v=20261220-casa7"></script>
+<script src="../../assets/js/catalog.js?v=20261220-casa7"></script>
+<script src="../../assets/js/cart-fixed.js?v=20261220-casa7"></script>
 
 
 
@@ -209,7 +234,7 @@
   "description": "Guía completa del romero (Rosmarinus officinalis): propiedades medicinales, usos tradicionales, cómo preparar aceite, tintura y bálsamo. Respaldo científico y experiencia artesanal en Huerto Roma Verde.",
   "image": "https://casatapputi.com.mx/assets/images/aceites.webp",
   "datePublished": "2026-07-19T12:00:00-06:00",
-  "dateModified": "2026-07-19T12:00:00-06:00",
+  "dateModified": "2026-12-21",
   "author": {
     "@type": "Organization",
     "name": "Casa Tapputi",
@@ -221,7 +246,7 @@
     "url": "https://casatapputi.com.mx",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://casatapputi.com.mx/assets/images/casa-tapputi-logo.webp"
+      "url": "https://casatapputi.com.mx/assets/images/inicio-2027-ceac9c526a7f65.webp"
     }
   },
   "mainEntityOfPage": {
@@ -258,6 +283,6 @@
   ]
 }
 </script>
-<script src="../../assets/js/search.js?v=20260906a" defer></script>
+<script src="../../assets/js/search.js?v=20261220-casa7" defer></script>
 </body>
 </html>

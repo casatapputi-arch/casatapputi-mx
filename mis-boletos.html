@@ -6,9 +6,6 @@
   <title>Mis Boletos y Comprobantes — Casa Tapputi</title>
   <meta name="description" content="Consulta, administra y reclama tus comprobantes digitales de talleres en Casa Tapputi." />
   <link rel="stylesheet" href="assets/css/main.glaciar-20261211.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/images/casa-tapputi-logo.webp">
   <script async src="https://plausible.io/js/pa-KVB5ye4NhSFIsTbFNkW0V.js"></script>
   <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
@@ -81,45 +78,51 @@
     }
       .btn-auth:focus-visible,.form-control:focus-visible{outline:2px solid #d4dce2;outline-offset:3px}
   </style>
+  <link rel="stylesheet" href="/assets/css/casa-20261220.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-<div class="topbar">🎟️ Mis Comprobantes Digitales — Casa Tapputi</div>
-
-<!-- NAV -->
-<nav>
+<nav class="casa-nav" aria-label="Principal">
   <div class="nav-inner">
-    <a href="./" class="nav-logo">
-      <img src="assets/images/casa-tapputi-logo.webp" alt="Casa Tapputi" loading="lazy" />
-      <span class="wordmark">CASA TAPPUTI</span>
-    </a>
+    <button type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h14"/></svg></button>
+    <a href="/" class="nav-logo"><img src="/assets/images/inicio-2027-0b6375b2f66d86.png" width="2109" height="370" alt="Casa Tapputi"></a>
     <ul class="nav-links">
-      <li><a href="productos/">Productos</a></li>
+      <li><a href="/productos/">Productos</a></li>
+      <li><a href="/talleres/">Talleres</a></li>
       <li><a href="/productos/talabarteria/">Talabartería</a></li>
-      <li><a href="eventos/">Eventos</a></li>
-      <li><a href="talleres/">Talleres</a></li>
-      <li><a href="mis-boletos.html" class="active">Mis Boletos</a></li>
+      <li><a href="/eventos/">Eventos</a></li>
+      <li><a href="/nosotros/">La casa</a></li>
+      <li class="casa-cuenta"><a href="/mis-boletos.html" aria-label="Mi cuenta y mis boletos" title="Mis boletos">Mis boletos</a><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></li>
     </ul>
-    <div class="nav-search-bar" id="openSpotlightBtn" role="button" tabindex="0" aria-label="Abrir buscador Spotlight">
-        <input type="text" class="nav-search-input" placeholder="Buscar en la botica..." readonly tabindex="-1" />
+    <div class="casa-tools">
+      <button type="button" id="openSpotlightBtn" aria-label="Buscar en Casa Tapputi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg></button>
+      <a href="/tienda/carrito.html" class="cart-icon" aria-label="Carrito de compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.75h15l1 13.5h-17z"/><path d="M8 10V6.5a4 4 0 0 1 8 0V10"/></svg><span class="cart-count" aria-live="polite" style="display:none">0</span></a>
     </div>
-    <a href="tienda/carrito.html" class="cart-icon" aria-label="Carrito de compras">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      <span class="cart-count" style="display:none" aria-live="polite" aria-label="0 productos en el carrito">0</span>
-    </a>
-    <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   </div>
 </nav>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú de Casa Tapputi" inert>
+  <button type="button" class="cerrar-menu" aria-label="Cerrar menú" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14 M19 5 5 19"/></svg></button>
+  <a href="/productos/">Productos</a>
+    <a href="/talleres/">Talleres</a>
+    <a href="/productos/talabarteria/">Talabartería</a>
+    <a href="/eventos/">Eventos</a>
+    <a href="/nosotros/">La casa</a>
+    <a href="/experiencias/">Experiencias</a>
+    <a href="/servicios/">Marca privada</a>
+    <a href="/blog/">Blog</a>
+    <a href="/mis-boletos.html" aria-current="page">Mis boletos</a>
+</div>
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
 
 <main id="main-content" class="auth-container">
   <div class="auth-header">
     <p class="eyebrow">Talleres Casa Tapputi</p>
     <h1>Mis boletos y comprobantes</h1>
-    <p>Consulta tus comprobantes digitales para los talleres de Casa Tapputi o inicia sesión para asociarlos a tu cuenta.</p>
+    <p>Consulta los comprobantes de tus talleres en Casa Tapputi.</p>
   </div>
 
-  <div id="noticeMsg" class="notice-box" style="display:none;"></div>
+  <div role="status" id="noticeMsg" class="notice-box" style="display:none;"></div>
 
   <!-- SECCIÓN DE INICIO DE SESIÓN -->
   <div class="auth-card" id="authBox">
@@ -155,7 +158,7 @@
   <!-- LISTA DE BOLETOS CONSULTADOS O ADOPTADOS -->
   <div class="auth-card">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
-      <h3 style="font-family:'Cormorant Garamond', serif; font-size:1.6rem; color:var(--miel); margin:0;">Tus Comprobantes Activos</h3>
+      <h3 style="font-family:'Cormorant Garamond', serif; font-size:1.6rem; color:var(--miel); margin:0;">Tus comprobantes</h3>
       <button onclick="buscarBoletosLocales()" class="btn-auth" style="width:auto; padding:6px 16px; font-size:.85rem; display:inline-flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"/><path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg> Actualizar Lista</button>
     </div>
 
@@ -167,7 +170,7 @@
   </div>
 </main>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=20261220-casa7"></script>
 <script src="assets/js/auth-config.js"></script>
 <script src="assets/js/auth-client.js"></script>
 <script src="assets/js/auth-nav.js"></script>
@@ -184,12 +187,14 @@
 
     if (!auth || !auth.habilitado()) {
       notice.style.display = 'block';
-      notice.innerHTML = '<strong>Nota de Integración:</strong> El servicio de inicio de sesión de Supabase Auth está actualmente en modo plantilla (servidor dedicado pendiente de vinculación). Los comprobantes locales en este navegador se muestran abajo.';
+      document.getElementById('authBox').hidden = true;
+      notice.textContent = 'Por ahora solo puedes consultar los comprobantes guardados en este navegador.';
       renderizarBoletos();
       return;
     }
 
     function refrescarSesion(s) {
+      document.getElementById('authBox').hidden = Boolean(s && s.user);
       if (s && s.user) {
         notice.style.display = 'block';
         notice.className = 'notice-box';
@@ -229,7 +234,7 @@
   function handleGoogleLogin() {
     var auth = window.CasaTapputiAuth;
     if (!auth || !auth.habilitado()) {
-      alert('El acceso con Google requiere la activación previa del proyecto Supabase dedicado en la consola OCI/Supabase.');
+      alert('El inicio de sesión no está disponible en este momento.');
       return;
     }
     auth.conGoogle();
@@ -301,8 +306,9 @@
       if (todos.length === 0) {
         container.innerHTML = `
           <div style="text-align:center; padding:32px 20px; color:var(--tinta-suave); background:rgba(0,0,0,.15); border-radius:8px;">
-            <p style="font-size:1.05rem; margin-bottom:6px;">No se encontraron comprobantes activos para esta cuenta o navegador.</p>
-            <p style="font-size:.85rem;">Si compraste un boleto recientemente en otro dispositivo, inicia sesión arriba para asociarlo automáticamente.</p>
+            <p style="font-size:1.05rem; margin-bottom:6px;">Aún no hay comprobantes para mostrar.</p>
+            <p style="font-size:.85rem;">Si reservaste en otro dispositivo, abre esta página en el navegador que usaste para reservar.</p>
+            <p><a class="ayuda-boleto" href="https://wa.me/525563707034?text=Hola%2C%20necesito%20ayuda%20para%20localizar%20mi%20comprobante%20de%20taller." target="_blank" rel="noopener">Pedir ayuda por WhatsApp</a></p>
           </div>
         `;
         return;
@@ -336,6 +342,8 @@
     return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 </script>
-<script src="assets/js/search.js?v=20260906a" defer></script>
+<script src="assets/js/search.js?v=20261220-casa7" defer></script>
+<script src="/assets/js/catalog.js?v=20261220-casa7" defer></script>
+<script src="/assets/js/home-cart-count.js" defer></script>
 </body>
 </html>

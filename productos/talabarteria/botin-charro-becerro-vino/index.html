@@ -6,9 +6,6 @@
   <title>Botín Charro Becerro Vino — Talabartería Casa Tapputi</title>
   <meta name="description" content="Botín charro en becerro café/vino. Piel flexible de grano fino. Horma oval, resorte lateral, suela pegada al corte. Talla 6½." />
   <link rel="stylesheet" href="../../../assets/css/main.glaciar-20261211.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../../../assets/images/casa-tapputi-logo.webp">
   <link rel="canonical" href="https://casatapputi.com.mx/productos/talabarteria/botin-charro-becerro-vino/">
   <meta property="og:title" content="Botín Charro Becerro Vino — Talabartería Casa Tapputi">
@@ -31,48 +28,49 @@
 .talabarteria-detalle .btn-wa-message{background:#262d32;color:#f2f3f4!important;border:1px solid #8c969f;box-shadow:none}
 .talabarteria-detalle .wa-float:hover,.talabarteria-detalle .btn-wa-message:hover{background:#3e4a53;box-shadow:none}
 </style>
+  <link rel="stylesheet" href="/assets/css/casa-20261220.css">
 </head>
 <body class="talabarteria-detalle">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
-<div class="topbar">Llevando la salud natural a tu hogar</div>
-<nav>
+<nav class="casa-nav" aria-label="Principal">
   <div class="nav-inner">
-    <a href="../../../" class="nav-logo">
-      <img src="../../../assets/images/casa-tapputi-logo.webp" alt="Casa Tapputi" />
-      <span class="wordmark">CASA TAPPUTI</span>
-    </a>
+    <button type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h14"/></svg></button>
+    <a href="/" class="nav-logo"><img src="/assets/images/inicio-2027-0b6375b2f66d86.png" width="2109" height="370" alt="Casa Tapputi"></a>
     <ul class="nav-links">
-      <li><a href="../../../productos/">Productos</a></li>
-      <li><a href="/productos/talabarteria/">Talabartería</a></li>
-      <li><a href="../../../eventos/">Eventos</a></li>
-      <li><a href="../../../talleres/">Talleres</a></li>
-      </ul>
-    <div class="nav-search-bar" id="openSpotlightBtn" role="button" tabindex="0" aria-label="Abrir buscador Spotlight">
-        <input type="text" class="nav-search-input" placeholder="Buscar en la botica..." readonly tabindex="-1" />
+      <li><a href="/productos/">Productos</a></li>
+      <li><a href="/talleres/">Talleres</a></li>
+      <li><a href="/productos/talabarteria/" class="section-current">Talabartería</a></li>
+      <li><a href="/eventos/">Eventos</a></li>
+      <li><a href="/nosotros/">La casa</a></li>
+      <li class="casa-cuenta"><a href="/mis-boletos.html" aria-label="Mi cuenta y mis boletos" title="Mis boletos">Mis boletos</a><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></li>
+    </ul>
+    <div class="casa-tools">
+      <button type="button" id="openSpotlightBtn" aria-label="Buscar en Casa Tapputi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg></button>
+      <a href="/tienda/carrito.html" class="cart-icon" aria-label="Carrito de compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.75h15l1 13.5h-17z"/><path d="M8 10V6.5a4 4 0 0 1 8 0V10"/></svg><span class="cart-count" aria-live="polite" style="display:none">0</span></a>
     </div>
-    <a href="../../../tienda/carrito.html" class="cart-icon" aria-label="Carrito de compras">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      <span class="cart-count" style="display:none" aria-live="polite" aria-label="0 productos en el carrito">0</span>
-    </a>
-    <div class="nav-social">
-      <a href="https://www.instagram.com/casatapputi?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-      <a href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20me%20interesa%3A%20Bot%C3%ADn%20Charro%20Becerro%20Vino%20%E2%80%94%20Talabarter%C3%ADa%20Casa%20Tapputi" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
-    </div>
-    <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   </div>
 </nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="../../../productos/" onclick="toggleMenu()">Productos</a>
-  <a href="/productos/talabarteria/" onclick="toggleMenu()">Talabartería</a>
-  <a href="../../../eventos/" onclick="toggleMenu()">Eventos</a>
-  <a href="../../../talleres/" onclick="toggleMenu()">Talleres</a>
-  </div>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú de Casa Tapputi" inert>
+  <button type="button" class="cerrar-menu" aria-label="Cerrar menú" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14 M19 5 5 19"/></svg></button>
+  <a href="/productos/">Productos</a>
+    <a href="/talleres/">Talleres</a>
+    <a href="/productos/talabarteria/" class="section-current">Talabartería</a>
+    <a href="/eventos/">Eventos</a>
+    <a href="/nosotros/">La casa</a>
+    <a href="/experiencias/">Experiencias</a>
+    <a href="/servicios/">Marca privada</a>
+    <a href="/blog/">Blog</a>
+    <a href="/mis-boletos.html">Mis boletos</a>
+    <a href="https://wa.me/525563707034" rel="noopener" target="_blank">WhatsApp de la casa</a>
+</div>
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+
 
 <main id="main-content">
 <header class="prod-hero talabarteria-editorial-hero">
   <div class="container">
-    <nav class="prod-breadcrumb" aria-label="Breadcrumb"><a href="../../../">Inicio</a> <span class="breadcrumb-sep">›</span> <a href="../../../productos/">Productos</a> <span class="breadcrumb-sep">›</span> <a href="../">Talabartería</a> <span class="breadcrumb-sep">›</span> <span aria-current="page">Botín Charro Becerro Vino</span></nav>
+    <nav class="prod-breadcrumb" aria-label="Ruta de navegación"><a href="../../../">Inicio</a> <span class="breadcrumb-sep">›</span> <a href="../../../productos/">Productos</a> <span class="breadcrumb-sep">›</span> <a href="../">Talabartería</a> <span class="breadcrumb-sep">›</span> <span aria-current="page">Botín Charro Becerro Vino</span></nav>
 <p class="prod-eyebrow">Talabartería · Blucher</p>
     <h1 class="prod-title">Botín Charro Becerro Vino</h1>
     <p class="prod-subtitle">Becerro café/vino · Horma oval — flexible, de grano fino</p>
@@ -83,16 +81,18 @@
   <div class="container">
     <div class="prod-layout">
       <div class="prod-img-wrap">
-        <img class="talabarteria-ficha" width="864" height="1080" decoding="async" src="../../../assets/images/talabarteria/ficha-05.webp" alt="Botín Charro Becerro Vino — Casa Tapputi" loading="lazy" />
+        <img class="talabarteria-ficha" width="864" height="1080" decoding="async" src="../../../assets/images/talabarteria/ficha-05.webp" alt="Botín Charro Becerro Vino — Casa Tapputi" fetchpriority="high" />
         <details class="talabarteria-original">
           <summary>Ver foto original del par</summary>
           <img src="../../../assets/images/talabarteria/foto-original-05.webp" alt="Fotografía original del par, sin montaje editorial" loading="lazy" decoding="async" />
         </details>
       </div>
       <div class="prod-info">
-        <p class="eyebrow">Colección Estilo</p>
-        <h2 class="prod-info-title">Botín Charro Becerro Vino</h2>
-        <p class="prod-subtitle">Cordobán negro · Pieza de vestir</p>
+        <div class="prod-price-box">
+          <div class="prod-price-label">Precio</div>
+          <div class="prod-price">$3,800 MXN</div>
+          <div class="prod-price-present">Cada par se fabrica sobre pedido</div>
+        </div>
         <div class="prod-desc">
           <p>El <strong>becerro</strong> es de las pieles más nobles del oficio: flexible, de grano fino, capaz de sostener un tono que oscila entre el café oscuro y el vino según la luz que lo toque. <strong>Horma oval</strong>, resorte a los lados, suela pegada directamente al corte.</p><p>Un botín que cambia de personalidad con la luz del día. Talla 6½ (equivalente 39). Sobrio de mañana, intenso de noche.</p>
         
@@ -102,18 +102,13 @@
         <div class="prod-variants">
           <span class="prod-variant"><strong>Piel:</strong> Becerro, color café/vino</span><span class="prod-variant"><strong>Horma:</strong> Oval</span><span class="prod-variant"><strong>Suela:</strong> Pegada al corte</span><span class="prod-variant"><strong>Detalle:</strong> Resorte lateral</span><span class="prod-variant"><strong>Número:</strong> 6½ (equiv. 39)</span>
         </div>
-        <div class="prod-price-box">
-          <div class="prod-price-label">Precio</div>
-          <div class="prod-price">$3,800 MXN</div>
-          <div class="prod-price-present">Cada par se fabrica sobre pedido</div>
-        </div>
         <div class="add-to-cart-wrapper">
           <div class="qty-stepper">
             <button type="button" aria-label="Restar cantidad" onclick="decrementQty()">−</button>
             <input type="number" id="productQty" value="1" min="1" aria-label="Cantidad"/>
             <button type="button" aria-label="Sumar cantidad" onclick="incrementQty()">+</button>
           </div>
-          <button class="btn btn-add-cart prod-add-btn" data-product-id="botin-charro-becerro-vino" data-variant-id="variant_01KZHYZ2GF8RY3PBD3R7BC7J9F" onclick="addCurrentProduct()">🛒 Agregar al carrito</button>
+          <button class="btn btn-add-cart prod-add-btn" data-product-id="botin-charro-becerro-vino" data-variant-id="variant_01KZHYZ2GF8RY3PBD3R7BC7J9F" onclick="addCurrentProduct()">Agregar al carrito</button>
           <a href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20me%20interesa%20el%20Bot%C3%ADn%20Charro%20Becerro%20Vino" class="btn-wa-message" target="_blank" rel="noopener" style="margin-top:10px;display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--tinta-suave);text-decoration:none">💬 Consultar por WhatsApp</a>
         </div>
         <p class="prod-meta-note">Hecho a mano en CDMX. Pieles de curtidurías locales. Cada par es único.</p>
@@ -141,15 +136,15 @@
     <div class="related-grid">
       <article class="shop-card" data-product-id="botin-charro-canela" data-variant-id="variant_01KZHYZ2X3VFD4NP8HFDWQ32V0">
         <a href="../botin-charro-canela/"><img class="talabarteria-ficha" width="864" height="1080" decoding="async" src="../../../assets/images/talabarteria/ficha-04.webp" alt="Botín Canela" loading="lazy"></a>
-        <div class="shop-body"><h3><a href="../botin-charro-canela/">Botín Canela</a></h3><p class="shop-desc">Piel recuperada ecológica artesanal.</p><span class="shop-price">$3,800 MXN</span><a href="../botin-charro-canela/" class="btn btn-add-cart shop-cta">👁️ Ver pieza</a></div>
+        <div class="shop-body"><h3><a href="../botin-charro-canela/">Botín Canela</a></h3><p class="shop-desc">Piel recuperada ecológica artesanal.</p><span class="shop-price">$3,800 MXN</span><a href="../botin-charro-canela/" class="btn btn-add-cart shop-cta">Ver pieza</a></div>
       </article>
       <article class="shop-card" data-product-id="botin-charro-avestruz-miel" data-variant-id="variant_01KZHYZ22YFDPYPVQX8NQ8VYK3">
         <a href="../botin-charro-avestruz-miel/"><img class="talabarteria-ficha" width="864" height="1080" decoding="async" src="../../../assets/images/talabarteria/ficha-02.webp" alt="Botín Avestruz" loading="lazy"></a>
-        <div class="shop-body"><h3><a href="../botin-charro-avestruz-miel/">Botín Avestruz</a></h3><p class="shop-desc">Piel recuperada ecológica artesanal.</p><span class="shop-price">$7,200 MXN</span><a href="../botin-charro-avestruz-miel/" class="btn btn-add-cart shop-cta">👁️ Ver pieza</a></div>
+        <div class="shop-body"><h3><a href="../botin-charro-avestruz-miel/">Botín Avestruz</a></h3><p class="shop-desc">Piel recuperada ecológica artesanal.</p><span class="shop-price">$7,200 MXN</span><a href="../botin-charro-avestruz-miel/" class="btn btn-add-cart shop-cta">Ver pieza</a></div>
       </article>
       <article class="shop-card" data-product-id="mocasin-lagarto-azul" data-variant-id="variant_01KZHYZ47GK8Q3PTRZ8F1331SQ">
         <a href="../mocasin-lagarto-azul/"><img class="talabarteria-ficha" width="864" height="1080" decoding="async" src="../../../assets/images/talabarteria/ficha-07.webp" alt="Mocasín Lagarto" loading="lazy"></a>
-        <div class="shop-body"><h3><a href="../mocasin-lagarto-azul/">Mocasín Lagarto</a></h3><p class="shop-desc">Piel recuperada ecológica artesanal.</p><span class="shop-price">$4,800 MXN</span><a href="../mocasin-lagarto-azul/" class="btn btn-add-cart shop-cta">👁️ Ver pieza</a></div>
+        <div class="shop-body"><h3><a href="../mocasin-lagarto-azul/">Mocasín Lagarto</a></h3><p class="shop-desc">Piel recuperada ecológica artesanal.</p><span class="shop-price">$4,800 MXN</span><a href="../mocasin-lagarto-azul/" class="btn btn-add-cart shop-cta">Ver pieza</a></div>
       </article>
     </div>
   </div>
@@ -165,20 +160,40 @@
 </section>
 </main>
 
-<footer>
+<footer class="casa-pie">
   <div class="container">
     <div class="footer-inner">
-      <div class="footer-brand"><span class="wordmark">CASA TAPPUTI</span><p>Taller de herbolaria<br>Conservando las fórmulas de Tapputi, la primera química y perfumista de la historia quién destilaba flores, mirra y bálsamos para capturar el alma de la naturaleza.</p></div>
-      <div class="footer-col"><h4>Explorar</h4><ul><li><a href="../../../productos/">Productos</a></li><li><a href="../../../experiencias/">Experiencias</a></li><li><a href="../../../servicios/">Servicios</a></li><li><a href="../../../talleres/">Talleres</a></li><li><a href="../../../nosotros/">Nosotros</a></li></ul></div>
-      <div class="footer-col"><h4>Contacto</h4><ul><li>Lunes – Domingo · 10am – 6pm</li><li>Taller de Herbolaria en Jalapa 234, Roma Sur,<br>Cuauhtémoc, 06760, CDMX</li><li><a href="tel:+525563707034">55-6370-7034</a></li><li><a href="tel:+525563707034">(52) 55-6370-7034</a></li></ul></div>
+      <a href="/" class="marca-pie"><img src="/assets/images/inicio-2027-0b6375b2f66d86.png" width="2109" height="370" alt="Casa Tapputi"></a>
+      <div class="footer-col">
+        <h4>Visítanos</h4>
+        <p>Huerto Roma Verde<br>Jalapa 234, Roma Sur<br>Ciudad de México</p>
+        <p>Lunes a domingo · 10 a 18 h</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/525563707034" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="tel:+525563707034">55 6370 7034</a></li>
+          <li><a href="https://www.instagram.com/casatapputi/" rel="noopener" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="/experiencias/">Experiencias</a></li>
+          <li><a href="/servicios/">Marca privada y servicios</a></li>
+          <li><a href="/blog/">Blog de herbolaria</a></li>
+          <li><a href="/sitemap.html">Mapa del sitio</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-bottom"><span>© 2026 Casa Tapputi — Todos los derechos reservados.</span><span style="font-style:italic">Llevando la salud natural a tu hogar.</span></div>
+    <div class="footer-bottom">© 2026 Casa Tapputi · Ciudad de México</div>
   </div>
 </footer>
 
-<script src="../../../assets/js/main.js"></script>
-<script src="../../../assets/js/catalog.js?v=20261106b"></script>
-<script src="../../../assets/js/cart-fixed.js?v=20261104a"></script>
+<script src="../../../assets/js/main.js?v=20261220-casa7"></script>
+<script src="../../../assets/js/catalog.js?v=20261220-casa7"></script>
+<script src="../../../assets/js/cart-fixed.js?v=20261220-casa7"></script>
 <script src="../../../assets/js/product-total.js"></script>
 
 <a href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20me%20interesa%3A%20Bot%C3%ADn%20Charro%20Becerro%20Vino%20%E2%80%94%20Talabarter%C3%ADa%20Casa%20Tapputi" class="wa-float" target="_blank" rel="noopener" aria-label="Chatea por WhatsApp">
@@ -231,5 +246,6 @@ function addCurrentProduct(){
   });
 }
 </script>
+<script src="/assets/js/search.js?v=20261220-casa7" defer></script>
 </body>
 </html>
