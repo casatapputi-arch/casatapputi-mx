@@ -48,6 +48,27 @@
       .page-hero-productos > .container { grid-template-columns: 1fr; }
       .page-hero-productos > .container > img { width: min(100%, 26rem); justify-self: center; }
     }
+    .page-hero-productos > .container { grid-template-columns:minmax(0,1fr) minmax(0,22rem); }
+    .page-hero-productos > .container > img { border:1px solid #424945; aspect-ratio:4/4.2; object-fit:cover; }
+    .catalog-jump { display:inline-flex; align-items:center; gap:.85rem; min-height:44px; margin-top:.45rem; color:#e7decf; border-bottom:1px solid #8e7f67; font-size:.85rem; text-decoration:none; }
+    #colecciones { scroll-margin-top:6rem; padding-top:clamp(1.6rem,4vw,3rem); }
+    .catalog-section-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; column-gap:1rem; margin-bottom:.65rem; }
+    .catalog-section-heading h2 { margin:0; font-size:clamp(2rem,4vw,3.15rem); }
+    #catalog-count { color:#c4c9c0; margin:0; font-size:.82rem; }
+    #colecciones .filter-bar { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:.45rem; padding-block:.55rem 1.1rem; }
+    #colecciones .filter-btn { min-height:44px; padding:.4rem .85rem; }
+    #colecciones .filter-btn[aria-pressed=true] { background:#cbd2cc; color:#191d1b; }
+    #colecciones .filter-btn:focus-visible, .catalog-jump:focus-visible { outline:2px solid #d9bf96; outline-offset:3px; }
+    #shopGrid { gap:clamp(.6rem,2vw,1.5rem); }
+    #shopGrid .specimen-card[hidden] { display:none!important; }
+    #shopGrid .specimen-card { min-width:0; border:1px solid #414844; }
+    #shopGrid .specimen-card h3 { line-height:1.05; text-wrap:balance; }
+    #shopGrid .specimen-card h3 a:focus-visible { outline:2px solid #d9bf96; outline-offset:2px; }
+    @media(max-width:700px){
+      .page-hero-productos > .container { grid-template-columns:minmax(0,1fr); gap:1rem; }
+      .page-hero-productos > .container > img { width:100%; aspect-ratio:4/3; object-position:center 60%; }
+      #colecciones .filter-btn { padding-inline:.65rem; }
+    }
   </style>
 </head>
 <body>
@@ -96,25 +117,30 @@
   <div class="container">
     <div class="page-hero-productos-copy">
     <nav class="prod-breadcrumb" aria-label="Breadcrumb"><a href="../">Inicio</a> <span class="breadcrumb-sep">›</span> <span aria-current="page">Productos</span></nav>
-    <p class="eyebrow">Catálogo 2026</p>
+    <p class="eyebrow">Botica de Casa Tapputi</p>
     <h1>Productos</h1>
-    <p>Elaborados artesanalmente en el taller de herbolaria de Huerto Roma Verde.</p>
+    <p>Esencias, jabones y preparados herbales hechos en nuestro taller de Huerto Roma Verde.</p>
+    <a class="catalog-jump" href="#colecciones">Explorar colecciones <span aria-hidden="true">↓</span></a>
     </div>
     <img src="../assets/images/productos-portada-miel-casa-tapputi-20261212.webp?v=6097c03943f4" alt="Tres frascos de esencia en diagonal sobre piedra volcánica" width="999" height="1250" fetchpriority="high" decoding="async">
   </div>
 </header>
 
-<section>
+<section id="colecciones" aria-labelledby="catalog-collections-heading">
   <div class="container">
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterCat(this,'todos')">Todos</button>
-      <button class="filter-btn" onclick="filterCat(this,'esencias')">Esencias</button>
-      <button class="filter-btn" onclick="filterCat(this,'corporal')">Corporal</button>
-      <button class="filter-btn" onclick="filterCat(this,'facial')">Facial</button>
-      <button class="filter-btn" onclick="filterCat(this,'cocina')">Cocina</button>
-      <button class="filter-btn" onclick="filterCat(this,'hogar')">Hogar</button>
-      <button class="filter-btn" onclick="filterCat(this,'estilo')">Estilo</button>
-      <button class="filter-btn" onclick="filterCat(this,'talleres')">Talleres</button>
+    <div class="catalog-section-heading">
+      <h2 id="catalog-collections-heading">Explora por colección</h2>
+      <p id="catalog-count" role="status" aria-live="polite"></p>
+    </div>
+    <div class="filter-bar" role="group" aria-label="Colecciones del catálogo">
+      <button type="button" class="filter-btn active" data-collection="todos" aria-pressed="true">Todos</button>
+      <button type="button" class="filter-btn" data-collection="esencias" aria-pressed="false">Esencias</button>
+      <button type="button" class="filter-btn" data-collection="corporal" aria-pressed="false">Corporal</button>
+      <button type="button" class="filter-btn" data-collection="facial" aria-pressed="false">Facial</button>
+      <button type="button" class="filter-btn" data-collection="cocina" aria-pressed="false">Cocina</button>
+      <button type="button" class="filter-btn" data-collection="hogar" aria-pressed="false">Hogar</button>
+      <button type="button" class="filter-btn" data-collection="estilo" aria-pressed="false">Estilo</button>
+      <button type="button" class="filter-btn" data-collection="talleres" aria-pressed="false">Talleres</button>
     </div>
     <div class="shop-grid" id="shopGrid">
       <!-- Skeleton loading espécimen -->
@@ -167,13 +193,48 @@
 <script src="../assets/js/cart-fixed.js?v=20261104a"></script>
 <script src="../assets/js/product-total.js"></script>
 <script>
-function filterCat(btn, cat) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('#shopGrid .specimen-card').forEach(c => {
-    c.style.display = (cat === 'todos' || c.dataset.cat === cat) ? '' : 'none';
-  });
-}
+(() => {
+  const grid = document.getElementById('shopGrid');
+  const count = document.getElementById('catalog-count');
+  const filters = [...document.querySelectorAll('#colecciones .filter-btn')];
+  const allowed = new Set(filters.map(btn => btn.dataset.collection));
+  const selected = () => new URL(location.href).searchParams.get('coleccion');
+  let active = allowed.has(selected()) ? selected() : 'todos';
+  function filter() {
+    filters.forEach(btn => {
+      const selected = btn.dataset.collection === active;
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
+    });
+    const cards = [...grid.querySelectorAll('.specimen-card')];
+    const workshops = cards.filter(card => card.dataset.cat === 'talleres');
+    const goods = cards.filter(card => card.dataset.cat !== 'talleres');
+    const reordered = goods.concat(workshops);
+    if (reordered.some((card, i) => card !== cards[i])) {
+      workshops.forEach(card => grid.appendChild(card));
+    }
+    let visible = 0;
+    cards.forEach(card => {
+      const show = active === 'todos' || card.dataset.cat === active;
+      card.hidden = !show;
+      visible += Number(show);
+    });
+    const label = cards.length === 0 ? '' : visible === 0
+      ? 'No hay productos en esta colección.'
+      : visible === 1 ? '1 resultado' : visible + ' resultados';
+    if (count.textContent !== label) count.textContent = label;
+  }
+  filters.forEach(btn => btn.addEventListener('click', () => {
+    active = btn.dataset.collection;
+    const url = new URL(location.href);
+    if (active === 'todos') url.searchParams.delete('coleccion');
+    else url.searchParams.set('coleccion', active);
+    history.replaceState(history.state, '', url);
+    filter();
+  }));
+  new MutationObserver(filter).observe(grid, {childList:true});
+  filter();
+})();
 </script>
 
 <!-- Botón flotante WhatsApp -->
