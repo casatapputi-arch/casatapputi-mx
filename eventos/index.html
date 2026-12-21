@@ -55,9 +55,26 @@
       .evento-card { flex-direction:column; text-align:center; }
       .evento-date { min-width:auto; }
     }
+      .eventos-hero{text-align:left;padding:clamp(1.2rem,4vw,2.8rem) 0 clamp(1rem,2.5vw,2rem)}
+    .eventos-hero h1{margin:0 0 .35rem}
+    .eventos-intro{color:var(--tinta-suave);margin:0;max-width:55ch}
+    .eventos-agenda{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;color:var(--tinta);text-decoration:underline;text-underline-offset:.25em;margin-top:.4rem}
+    .eventos-servicios{padding-top:1.5rem}
+    .eventos-servicios .section-title{margin:0 0 1.1rem;text-align:left}
+    .eventos-servicios .servicio-card{min-width:0;text-align:left}
+    .eventos-servicios .servicio-card img{display:block;height:auto}
+    body.eventos-page .btn-wa-message{background:#262d32;color:#f2f3f4!important;border:1px solid #8c969f;box-shadow:none;min-height:44px}
+    body.eventos-page .btn-wa-message svg{fill:currentColor}
+    body.eventos-page .cta-band .btn-wa-message{background:#b4bfc7;color:#171b1f!important;border-color:#b4bfc7}
+    body.eventos-page .servicio-card .btn-wa-message{margin-top:.85rem}
+    body.eventos-page .wa-float{background:#30383e;color:#f2f3f4;border:1px solid #87939d;box-shadow:none;animation:none}
+    body.eventos-page .wa-float svg{fill:currentColor}
+    body.eventos-page .btn-wa-message:hover,body.eventos-page .wa-float:hover{background:#3e4a53;color:#fff!important;box-shadow:none}
+    body.eventos-page .btn-wa-message:focus-visible,body.eventos-page .wa-float:focus-visible{outline:2px solid #d7dce1;outline-offset:3px}
+    @media(max-width:720px){.eventos-servicios .servicio-grid{grid-template-columns:1fr}.eventos-hero .eyebrow{margin-bottom:.4rem}}
   </style>
 </head>
-<body>
+<body class="eventos-page">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 <div class="topbar">Llevando la salud natural a tu hogar</div>
 <nav>
@@ -96,28 +113,16 @@
 
 <section class="eventos-hero">
   <div class="container">
-    <p class="eyebrow">Próximamente</p>
+    <p class="eyebrow">Para celebraciones y grupos</p>
     <h1>Eventos Casa Tapputi</h1>
-    <p style="color:var(--tinta-suave); max-width:600px; margin:0 auto">Celebraciones, encuentros y experiencias donde la herbolaria cobra vida. Cada evento es una invitación a conectar con la naturaleza y la comunidad.</p>
+    <p class="eventos-intro">Barra de Aromas, Performance con Fuego y talleres de herbolaria para tu grupo.</p>
+    <a class="eventos-agenda" href="../talleres/">Ver talleres públicos <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
-<section style="padding-bottom:80px">
-  <div class="container" style="max-width:800px">
-
-    <div style="text-align:center; padding:40px 20px">
-      <p style="font-size:3rem; margin-bottom:12px">🌿</p>
-      <p style="color:var(--tinta-suave); font-size:1.1rem">Próximamente anunciaremos nuevos eventos.</p>
-    </div>
-
-  </div>
-</section>
-
-<section class="section-dark">
+<section class="section-dark eventos-servicios" aria-labelledby="eventos-servicios-titulo">
   <div class="container">
-    <p class="eyebrow" style="text-align:center">Para eventos y grupos</p>
-    <h2 class="section-title" style="text-align:center; margin-bottom:.8rem">Vivencias únicas</h2>
-    <p style="text-align:center; max-width:640px; margin:0 auto 2.4rem; color:rgba(239,230,214,.75)">Llevamos el taller de herbolaria a tu evento. Cada servicio está diseñado para transformar el espacio y conectar a los asistentes con los sentidos y la naturaleza.</p>
+    <h2 class="section-title" id="eventos-servicios-titulo">Experiencias para tu evento</h2>
     <div class="servicio-grid">
       <div class="servicio-card">
         <img src="../assets/images/barra-de-aromas-casa-tapputi-20261211.webp?v=699eb2d003db" alt="Frascos y tiras olfativas sobre piedra oscura en la Barra de Aromas de Casa Tapputi" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:1.4rem">
