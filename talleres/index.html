@@ -227,6 +227,32 @@ body.talleres-editorial-2027 footer .footer-bottom span{display:block;margin-bot
 }
 
 </style>
+<style>
+.c27 .c27-upcoming{padding:clamp(1.25rem,4vw,2.8rem) 0 .55rem}
+.c27 .c27-hero-dates{display:inline-flex;align-items:center;gap:.65em;min-height:44px;margin-top:.45rem;padding:0 .85rem;border:1px solid #b0aea1;background:#212522;color:#f5f1e9;text-decoration:none}
+.c27 .c27-hero-dates:focus-visible{outline:2px solid #d9bf96;outline-offset:3px}
+#proximos-talleres{scroll-margin-top:85px}
+.c27-upcoming-head{display:flex;align-items:baseline;justify-content:space-between;gap:.55rem 1.4rem;flex-wrap:wrap;margin-bottom:.8rem}
+.c27-upcoming-head h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:0}
+.c27-calendar-link{min-height:44px;display:inline-flex;gap:.55em;align-items:center;text-decoration:underline;text-underline-offset:.25em}
+.c27 .c27-upcoming-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.14fr 1fr;gap:.9rem}
+.c27 .c27-upcoming-list li{display:grid;grid-template-columns:52% minmax(0,1fr);min-width:0;overflow:hidden;border:1px solid #4c514d;background:#1c201e}
+.c27 .c27-upcoming-list li:first-child{grid-row:span 2;grid-template-columns:1fr}
+.c27 .c27-upcoming-list li:not(:first-child) img{aspect-ratio:4/3}
+.c27 .c27-upcoming-list img{display:block;width:100%;height:auto;align-self:center;object-fit:contain;background:#151716}
+.c27 .c27-upcoming-list li:first-child img{aspect-ratio:4/3}
+.c27-upcoming-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.38rem;padding:clamp(.65rem,2vw,1.3rem)}
+.c27-upcoming-list time{border-left:2px solid var(--course,#bcaa92);padding-left:.5rem;font-size:.8rem;color:#e4dac5}
+.c27 .c27-upcoming-list h3{font-size:clamp(1.25rem,2.3vw,2rem);line-height:1.09;margin:0}
+.c27-upcoming-list .c27-fast-reserve{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.22em;color:#f0eadc}
+.c27-upcoming a:focus-visible{outline:2px solid #d9bf96;outline-offset:3px}
+@media(max-width:700px){
+.c27 .c27-upcoming-list{grid-template-columns:1fr;gap:.65rem}
+.c27 .c27-upcoming-list li:not(:first-child){grid-template-columns:43% minmax(0,1fr)}
+.c27 .c27-upcoming-list li:first-child{grid-row:auto}
+.c27 .c27-upcoming-list li:not(:first-child) img{align-self:start;margin-top:.3rem}
+}
+</style>
 </head>
 <body class="talleres-editorial-2027">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -270,9 +296,17 @@ body.talleres-editorial-2027 footer .footer-bottom span{display:block;margin-bot
 </div>
 
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
-<div class="c27"><header class="c27-hero"><div class="c27-hero-visual" aria-hidden="true"><img src="../assets/images/cursos-2027/portada-editorial.jpg" alt="" width="638" height="321" fetchpriority="high" decoding="async"></div><div class="c27-wrap"><p class="c27-hero-label">Talleres</p><h1>2027</h1><p class="c27-intro">Herbolaria práctica<br>para la vida cotidiana.</p></div></header>
+<div class="c27"><header class="c27-hero"><div class="c27-hero-visual" aria-hidden="true"><img src="../assets/images/cursos-2027/portada-editorial.jpg" alt="" width="638" height="321" fetchpriority="high" decoding="async"></div><div class="c27-wrap"><p class="c27-hero-label" aria-hidden="true">Talleres</p><h1 aria-label="Talleres 2027">2027</h1><p class="c27-intro">Herbolaria práctica<br>para la vida cotidiana.</p><a class="c27-hero-dates" href="#calendario-2027">Ver próximas fechas <span aria-hidden="true">↓</span></a></div></header>
 <section class="c27-facts" aria-label="Información del programa"><div class="c27-wrap c27-facts-grid"><div><strong>47 sesiones</strong><span>16 de enero — 18 de diciembre</span></div><div><strong>8 talleres</strong><span>Prácticos y presenciales</span></div><div><strong>Sábados</strong><span>11:30–14:30 h</span></div><div><strong>Huerto Roma Verde</strong><span>Jalapa 234, Roma Sur, CDMX</span></div></div></section>
-<section class="c27-pricing" aria-label="Precios y reservas"><div class="c27-wrap c27-price-grid"><div><p>Precio por taller</p><strong>$700 <small>MXN</small></strong><span>Materiales incluidos</span></div><div><p>Precio anticipado</p><strong>$630 <small>MXN</small></strong><span>En efectivo presencial hasta 7 días antes</span></div><div><p>Paquete de tres talleres</p><strong>$1,700 <small>MXN</small></strong><span>Elige tres · transferencia o efectivo en Casa Tapputi</span></div><div class="c27-reserve"><p>Reservas y coordinación por WhatsApp</p><a href="#calendario-2027" class="c27-jump" data-open-reservations>Apartar mi lugar <span aria-hidden="true">→</span></a></div></div></section><div class="c27-wrap"><section class="c27-block"><h2 class="c27-gallery-title">Nuestros talleres</h2><div class="c27-grid"><article class="c27-card" id="curso-fermentos" style="--course:#A9B78B"><img src="../assets/images/cursos-2027/fermentos.webp" alt="Fermentos y Herbolaria Digestiva" loading="lazy" decoding="async" width="800" height="600"><div class="c27-card-body"><p class="c27-kicker"><i></i> 01 · 7 sesiones</p><h3>Taller de Fermentos y Herbolaria Digestiva</h3><p>Fermentos, microbiota y elaboración de preparaciones con plantas de uso tradicional.</p><a href="#calendario-2027" data-select-course="fermentos">Ver fechas <span aria-hidden="true">→</span></a></div></article>
+<section class="c27-pricing" aria-label="Precios y reservas"><div class="c27-wrap c27-price-grid"><div><p>Precio por taller</p><strong>$700 <small>MXN</small></strong><span>Materiales incluidos</span></div><div><p>Precio anticipado</p><strong>$630 <small>MXN</small></strong><span>En efectivo presencial hasta 7 días antes</span></div><div><p>Paquete de tres talleres</p><strong>$1,700 <small>MXN</small></strong><span>Elige tres · transferencia o efectivo en Casa Tapputi</span></div><div class="c27-reserve"><p>Reservas y coordinación por WhatsApp</p><a href="#calendario-2027" class="c27-jump" data-open-reservations>Apartar mi lugar <span aria-hidden="true">→</span></a></div></div></section><div class="c27-wrap">
+<section class="c27-upcoming" id="proximos-talleres" aria-labelledby="c27-upcoming-title" hidden>
+  <div class="c27-upcoming-head">
+    <h2 id="c27-upcoming-title">Próximos talleres</h2>
+    <a class="c27-calendar-link" href="#calendario-2027" data-open-reservations>Ver calendario completo <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="c27-upcoming-list"></ul>
+</section>
+<section class="c27-block"><h2 class="c27-gallery-title">Nuestros talleres</h2><div class="c27-grid"><article class="c27-card" id="curso-fermentos" style="--course:#A9B78B"><img src="../assets/images/cursos-2027/fermentos.webp" alt="Fermentos y Herbolaria Digestiva" loading="lazy" decoding="async" width="800" height="600"><div class="c27-card-body"><p class="c27-kicker"><i></i> 01 · 7 sesiones</p><h3>Taller de Fermentos y Herbolaria Digestiva</h3><p>Fermentos, microbiota y elaboración de preparaciones con plantas de uso tradicional.</p><a href="#calendario-2027" data-select-course="fermentos">Ver fechas <span aria-hidden="true">→</span></a></div></article>
 <article class="c27-card" id="curso-tinturas" style="--course:#D3A36D"><img src="../assets/images/cursos-2027/tinturas.webp" alt="Tinturas y Elixires" loading="lazy" decoding="async" width="800" height="600"><div class="c27-card-body"><p class="c27-kicker"><i></i> 02 · 6 sesiones</p><h3>Taller de Tinturas y Elixires</h3><p>Introducción a la extracción botánica, maceración y conservación.</p><a href="#calendario-2027" data-select-course="tinturas">Ver fechas <span aria-hidden="true">→</span></a></div></article>
 <article class="c27-card" id="curso-jabones" style="--course:#B5C4D1"><img src="../assets/images/cursos-2027/jabones.webp" alt="Jabones Herbales" loading="lazy" decoding="async" width="800" height="600"><div class="c27-card-body"><p class="c27-kicker"><i></i> 03 · 6 sesiones</p><h3>Taller de Jabones Herbales</h3><p>Elaboración artesanal de jabones con plantas y esencias botánicas.</p><a href="#calendario-2027" data-select-course="jabones">Ver fechas <span aria-hidden="true">→</span></a></div></article>
 <article class="c27-card" id="curso-pomadas" style="--course:#BD9583"><img src="../assets/images/cursos-2027/pomadas.webp" alt="Pomadas Herbales" loading="lazy" decoding="async" width="800" height="600"><div class="c27-card-body"><p class="c27-kicker"><i></i> 04 · 6 sesiones</p><h3>Taller de Pomadas Herbales</h3><p>Preparación de pomadas con aceites, ceras y plantas.</p><a href="#calendario-2027" data-select-course="pomadas">Ver fechas <span aria-hidden="true">→</span></a></div></article>
@@ -372,6 +406,30 @@ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year
 const d=Object.fromEntries(parts.map(x=>[x.type,x.value])),today=d.year+'-'+d.month+'-'+d.day;
 const past=row=>now>=new Date(row.dataset.date+'T11:30:00-06:00');
 rows.forEach(row=>{row.querySelector('.c27-wa').hidden=past(row);row.querySelector('.c27-past').hidden=!past(row);if(past(row)||today>row.dataset.limit)row.querySelector('.c27-offer').hidden=true;});
+const upcoming=root.querySelector('.c27-upcoming');
+const upcomingList=upcoming.querySelector('ul');
+const prettyDate=new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City',day:'numeric',month:'long'});
+rows.filter(row=>!past(row)).sort((a,b)=>a.dataset.date.localeCompare(b.dataset.date)).slice(0,3).forEach(row=>{
+ const item=document.createElement('li'), info=document.createElement('div'), ts=document.createElement('time'), title=document.createElement('h3');
+ ts.dateTime=row.dataset.date;ts.textContent=prettyDate.format(new Date(row.dataset.date+'T12:00:00-06:00'));
+ title.textContent=row.querySelector('h4').textContent.trim();
+ const reserve=row.querySelector('.c27-wa').cloneNode(true);reserve.className='c27-fast-reserve';
+ reserve.textContent='Reservar';
+ const courseCard=document.getElementById('curso-'+row.dataset.course);
+ const approved=courseCard?.querySelector('img');
+ if(approved){
+   const photo=approved.cloneNode(false);
+   photo.alt='';
+   item.append(photo);
+ }
+ const accent=row.style.getPropertyValue('--course');
+ if(accent)item.style.setProperty('--course',accent);
+ info.className='c27-upcoming-info';
+ info.append(ts,title,reserve);
+ item.append(info);upcomingList.append(item);
+});
+upcoming.hidden=!upcomingList.children.length;
+if(!upcoming.hidden)root.querySelector('.c27-hero-dates').href='#proximos-talleres';
 const legacy=root.querySelector('#c27-legacy');if(legacy&&now>=new Date('2026-12-05T11:30:00-06:00'))legacy.hidden=true;
 function courseRows(){return rows.filter(row=>!course.value||row.dataset.course===course.value);}
 function syncMonths(preferred){const valid=courseRows();const months=new Set(valid.map(row=>row.dataset.date.slice(5,7)));[...month.options].forEach(opt=>opt.disabled=!months.has(opt.value));const next=valid.find(row=>!past(row))||valid[0];month.value=months.has(preferred)?preferred:(next?next.dataset.date.slice(5,7):'');}
