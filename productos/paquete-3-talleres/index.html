@@ -33,8 +33,20 @@
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script>
+<style>
+.package-page .prod-hero{min-height:0;padding:clamp(1rem,4vw,3rem) 0 clamp(1.5rem,4vw,3.5rem);display:block}
+.package-page .prod-section{padding-top:clamp(1.5rem,4vw,3.2rem)}
+.package-page .prod-title{margin-top:.5rem}
+.package-page .prod-info-title{margin-top:0}
+.package-page .prod-img-wrap img{display:block}
+.package-body .wa-float{display:none}
+.package-actions{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1.1rem 0 .4rem}
+.package-actions a{min-height:44px;display:inline-flex;align-items:center}
+.package-actions a:not(.btn){text-decoration:underline;text-underline-offset:.22em}
+#paquete-fechas select{width:100%;min-height:44px}
+</style>
 </head>
-<body>
+<body class="package-body">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
 <div class="topbar">Llevando la salud natural a tu hogar</div>
@@ -74,11 +86,11 @@
   <a href="../../talleres/" onclick="toggleMenu()">Talleres</a>
   </div>
 
+<main id="main-content" class="package-page">
 <header class="prod-hero">
   <div class="container">
     <nav class="prod-breadcrumb" aria-label="Breadcrumb"><a href="../../">Inicio</a> <span class="breadcrumb-sep">›</span> <a href="../../productos/">Productos</a> <span class="breadcrumb-sep">›</span> <span aria-current="page">Paquete de 3 Talleres</span></nav>
-    <main id="main-content">
-<p class="prod-eyebrow">Talleres</p>
+    <p class="prod-eyebrow">Talleres</p>
     <h1 class="prod-title">Paquete de 3 Talleres</h1>
     <p class="prod-subtitle">Tres boletos por $1,700 en lugar de $2,100 — del mismo taller o de talleres distintos</p>
   </div>
@@ -91,38 +103,23 @@
         <img src="../../assets/images/paquete-tres-talleres-casa-tapputi-20261212.webp?v=f151e8cc6310" alt="Mesa de talleres de herbolaria con un mortero, productos de rosas, jabón y caléndula" loading="lazy" />
       </div>
       <div class="prod-info">
-        <p class="eyebrow">Colección Talleres</p>
-        <h2 class="prod-info-title">Paquete de 3 Talleres</h2>
-        <p class="prod-subtitle">Elige el taller de cada boleto. Pueden repetirse.</p>
-
-        <div class="form-group">
-          <label for="paqueteT1">Boleto 1</label>
-          <select id="paqueteT1" class="paquete-taller" onchange="document.getElementById('paqueteMsg').style.display='none'"></select>
-        </div>
-        <div class="form-group">
-          <label for="paqueteT2">Boleto 2</label>
-          <select id="paqueteT2" class="paquete-taller" onchange="document.getElementById('paqueteMsg').style.display='none'"></select>
-        </div>
-        <div class="form-group">
-          <label for="paqueteT3">Boleto 3</label>
-          <select id="paqueteT3" class="paquete-taller" onchange="document.getElementById('paqueteMsg').style.display='none'"></select>
-          <p id="paqueteMsg" role="alert" style="display:none;color:#B84C2A;margin-top:.4rem">Elige el taller de los tres boletos antes de agregar al carrito.</p>
-        </div>
+        <h2 class="prod-info-title">Elige tus boletos</h2>
         <div class="prod-price-box">
           <div class="prod-price-label">Precio del paquete</div>
-          <div class="prod-price" id="paquetePrice">$1,700 MXN</div>
-          <div class="prod-price-present">3 boletos · $2,100 sin paquete</div>
+          <div class="prod-price">$1,700 MXN</div>
+          <div class="prod-price-present">3 boletos · ahorras $400 frente al precio regular</div>
         </div>
-        <div class="add-to-cart-wrapper">
-          <div class="qty-stepper">
-            <button type="button" aria-label="Restar cantidad" onclick="decrementQty()">−</button>
-            <input type="number" id="productQty" value="1" min="1" aria-label="Cantidad"/>
-            <button type="button" aria-label="Sumar cantidad" onclick="incrementQty()">+</button>
-          </div>
-          <button class="btn btn-add-cart prod-add-btn" id="paqueteBtn" data-product-id="paquete-3-talleres" onclick="addCurrentProduct()">🛒 Agregar al carrito</button>
+        <p class="prod-subtitle">Elige una fecha por boleto. Si vienes con alguien, pueden elegir la misma.</p>
+        <div id="paquete-fechas" hidden>
+          <div class="form-group"><label for="paqueteT1">Boleto 1</label><select id="paqueteT1"></select></div>
+          <div class="form-group"><label for="paqueteT2">Boleto 2</label><select id="paqueteT2"></select></div>
+          <div class="form-group"><label for="paqueteT3">Boleto 3</label><select id="paqueteT3"></select></div>
         </div>
-        <p class="prod-meta-note" id="paqueteNota">Solo aparecen los talleres con fecha abierta. Al terminar por WhatsApp te pedimos nombre y WhatsApp de los asistentes.</p>
-
+        <div class="package-actions">
+          <a class="btn btn-add-cart" id="paquete-wa" href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20me%20interesa%20el%20Paquete%20de%203%20talleres" target="_blank" rel="noopener">Apartar por WhatsApp</a>
+          <a href="../../talleres/#calendario-2027">Ver calendario 2027</a>
+        </div>
+        <p class="prod-meta-note">Casa Tapputi confirma los lugares por WhatsApp. Pago por transferencia o en efectivo en Casa Tapputi.</p>
         <hr class="prod-divider" />
         <div class="prod-desc">
         <p>Cada taller cuesta $700 por persona. Si apartas tres boletos juntos pagas $1,700 en lugar de $2,100. Los tres boletos pueden ser para el mismo taller (por ejemplo, para ir acompañado) o para talleres distintos.</p>
@@ -180,58 +177,33 @@
 <script src="../../assets/js/cart-fixed.js?v=20261104a"></script>
 <script src="../../assets/js/product-total.js"></script>
 <script>
-function incrementQty(){const i=document.getElementById('productQty');i.value=parseInt(i.value)+1;}
-function decrementQty(){const i=document.getElementById('productQty');if(parseInt(i.value)>1)i.value=parseInt(i.value)-1;}
-/* Paquete de 3 talleres: $1,700 (decisión del Dr. Barrera, 2026-12-09; antes $1,200). Cada boleto puede ser del mismo taller o de talleres distintos.
-   Un taller deja de ofrecerse solo al empezar (inicio). Al agregar nuevos talleres, sumarlos a TALLERES con la fecha de inicio de su página. */
-const PAQUETE_PRECIO=1700;
-const TALLERES=[
-  {slug:'jabones-herbales',nombre:'Jabones Herbales Artesanales',fecha:'8 ago',inicio:'2026-08-08T11:30:00-06:00'},
-  {slug:'pomadas-herbales',nombre:'Pomadas Herbales',fecha:'22 ago',inicio:'2026-08-22T11:30:00-06:00'},
-  {slug:'perfume-solido',nombre:'Perfume Sólido Herbal',fecha:'5 sep',inicio:'2026-09-05T11:30:00-06:00'},
-  {slug:'cuidado-capilar',nombre:'Cuidado Capilar Herbal',fecha:'19 sep',inicio:'2026-09-19T11:30:00-06:00'},
-  {slug:'gel-facial',nombre:'Gel Facial Herbal',fecha:'26 sep',inicio:'2026-09-26T11:30:00-06:00'},
-  {slug:'balsamo-reparador',nombre:'Bálsamo Reparador Herbal',fecha:'10 oct',inicio:'2026-10-10T11:30:00-06:00'},
-  {slug:'plantas-ansiedad',nombre:'Plantas para Estrés y Ansiedad',fecha:'17 oct',inicio:'2026-10-17T11:30:00-06:00'},
-  {slug:'kit-medicinal',nombre:'Kit Medicinal Herbal',fecha:'24 oct',inicio:'2026-10-24T11:30:00-06:00'},
-  {slug:'plantas-poder',nombre:'Plantas de Poder',fecha:'31 oct',inicio:'2026-10-31T11:30:00-06:00'},
-  {slug:'masaje-descontracturante',nombre:'Masaje Descontracturante',fecha:'14 nov',inicio:'2026-11-14T11:30:00-06:00'},
-  {slug:'salud-digestiva',nombre:'Salud Digestiva Herbal',fecha:'21 nov',inicio:'2026-11-21T11:30:00-06:00'},
-  {slug:'masaje-deportivo',nombre:'Masaje Deportivo',fecha:'28 nov',inicio:'2026-11-28T11:30:00-06:00'},
-  {slug:'masaje-relajante',nombre:'Masaje Relajante',fecha:'5 dic',inicio:'2026-12-05T11:30:00-06:00'}
-];
-function talleresAbiertos(){return TALLERES.filter(t=>Date.now()<Date.parse(t.inicio));}
-function initPaquete(){
-  const abiertos=talleresAbiertos();
-  const sels=document.querySelectorAll('.paquete-taller');
-  sels.forEach(function(sel){
-    sel.innerHTML='<option value="">Elige el taller</option>'+abiertos.map(t=>'<option value="'+t.slug+'">'+t.nombre+' — '+t.fecha+'</option>').join('');
+(async function(){
+ const group=document.getElementById('paquete-fechas'), wa=document.getElementById('paquete-wa');
+ const base=new URL(wa.href), sels=[...group.querySelectorAll('select')];
+ const df=new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City',day:'numeric',month:'long'});
+ try{
+  const response=await fetch('/talleres/',{credentials:'same-origin'});
+  if(!response.ok)return;
+  const source=new DOMParser().parseFromString(await response.text(),'text/html');
+  const future=[...source.querySelectorAll('.c27-session[data-date]')].flatMap(row=>{
+   const day=row.dataset.date, name=row.querySelector('h4')?.textContent.trim();
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!name||new Date(day+'T11:30:00-06:00')<=new Date())return [];
+   return [{day,label:name+' · '+df.format(new Date(day+'T12:00:00-06:00'))}];
   });
-  if(!abiertos.length){
-    document.getElementById('paqueteNota').textContent='Por ahora no hay talleres con fecha abierta. Escríbenos por WhatsApp para saber cuándo sigue el siguiente.';
-    document.getElementById('paqueteBtn').disabled=true;
-    sels.forEach(function(sel){sel.disabled=true;});
+  if(!future.length)return;
+  for(const sel of sels){
+   sel.add(new Option('Elige una fecha',''));
+   for(const f of future)sel.add(new Option(f.label,f.day));
+   sel.addEventListener('change',()=>{
+    const chosen=sels.map((ss,i)=>ss.value?'Boleto '+(i+1)+': '+ss.selectedOptions[0].textContent:null).filter(Boolean);
+    const href=new URL(base);
+    if(chosen.length)href.searchParams.set('text','Hola, Casa Tapputi. Quiero consultar disponibilidad del paquete de 3 talleres ($1,700 MXN).\n'+chosen.join('\n'));
+    wa.href=href.toString();
+   });
   }
-}
-function addCurrentProduct(){
-  const sels=[1,2,3].map(n=>document.getElementById('paqueteT'+n));
-  if(sels.some(s=>!s.value)){
-    document.getElementById('paqueteMsg').style.display='block';
-    (sels.find(s=>!s.value)||sels[0]).focus();
-    return;
-  }
-  const elegidos=sels.map(s=>TALLERES.find(t=>t.slug===s.value)).sort((a,b)=>Date.parse(a.inicio)-Date.parse(b.inicio)||a.slug.localeCompare(b.slug));
-  addToCart({
-    id:'paquete-3-talleres-'+elegidos.map(t=>t.slug).join('+'),
-    variantId:'',
-    name:'Paquete de 3 talleres: '+elegidos.map(t=>t.nombre+' ('+t.fecha+')').join(' · '),
-    price:PAQUETE_PRECIO,
-    priceLabel:'$1,700 MXN',
-    image:'../../assets/images/paquete-tres-talleres-casa-tapputi-20261212.webp?v=f151e8cc6310',
-    quantity:Math.max(1,parseInt(document.getElementById("productQty").value)||1)
-  });
-}
-document.addEventListener('DOMContentLoaded',initPaquete);
+  group.hidden=false;
+ }catch(e){/* WhatsApp and the calendar remain available. */}
+})();
 </script>
 
 <a href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20me%20interesa%3A%20Paquete%20de%203%20talleres" class="wa-float" target="_blank" rel="noopener" aria-label="Chatea por WhatsApp">
