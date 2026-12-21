@@ -2,9 +2,9 @@
   "slug": "friega-cannabis",
   "title": "Friega Herbal Intensiva",
   "meta_description": "Sinergia de plantas medicinales de alta potencia. Para masaje en zonas musculares y articulares.",
-  "og_image": "https://casatapputi.com.mx/assets/images/friega-cannabis.webp",
-  "hero_image": "friega-cannabis.webp",
-  "product_image": "friega-cannabis.webp",
+  "og_image": "https://casatapputi.com.mx/assets/images/friega-casa-tapputi-125ml-grafito-20261220.webp",
+  "hero_image": "friega-casa-tapputi-125ml-grafito-20261220.webp",
+  "product_image": "friega-casa-tapputi-125ml-grafito-20261220.webp",
   "breadcrumb_name": "Friega Herbal Intensiva",
   "prod_eyebrow": "Cuidado Corporal",
   "prod_title": "Friega Herbal Intensiva",
@@ -20,14 +20,13 @@
   "variants": [
     {
       "section_label": "Presentación",
-      "label": "100 ml",
+      "label": "125 ml",
       "price": 250,
-      "price_label": "$250 MXN",
-      "variant_id": "variant_01KXKRE4E15AY110FFYE09DYW4"
+      "price_label": "$250 MXN"
     }
   ],
   "price_display": "$250 MXN",
-  "price_present": "100 ml",
+  "price_present": "125 ml",
   "meta_note": "Uso tópico exclusivamente. No ingerir.",
   "howto": {
     "eyebrow": "Aplicación local",
@@ -118,9 +117,10 @@
     "title": "¿Tienes dudas sobre este producto?",
     "subtitle": "Escríbenos por WhatsApp y te asesoramos personalmente."
   },
-  "wa_text": "Hola%20Casa%20Tapputi%2C%20me%20interesa%20la%20Friega%20Herbal%20Intensiva",
+  "wa_text": "Hola%2C%20Casa%20Tapputi.%20Me%20interesa%20la%20Friega%20Herbal%20Intensiva%20de%20125%20ml.%20Precio%20de%20lista%3A%20%24250%20MXN.",
   "schema_name": "Friega Herbal Intensiva",
   "schema_description": "Sinergia de plantas medicinales de alta potencia. Para masaje en zonas musculares y articulares.",
-  "schema_image": "friega-cannabis.webp",
-  "schema_price": 250
+  "schema_image": "friega-casa-tapputi-125ml-grafito-20261220.webp",
+  "schema_price": 250,
+  "pedido_whatsapp": true
 }
