@@ -80,8 +80,13 @@
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script>
+<style>
+.jabones-page .wa-float{background:#30383e;color:#f2f3f4;border:1px solid #87939d;box-shadow:none;animation:none}
+.jabones-page .btn-wa-message{background:#262d32;color:#f2f3f4!important;border:1px solid #8c969f;box-shadow:none}
+.jabones-page .wa-float:hover,.jabones-page .btn-wa-message:hover{background:#3e4a53;box-shadow:none}
+</style>
 </head>
-<body>
+<body class="jabones-page">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
 <div class="topbar">Llevando la salud natural a tu hogar</div>
@@ -178,9 +183,10 @@
             <div class="prod-price" id="dynamicPrice">$80 MXN</div>
             <div class="prod-price-present" id="dynamicUnit">$80 c/u</div>
           </div>
-          <button class="btn btn-add-cart prod-add-btn" id="btnAddJabones" disabled onclick="addJabonesToCart()">🛒 Agregar al carrito</button>
+          <button class="btn btn-add-cart prod-add-btn" id="btnAddJabones" disabled onclick="pedirJabonesWhatsApp()">Pedir por WhatsApp</button>
         </div>
 
+        <p class="prod-meta-note">Los pedidos se coordinan por WhatsApp, sin pago en esta página.</p>
         <p class="prod-meta-note">4 variedades: Menta Romero, Miel Avena, Violetas Lavanda y Jamaica Mandarina. Combínalas como quieras.</p>
         
         <hr class="prod-divider" />
@@ -330,10 +336,10 @@
 <script>
 /* ── Variedades y precios ─────────────────────────────── */
 const VARIETIES = [
-  { name: 'Menta Romero', variantId: 'variant_01KXKRE4KNPWB0ARHC88MGYH8D' },
-  { name: 'Miel Avena',    variantId: 'variant_01KXKRE4KN302BSH67Q50FC0GZ' },
-  { name: 'Violetas Lavanda', variantId: 'variant_01KXKRE4KP3Q4E3TFV8D4DKPDH' },
-  { name: 'Jamaica Mandarina', variantId: 'variant_01KXKRE4KNBSR89E23PRV70T3G' } // reusa variantId de Manzanilla & Bergamota (Medusa sin precios — no afecta)
+  { name: 'Menta Romero' },
+  { name: 'Miel Avena' },
+  { name: 'Violetas Lavanda' },
+  { name: 'Jamaica Mandarina' }
 ];
 
 let selectedTier = null;    // { tier: 1|6|12, price: number, total: number }
@@ -452,7 +458,7 @@ function updateUI() {
 
   if (selected === selectedTier.total) {
     btn.disabled = false;
-    btn.textContent = '🛒 Agregar al carrito';
+    btn.textContent = 'Pedir por WhatsApp';
   } else {
     btn.disabled = true;
     if (selectedTier.tier === 1) {
@@ -466,37 +472,21 @@ function updateUI() {
   unitBox.textContent = '$' + (selectedTier.price / selectedTier.total) + ' c/u';
 }
 
-function addJabonesToCart() {
-  if (!selectedTier) return;
-  const selected = Object.values(varietyCounts).reduce((a,b) => a+b, 0);
-  if (selected !== selectedTier.total) return;
-
-  // Construir nombre del bundle
-  const parts = VARIETIES
-    .filter(v => varietyCounts[v.name] > 0)
-    .map(v => varietyCounts[v.name] + ' ' + v.name);
-
-  let bundleName;
-  if (selectedTier.tier === 1) {
-    bundleName = 'Jabón Herbal ' + parts[0];
-  } else if (selectedTier.tier === 6) {
-    bundleName = 'Paquete 6 Jabones (' + parts.join(', ') + ')';
-  } else {
-    bundleName = 'Docena Jabones (' + parts.join(', ') + ')';
-  }
-
-  // Usar variantId de la primera variedad con cantidad > 0 como representante
-  const firstVar = VARIETIES.find(v => varietyCounts[v.name] > 0);
-
-  addToCart({
-    id: 'jabones-tier-' + selectedTier.tier,
-    variantId: firstVar ? firstVar.variantId : 'variant_01KXKRE4KNPWB0ARHC88MGYH8D',
-    name: bundleName,
-    price: selectedTier.price,
-    priceLabel: '$' + selectedTier.price.toLocaleString('es-MX') + ' MXN',
-    image: '../../assets/images/jabones-herbales-editorial-20261212.webp?v=ca1a41fb4f19',
-    quantity: 1
-  });
+function pedirJabonesWhatsApp() {
+    if (!selectedTier) return;
+    const selected = Object.values(varietyCounts).reduce((a,b) => a+b, 0);
+    if (selected !== selectedTier.total) return;
+    const lines = VARIETIES.filter(v => varietyCounts[v.name] > 0)
+      .map(v => varietyCounts[v.name] + ' × ' + v.name);
+    const mensaje = [
+      'Hola, Casa Tapputi. Quiero pedir estos jabones herbales:',
+      ...lines, 'Total de piezas: ' + selected,
+      'Precio de lista: $' + selectedTier.price.toLocaleString('es-MX') + ' MXN',
+      '¿Me confirman disponibilidad y entrega?'
+    ].join('\n');
+    const link = new URL('https://wa.me/525563707034');
+    link.searchParams.set('text', mensaje);
+    window.open(link.href, '_blank', 'noopener');
 }
 </script>
 
