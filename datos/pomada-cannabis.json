@@ -2,9 +2,9 @@
   "slug": "pomada-cannabis",
   "title": "Pomada Herbal Intensiva",
   "meta_description": "Sinergia de plantas medicinales de alta potencia. Para masaje en zonas musculares y articulares.",
-  "og_image": "https://casatapputi.com.mx/assets/images/pomada-cannabis.webp",
-  "hero_image": "pomada-cannabis.webp",
-  "product_image": "pomada-cannabis.webp",
+  "og_image": "https://casatapputi.com.mx/assets/images/pomada-herbal-intensiva-casa-tapputi-20261212.webp",
+  "hero_image": "pomada-herbal-intensiva-casa-tapputi-20261212.webp",
+  "product_image": "pomada-herbal-intensiva-casa-tapputi-20261212.webp",
   "breadcrumb_name": "Pomada Herbal Intensiva",
   "prod_eyebrow": "Cuidado Facial",
   "prod_title": "Pomada Herbal Intensiva",
@@ -20,14 +20,13 @@
   "variants": [
     {
       "section_label": "Presentaciones",
-      "label": "50 gr",
+      "label": "50 g",
       "price": 200,
-      "price_label": "$200 MXN",
-      "variant_id": "variant_01KXKRE50RWBX2YCF663WQGWKG"
+      "price_label": "$200 MXN"
     }
   ],
   "price_display": "$200 MXN",
-  "price_present": "50 gr",
+  "price_present": "50 g",
   "meta_note": "Uso tópico. No ingerir.",
   "howto": {
     "eyebrow": "Aplicación local",
@@ -118,9 +117,10 @@
     "title": "¿Tienes dudas sobre este producto?",
     "subtitle": "Escríbenos por WhatsApp y te asesoramos personalmente."
   },
-  "wa_text": "Hola%20Casa%20Tapputi%2C%20me%20interesa%20la%20Pomada%20Herbal%20Intensiva",
+  "wa_text": "Hola%2C%20Casa%20Tapputi.%20Me%20interesa%20la%20Pomada%20Herbal%20Intensiva%20de%2050%20g.%20Precio%20de%20lista%3A%20%24200%20MXN.",
   "schema_name": "Pomada Herbal Intensiva",
   "schema_description": "Sinergia de plantas medicinales de alta potencia. Para masaje en zonas musculares y articulares.",
-  "schema_image": "pomada-cannabis.webp",
-  "schema_price": 200
+  "schema_image": "pomada-herbal-intensiva-casa-tapputi-20261212.webp",
+  "schema_price": 200,
+  "pedido_whatsapp": true
 }
