@@ -173,57 +173,11 @@
   </div>
 </section>
 
-<!-- SELECTOR DE $700 -->
-<section style="padding-bottom:40px">
-  <div class="container">
-    <h2 class="section-title">Elige tus boletos</h2>
-    <div class="tiers" id="tierSelector">
-      <!-- ═══ CONFIG: TIERS — define precios y cantidades ═══
-        Cada tier: data-tier="CANTIDAD" data-qty="CANTIDAD" data-price="PRECIO"
-        El precio en calcCustomPrice() DEBE coincidir (línea ~450)
-        Puedes agregar o quitar tiers libremente.
-      ═══════════════════════════════════════════════════ -->
-      <div class="tier" data-tier="1" data-qty="1" data-price="700" onclick="selectTier(this)">
-        <div class="tier-icon">🎫</div>
-        <h3>Individual</h3>
-        <div class="price">$700</div>
-        <div class="desc">1 boleto</div>
-        <div class="qty-tag">1 persona</div>
-      </div>
-      <div class="tier" data-tier="3" data-qty="3" data-price="1700" onclick="selectTier(this)">
-        <div class="tier-icon">🎫🎫🎫</div>
-        <h3>Pack 3</h3>
-        <div class="price">$1,700</div>
-        <div class="desc">3 boletos</div>
-        <div class="qty-tag">3 personas</div>
-      </div>
-      <!-- Tier personalizado: el usuario elige cantidad. Precios en calcCustomPrice(). -->
-      <div class="tier tier-custom" id="tierCustom" onclick="selectCustomTier()">
-        <div class="tier-icon">🎫✨</div>
-        <h3>Personalizado</h3>
-        <div class="price" id="customPrice">$700</div>
-        <div class="desc">Tú eliges cuántos boletos</div>
-        <div class="qty-input-row" onclick="event.stopPropagation()">
-          <button onclick="changeCustomQty(-1)" aria-label="Menos">−</button>
-          <input type="number" id="customQty" value="1" min="1" max="20" onchange="onCustomQtyChange()" />
-          <button onclick="changeCustomQty(1)" aria-label="Más">+</button>
-        </div>
-      </div>
-    </div>
-
-    <p style="text-align:center;margin-top:1.2rem;font-size:.95rem">¿Prefieres boletos para talleres distintos? <a href="../../productos/paquete-3-talleres/" style="color:var(--miel)">Arma tu paquete de 3 talleres por $1,700</a>.</p>
-
-    <!-- FORMULARIO DINÁMICO -->
-    <div class="form-section" id="formSection">
-      <h3 style="text-align:center; color:var(--miel); margin-bottom:20px" id="formTitle">Datos de los asistentes</h3>
-      <div id="personFields"></div>
-      <div class="msg" id="formMsg"></div>
-      <button class="btn-primary" id="btnComprar" onclick="procesarCompra()">Apartar por WhatsApp 💬</button>
-    </div>
-
-  </div>
+<section class="container" aria-labelledby="archivo-titulo" style="padding:0 1rem 2.5rem;text-align:center">
+  <h2 class="section-title" id="archivo-titulo">Este taller ya se realizó</h2>
+  <p>Esta ficha forma parte del archivo de 2026.</p>
+  <p><a class="btn" href="../" style="margin-top:.8rem;color:#f2f3f4;background:#30383e;border:1px solid #87939d">Ver calendario de talleres 2027</a></p>
 </section>
-
 </main>
 <footer>
   <div class="container">
@@ -241,135 +195,9 @@
 <script defer src="../../assets/js/auth-client.js"></script>
 <script defer src="../../assets/js/auth-nav.js"></script>
 
-<script>
-// ══════════════════════════════════════════════════════
-// CONFIG JS: Cambia estos valores para cada evento nuevo
-// ══════════════════════════════════════════════════════
-var EVENT_NAME = 'Masaje Descontracturante';
-var EVENT_DATE = '14 de noviembre 2026';
-var EVENT_INICIO = '2026-11-14T11:30:00-06:00';
-var EVENT_LOCATION = 'Huerto Roma Verde';
-var ORDER_PREFIX = 'taller-curso-masaje1';   // Prefijo para identificar tickets en el admin
-var PRECIO_INDIVIDUAL = 700;       // Precio por boleto individual
-var PRECIO_PACK_3 = 1700;            // Precio del pack de 3
-var PRECIO_PACK_5 = null;            // Pack de 5 retirado (9-dic-2026)
-// ══════════════════════════════════════════════════════
 
-var selectedTier = null;
-
-function getPrecioFinal() { return selectedTier ? selectedTier.price : 0; }
-
-function updatePrecioFinal() {
-  var btn = document.getElementById('btnComprar');
-  btn.textContent = 'Apartar por WhatsApp 💬';
-  btn.className = 'btn-primary';
-  btn.style.background = '';
-}
-
-function selectTier(el) {
-  document.querySelectorAll('.tier').forEach(function(t){ t.classList.remove('selected'); });
-  el.classList.add('selected');
-  selectedTier = { tier:el.dataset.tier, qty:parseInt(el.dataset.qty), price:parseInt(el.dataset.price) };
-  buildForm();
-}
-
-function calcCustomPrice(qty) {
-  if (qty === 3) return PRECIO_PACK_3;
-  return qty * PRECIO_INDIVIDUAL;
-}
-
-function selectCustomTier() {
-  var qty = parseInt(document.getElementById('customQty').value) || 1;
-  if (qty < 1) qty = 1;
-  if (qty > 20) qty = 20;
-  document.getElementById('customQty').value = qty;
-  document.querySelectorAll('.tier').forEach(function(t){ t.classList.remove('selected'); });
-  document.getElementById('tierCustom').classList.add('selected');
-  selectedTier = { tier:'custom', qty:qty, price:calcCustomPrice(qty) };
-  buildForm();
-}
-
-function changeCustomQty(delta) {
-  var input = document.getElementById('customQty');
-  var qty = (parseInt(input.value) || 1) + delta;
-  if (qty < 1) qty = 1;
-  if (qty > 20) qty = 20;
-  input.value = qty;
-  onCustomQtyChange();
-}
-
-function onCustomQtyChange() {
-  var qty = parseInt(document.getElementById('customQty').value) || 1;
-  if (qty < 1) qty = 1;
-  if (qty > 20) qty = 20;
-  document.getElementById('customQty').value = qty;
-  var price = calcCustomPrice(qty);
-  var priceEl = document.getElementById('customPrice');
-  if (qty === 3 && PRECIO_PACK_3 < PRECIO_INDIVIDUAL * 3) {
-    priceEl.textContent = '$' + PRECIO_PACK_3.toLocaleString() + ' (ahorras $' + (PRECIO_INDIVIDUAL * 3 - PRECIO_PACK_3) + ')';
-  } else { priceEl.textContent = '$' + price.toLocaleString(); }
-  if (document.getElementById('tierCustom').classList.contains('selected')) selectCustomTier();
-}
-
-function buildForm() {
-  var section = document.getElementById('formSection');
-  var fields = document.getElementById('personFields');
-  document.getElementById('formMsg').classList.remove('active');
-  if (!selectedTier) { section.classList.remove('active'); return; }
-  section.classList.add('active');
-  var html = '';
-  for (var i = 1; i <= selectedTier.qty; i++) {
-    html += '<div class="person-fields"><h4>👤 Asistente ' + i + '</h4>' +
-      '<div class="field"><label>Nombre</label><input type="text" id="name_' + i + '" placeholder="Nombre" required /></div>' +
-      '<div class="field"><label>Apellido</label><input type="text" id="last_' + i + '" placeholder="Apellido" required /></div>' +
-      '<div class="field"><label>WhatsApp</label><input type="tel" id="wa_' + i + '" placeholder="55-1234-5678" required /></div></div>';
-  }
-  fields.innerHTML = html;
-  updatePrecioFinal();
-}
-
-function procesarCompra() {
-  if (!selectedTier) return;
-  var attendees = [];
-  var valid = true;
-  for (var i = 1; i <= selectedTier.qty; i++) {
-    var name = document.getElementById('name_' + i).value.trim();
-    var last = document.getElementById('last_' + i).value.trim();
-    var wa = document.getElementById('wa_' + i).value.trim();
-    if (!name || !last || !wa) { valid = false; break; }
-    attendees.push({ name:name, last_name:last, whatsapp:wa });
-  }
-  var msg = document.getElementById('formMsg');
-  if (!valid) {
-    msg.className = 'msg msg-error active';
-    msg.textContent = '⚠️ Completa todos los campos de cada asistente.';
-    return;
-  }
-  var lines = [
-    'Hola Casa Tapputi, quiero apartar lugar para el taller: ' + EVENT_NAME,
-    'Fecha: ' + EVENT_DATE,
-    'Lugar: ' + EVENT_LOCATION,
-    'Número de boletos: ' + selectedTier.qty,
-    'Total: $' + getPrecioFinal().toLocaleString() + ' MXN', '', 'Asistentes:'
-  ];
-  attendees.forEach(function(attendee, index) {
-    lines.push((index + 1) + '. Nombre: ' + attendee.name);
-    lines.push('   Apellido: ' + attendee.last_name);
-    lines.push('   WhatsApp: ' + attendee.whatsapp);
-  });
-  window.location.href = 'https://wa.me/525563707034?text=' + encodeURIComponent(lines.join('\n'));
-}
-</script>
 <script src="../../assets/js/search.js?v=20260906a" defer></script>
 <!-- Cierra la venta cuando empieza el taller. -->
-<script>
-(function () {
-  if (new Date() < new Date(EVENT_INICIO)) return;
-  var selector = document.getElementById('tierSelector');
-  if (!selector) return;
-  var seccion = selector.closest('section');
-  seccion.innerHTML = '<div class="container" style="text-align:center"><h2 class="section-title">Este taller ya se realizó</h2><p><a href="../" style="color:var(--miel)">Ver próximos talleres</a></p></div>';
-})();
-</script>
+
 </body>
 </html>
