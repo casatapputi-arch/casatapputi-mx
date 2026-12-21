@@ -38,8 +38,14 @@
   <!-- MercadoPago SDK V2 -->
 <script src="https://sdk.mercadopago.com/js/v2"></script>
 <script>const mp=new MercadoPago('APP_USR-5215e212-ea55-41df-ad06-c828ebdfc562');</script>
+<style>
+.carrito-page .page-hero{min-height:0;padding:clamp(2rem,6vw,4rem) 0;background-position:center 46%}
+.carrito-page .wa-float{background:#30383e;color:#f2f3f4;border:1px solid #87939d;box-shadow:none;animation:none}
+.carrito-page a.btn-wa-checkout,.carrito-page button.btn-wa-checkout{background:#262d32;color:#f2f3f4!important;border:1px solid #8c969f;box-shadow:none}
+.carrito-page .wa-float:hover,.carrito-page a.btn-wa-checkout:hover,.carrito-page button.btn-wa-checkout:hover{background:#3e4a53;color:#fff!important;box-shadow:none}
+</style>
 </head>
-<body>
+<body class="carrito-page">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
 <div class="topbar">Llevando la salud natural a tu hogar</div>
