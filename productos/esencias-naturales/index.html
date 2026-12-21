@@ -33,8 +33,14 @@
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script>
+<style>
+.esencias-page [hidden]{display:none!important}
+.esencias-page .wa-float{background:#30383e;color:#f2f3f4;border:1px solid #87939d;box-shadow:none;animation:none}
+.esencias-page .btn-wa-message{background:#262d32;color:#f2f3f4!important;border:1px solid #8c969f;box-shadow:none}
+.esencias-page .wa-float:hover,.esencias-page .btn-wa-message:hover{background:#3e4a53;box-shadow:none}
+</style>
 </head>
-<body>
+<body class="esencias-page">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
 <div class="topbar">Llevando la salud natural a tu hogar</div>
@@ -115,7 +121,7 @@
             <span class="prod-variant-content"><strong>3 esencias de 8 ml</strong><span class="prod-variant-price">$1,800 MXN</span></span>
           </label>
         </div>
-        <p class="eyebrow" style="margin:1.1rem 0 .6rem">Elige tu aroma</p>
+        <p class="eyebrow" id="aromaEtiqueta" style="margin:1.1rem 0 .6rem">Elige tu aroma</p>
         <select id="aromaSelect" class="prod-aroma-select" onchange="updateProductPrice()" aria-label="Elige tu aroma">
           <option value="Violetas">Violetas</option>
           <option value="Nardo">Nardo</option>
@@ -141,7 +147,11 @@
           <div class="prod-price" id="displayPrice">$400 MXN</div>
           <div class="prod-price-present">4 ml</div>
         </div>
-        <div class="add-to-cart-wrapper">
+        <div id="esencias-paquete" hidden>
+          <p class="prod-meta-note">Consulta por WhatsApp los aromas disponibles para el paquete.</p>
+          <a class="btn btn-add-cart" href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20quiero%20consultar%20el%20paquete%20de%20tres%20Esencias%20Naturales%20de%208%20ml." target="_blank" rel="noopener">Consultar paquete por WhatsApp</a>
+        </div>
+        <div class="add-to-cart-wrapper" id="esencias-compra">
           <div class="qty-stepper">
             <button type="button" aria-label="Restar cantidad" onclick="decrementQty()">−</button>
             <input type="number" id="productQty" value="1" min="1" aria-label="Cantidad"/>
@@ -228,8 +238,8 @@
           </div>
         </div>
       </article>
-      <article class="shop-card" data-product-id="oleo-masaje" data-product-name="Óleo para Masaje" data-product-price="150" data-product-price-label="desde $150 MXN" data-product-image="../../assets/images/oleo-masaje.webp">
-        <a href="../oleo-masaje/"><img src="../../assets/images/oleo-masaje.webp" alt="Óleo para Masaje" loading="lazy"></a>
+      <article class="shop-card" data-product-id="oleo-masaje" data-product-name="Óleo para Masaje" data-product-price="150" data-product-price-label="desde $150 MXN" data-product-image="../../assets/images/oleo-masaje-35ml-mortero-casa-tapputi.webp">
+        <a href="../oleo-masaje/"><img src="../../assets/images/oleo-masaje-35ml-mortero-casa-tapputi.webp" alt="Óleo para Masaje" loading="lazy"></a>
         <div class="shop-body">
           <h3><a href="../oleo-masaje/">Óleo para Masaje</a></h3>
           <p class="shop-desc">Fusión sensorial que nutre la piel.</p>
@@ -303,6 +313,11 @@ function updateProductPrice(){
   const price=parseInt(pres.dataset.price);
   document.getElementById('displayPrice').textContent='$'+price.toLocaleString('es-MX')+' MXN';
   document.querySelector('.prod-price-present').textContent=pres.value;
+  const esPaquete=pres.value==='3 de 8 ml';
+  document.getElementById('esencias-compra').hidden=esPaquete;
+  document.getElementById('esencias-paquete').hidden=!esPaquete;
+  document.getElementById('aromaSelect').hidden=esPaquete;
+  document.getElementById('aromaEtiqueta').hidden=esPaquete;
   if(window._productTotalRefresh)window._productTotalRefresh();
 }
 updateProductPrice();
