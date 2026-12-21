@@ -6,9 +6,6 @@
   <title>Talleres y cursos de herbolaria en CDMX 2027 — Casa Tapputi</title>
   <meta name="description" content="Aprende a hacer jabones, pomadas, tinturas, perfumes sólidos, gel facial y fermentos en Huerto Roma Verde, Roma Sur. Sábados de 2027, $700 con materiales." />
   <link rel="stylesheet" href="../assets/css/main.glaciar-20261211.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../assets/images/casa-tapputi-logo.webp">
 
   <link rel="canonical" href="https://casatapputi.com.mx/talleres/">
@@ -253,49 +250,47 @@ body.talleres-editorial-2027 footer .footer-bottom span{display:block;margin-bot
 .c27 .c27-upcoming-list li:not(:first-child) img{align-self:start;margin-top:.3rem}
 }
 </style>
+  <link rel="stylesheet" href="/assets/css/casa-20261220.css">
 </head>
 <body class="talleres-editorial-2027">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-<div class="topbar">La esencia es el lenguaje de la Tierra</div>
-
-<nav>
+<nav class="casa-nav" aria-label="Principal">
   <div class="nav-inner">
-    <a href="../" class="nav-logo">
-      <img src="../assets/images/casa-tapputi-logo.webp" alt="Casa Tapputi" />
-      <span class="wordmark">CASA TAPPUTI</span>
-    </a>
+    <button type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h14"/></svg></button>
+    <a href="/" class="nav-logo"><img src="/assets/images/inicio-2027-0b6375b2f66d86.png" width="2109" height="370" alt="Casa Tapputi"></a>
     <ul class="nav-links">
-      <li><a href="../productos/">Productos</a></li>
+      <li><a href="/productos/">Productos</a></li>
+      <li><a href="/talleres/" aria-current="page">Talleres</a></li>
       <li><a href="/productos/talabarteria/">Talabartería</a></li>
-      <li><a href="../eventos/">Eventos</a></li>
-      <li><a href="../talleres/">Talleres</a></li>
-      </ul>
-    <div class="nav-search-bar" id="openSpotlightBtn" role="button" tabindex="0" aria-label="Abrir buscador Spotlight">
-        <input type="text" class="nav-search-input" placeholder="Buscar en la botica..." readonly tabindex="-1" />
+      <li><a href="/eventos/">Eventos</a></li>
+      <li><a href="/nosotros/">La casa</a></li>
+      <li class="casa-cuenta"><a href="/mis-boletos.html" aria-label="Mi cuenta y mis boletos" title="Mis boletos">Mis boletos</a><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></li>
+    </ul>
+    <div class="casa-tools">
+      <button type="button" id="openSpotlightBtn" aria-label="Buscar en Casa Tapputi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg></button>
+      <a href="/tienda/carrito.html" class="cart-icon" aria-label="Carrito de compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.75h15l1 13.5h-17z"/><path d="M8 10V6.5a4 4 0 0 1 8 0V10"/></svg><span class="cart-count" aria-live="polite" style="display:none">0</span></a>
     </div>
-    <a href="../tienda/carrito.html" class="cart-icon" aria-label="Carrito de compras">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        <span class="cart-count" style="display:none" aria-live="polite" aria-label="0 productos en el carrito">0</span>
-      </a>
-    <div class="nav-social">
-      <a href="https://www.instagram.com/casatapputi?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-      <a href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20vi%20los%20talleres" aria-label="WhatsApp" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-      </a>
-    </div>
-    <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   </div>
 </nav>
-<main id="main-content">
-<div class="mobile-menu" id="mobileMenu">
-  <a href="../productos/" onclick="toggleMenu()">Productos</a>
-  <a href="/productos/talabarteria/" onclick="toggleMenu()">Talabartería</a>
-  <a href="../eventos/" onclick="toggleMenu()">Eventos</a>
-  <a href="../talleres/" onclick="toggleMenu()">Talleres</a>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú de Casa Tapputi" inert>
+  <button type="button" class="cerrar-menu" aria-label="Cerrar menú" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14 M19 5 5 19"/></svg></button>
+  <a href="/productos/">Productos</a>
+    <a href="/talleres/" aria-current="page">Talleres</a>
+    <a href="/productos/talabarteria/">Talabartería</a>
+    <a href="/eventos/">Eventos</a>
+    <a href="/nosotros/">La casa</a>
+    <a href="/experiencias/">Experiencias</a>
+    <a href="/servicios/">Marca privada</a>
+    <a href="/blog/">Blog</a>
+    <a href="/mis-boletos.html">Mis boletos</a>
+    <a href="https://wa.me/525563707034" rel="noopener" target="_blank">WhatsApp de la casa</a>
 </div>
-
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+<main id="main-content">
+
+
+
 <div class="c27"><header class="c27-hero"><div class="c27-hero-visual" aria-hidden="true"><img src="../assets/images/cursos-2027/portada-editorial.jpg" alt="" width="638" height="321" fetchpriority="high" decoding="async"></div><div class="c27-wrap"><p class="c27-hero-label" aria-hidden="true">Talleres</p><h1 aria-label="Talleres 2027">2027</h1><p class="c27-intro">Herbolaria práctica<br>para la vida cotidiana.</p><a class="c27-hero-dates" href="#calendario-2027">Ver próximas fechas <span aria-hidden="true">↓</span></a></div></header>
 <section class="c27-facts" aria-label="Información del programa"><div class="c27-wrap c27-facts-grid"><div><strong>47 sesiones</strong><span>16 de enero — 18 de diciembre</span></div><div><strong>8 talleres</strong><span>Prácticos y presenciales</span></div><div><strong>Sábados</strong><span>11:30–14:30 h</span></div><div><strong>Huerto Roma Verde</strong><span>Jalapa 234, Roma Sur, CDMX</span></div></div></section>
 <section class="c27-pricing" aria-label="Precios y reservas"><div class="c27-wrap c27-price-grid"><div><p>Precio por taller</p><strong>$700 <small>MXN</small></strong><span>Materiales incluidos</span></div><div><p>Precio anticipado</p><strong>$630 <small>MXN</small></strong><span>En efectivo presencial hasta 7 días antes</span></div><div><p>Paquete de tres talleres</p><strong>$1,700 <small>MXN</small></strong><span>Elige tres · transferencia o efectivo en Casa Tapputi</span></div><div class="c27-reserve"><p>Reservas y coordinación por WhatsApp</p><a href="#calendario-2027" class="c27-jump" data-open-reservations>Apartar mi lugar <span aria-hidden="true">→</span></a></div></div></section><div class="c27-wrap">
@@ -362,37 +357,36 @@ body.talleres-editorial-2027 footer .footer-bottom span{display:block;margin-bot
 <section class="c27-month" data-month="12" aria-labelledby="mes-12"><h3 id="mes-12"><small>12</small> Diciembre</h3><article class="c27-session" id="sesion-2027-12-04" data-course="balsamo" data-date="2027-12-04" data-limit="2027-11-27" style="--course:#D0BB86"><time datetime="2027-12-04">4</time><div><h4><a href="#curso-balsamo"><i></i>Bálsamo Herbal</a></h4><p>11:30–14:30 h · $700 MXN</p><p class="c27-offer">$630 en efectivo presencial hasta el 27 de noviembre de 2027.</p></div><a class="c27-wa" href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20me%20interesa%20reservar%20B%C3%A1lsamo%20Herbal%20del%20s%C3%A1bado%204%20de%20diciembre%20de%202027%20(11%3A30%E2%80%9314%3A30%20h).%20Precio%20general%20%24700%20MXN%20por%20persona%2C%20materiales%20incluidos.%20%C2%BFMe%20confirman%20disponibilidad%20y%20c%C3%B3mo%20realizar%20el%20pago%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Bálsamo Herbal el 4 de diciembre de 2027 por WhatsApp">Reservar por WhatsApp</a><span class="c27-past" hidden>Fecha pasada</span></article>
 <article class="c27-session" id="sesion-2027-12-11" data-course="kit" data-date="2027-12-11" data-limit="2027-12-04" style="--course:#C7828B"><time datetime="2027-12-11">11</time><div><h4><a href="#curso-kit"><i></i>Kit de Primeros Auxilios Herbales</a></h4><p>11:30–14:30 h · $700 MXN</p><p class="c27-offer">$630 en efectivo presencial hasta el 4 de diciembre de 2027.</p></div><a class="c27-wa" href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20me%20interesa%20reservar%20Kit%20de%20Primeros%20Auxilios%20Herbales%20del%20s%C3%A1bado%2011%20de%20diciembre%20de%202027%20(11%3A30%E2%80%9314%3A30%20h).%20Precio%20general%20%24700%20MXN%20por%20persona%2C%20materiales%20incluidos.%20%C2%BFMe%20confirman%20disponibilidad%20y%20c%C3%B3mo%20realizar%20el%20pago%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Kit de Primeros Auxilios Herbales el 11 de diciembre de 2027 por WhatsApp">Reservar por WhatsApp</a><span class="c27-past" hidden>Fecha pasada</span></article>
 <article class="c27-session" id="sesion-2027-12-18" data-course="fermentos" data-date="2027-12-18" data-limit="2027-12-11" style="--course:#A9B78B"><time datetime="2027-12-18">18</time><div><h4><a href="#curso-fermentos"><i></i>Fermentos y Herbolaria Digestiva</a></h4><p>11:30–14:30 h · $700 MXN</p><p class="c27-offer">$630 en efectivo presencial hasta el 11 de diciembre de 2027.</p></div><a class="c27-wa" href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20me%20interesa%20reservar%20Fermentos%20y%20Herbolaria%20Digestiva%20del%20s%C3%A1bado%2018%20de%20diciembre%20de%202027%20(11%3A30%E2%80%9314%3A30%20h).%20Precio%20general%20%24700%20MXN%20por%20persona%2C%20materiales%20incluidos.%20%C2%BFMe%20confirman%20disponibilidad%20y%20c%C3%B3mo%20realizar%20el%20pago%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Fermentos y Herbolaria Digestiva el 18 de diciembre de 2027 por WhatsApp">Reservar por WhatsApp</a><span class="c27-past" hidden>Fecha pasada</span></article>
-<div class="c27-session c27-rest" data-rest="1" data-date="2027-12-25"><time datetime="2027-12-25">25</time><div><strong>Navidad</strong><p>Descanso · sin curso</p></div></div></section></details><details class="c27-payment-panel"><summary>Precios, promociones y formas de pago</summary><div class="c27-callout"><strong>$700 MXN por persona · materiales incluidos.</strong><p>Reservas y coordinación de pagos exclusivamente por WhatsApp. La solicitud no confirma el lugar hasta recibir la confirmación de Casa Tapputi.</p><p>Promoción de los flyers: 10% de descuento ($630 MXN), pagando anticipadamente en efectivo directamente en Casa Tapputi hasta siete días antes del curso. No aplica a pagos a distancia.</p><p><strong>Paquete de 3 cursos: $1,700 MXN</strong>, pago único. Tres cursos cualesquiera del calendario 2027, en cualquier fecha (por separado serían $2,100 MXN). Se paga por transferencia bancaria con captura del comprobante o en efectivo directamente en Casa Tapputi; se aparta por WhatsApp.</p></div></details></section><details class="c27-legacy" id="c27-legacy"><summary>Último taller del ciclo 2026</summary><p>Masaje Relajante · sábado 5 de diciembre de 2026 · 11:30–14:30 h · $500 MXN (programa 2026).</p><a class="c27-wa" href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20quisiera%20consultar%20disponibilidad%20y%20pago%20del%20taller%20Masaje%20Relajante%20del%205%20de%20diciembre%20de%202026." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></details><div class="c27-end"><p>¿Tienes dudas? <a href="https://wa.me/525563707034" target="_blank" rel="noopener noreferrer">WhatsApp: 55 6370 7034</a>.</p><p>Los talleres son formativos. Los preparados herbales no sustituyen la atención médica ni los primeros auxilios convencionales.</p></div></div></div>
+<div class="c27-session c27-rest" data-rest="1" data-date="2027-12-25"><time datetime="2027-12-25">25</time><div><strong>Navidad</strong><p>Descanso · sin curso</p></div></div></section></details><details class="c27-payment-panel"><summary>Precios, promociones y formas de pago</summary><div class="c27-callout"><strong>$700 MXN por persona · materiales incluidos.</strong><p>Reservas y coordinación de pagos exclusivamente por WhatsApp. La solicitud no confirma el lugar hasta recibir la confirmación de Casa Tapputi.</p><p>Promoción de los flyers: 10% de descuento ($630 MXN), pagando anticipadamente en efectivo directamente en Casa Tapputi hasta siete días antes del curso. No aplica a pagos a distancia.</p><p><strong>Paquete de 3 cursos: $1,700 MXN</strong>, pago único. Tres cursos cualesquiera del calendario 2027, en cualquier fecha (por separado serían $2,100 MXN). Se paga por transferencia bancaria con captura del comprobante o en efectivo directamente en Casa Tapputi; se aparta por WhatsApp.</p></div></details></section><div class="c27-end"><p>¿Tienes dudas? <a href="https://wa.me/525563707034" target="_blank" rel="noopener noreferrer">WhatsApp: 55 6370 7034</a>.</p><p>Los talleres son formativos. Los preparados herbales no sustituyen la atención médica ni los primeros auxilios convencionales.</p></div></div></div>
 </main>
-<footer>
+<footer class="casa-pie">
   <div class="container">
     <div class="footer-inner">
-      <div class="footer-brand">
-        <span class="wordmark">CASA TAPPUTI</span>
-        <p>Taller de herbolaria<br>Conservando las fórmulas de Tapputi, la primera química y perfumista de la historia quién destilaba flores, mirra y bálsamos para capturar el alma de la naturaleza.</p>
-      </div>
+      <a href="/" class="marca-pie"><img src="/assets/images/inicio-2027-0b6375b2f66d86.png" width="2109" height="370" alt="Casa Tapputi"></a>
       <div class="footer-col">
-        <h4>Explorar</h4>
-        <ul>
-          <li><a href="../productos/">Productos</a></li>
-          <li><a href="/productos/talabarteria/">Talabartería</a></li>
-          <li><a href="../talleres/">Talleres</a></li>
-        </ul>
+        <h4>Visítanos</h4>
+        <p>Huerto Roma Verde<br>Jalapa 234, Roma Sur<br>Ciudad de México</p>
+        <p>Lunes a domingo · 10 a 18 h</p>
       </div>
       <div class="footer-col">
         <h4>Contacto</h4>
         <ul>
-          <li>Lunes – Domingo · 10am – 6pm</li>
-          <li>Taller de Herbolaria en Jalapa 234, Roma Sur,<br>Cuauhtémoc, 06760, CDMX</li>
-          <li><a href="tel:+525563707034">55-6370-7034</a></li>
-          <li><a href="tel:+525563707034">(52) 55-6370-7034</a></li>
+          <li><a href="https://wa.me/525563707034" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="tel:+525563707034">55 6370 7034</a></li>
+          <li><a href="https://www.instagram.com/casatapputi/" rel="noopener" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="/experiencias/">Experiencias</a></li>
+          <li><a href="/servicios/">Marca privada y servicios</a></li>
+          <li><a href="/blog/">Blog de herbolaria</a></li>
+          <li><a href="/sitemap.html">Mapa del sitio</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 Casa Tapputi — Todos los derechos reservados.</span>
-      <span style="font-style:italic">La esencia es el lenguaje de la Tierra.</span>
-    </div>
+    <div class="footer-bottom">© 2026 Casa Tapputi · Ciudad de México</div>
   </div>
 </footer>
 
@@ -430,7 +424,7 @@ rows.filter(row=>!past(row)).sort((a,b)=>a.dataset.date.localeCompare(b.dataset.
 });
 upcoming.hidden=!upcomingList.children.length;
 if(!upcoming.hidden)root.querySelector('.c27-hero-dates').href='#proximos-talleres';
-const legacy=root.querySelector('#c27-legacy');if(legacy&&now>=new Date('2026-12-05T11:30:00-06:00'))legacy.hidden=true;
+
 function courseRows(){return rows.filter(row=>!course.value||row.dataset.course===course.value);}
 function syncMonths(preferred){const valid=courseRows();const months=new Set(valid.map(row=>row.dataset.date.slice(5,7)));[...month.options].forEach(opt=>opt.disabled=!months.has(opt.value));const next=valid.find(row=>!past(row))||valid[0];month.value=months.has(preferred)?preferred:(next?next.dataset.date.slice(5,7):'');}
 function syncDates(preferred){const valid=courseRows().filter(row=>row.dataset.date.slice(5,7)===month.value);date.replaceChildren();valid.forEach(row=>{const option=document.createElement('option');option.value=row.dataset.date;option.textContent='Sábado '+Number(row.dataset.date.slice(8))+(past(row)?' · fecha pasada':'');date.append(option);});const next=valid.find(row=>!past(row))||valid[0];date.value=valid.some(row=>row.dataset.date===preferred)?preferred:(next?next.dataset.date:'');apply();}
@@ -443,9 +437,9 @@ function followHash(){const id=location.hash.slice(1);if(id==='calendario-2027')
 syncMonths('');syncDates('');panel.dataset.enhanced='true';controls.hidden=false;window.addEventListener('hashchange',followHash);followHash();
 })();
 </script>
-<script src="../assets/js/main.js"></script>
-<script src="../assets/js/search.js?v=20260906a"></script>
-<script src="../assets/js/cart-fixed.js?v=20261104a"></script>
+<script src="../assets/js/main.js?v=20261220-casa7"></script>
+<script src="../assets/js/search.js?v=20261220-casa7"></script>
+<script src="../assets/js/cart-fixed.js?v=20261220-casa7"></script>
 
 <!-- Botón flotante WhatsApp -->
 <a href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20vi%20los%20talleres" class="wa-float" target="_blank" rel="noopener" aria-label="Chatea por WhatsApp">
@@ -2177,5 +2171,6 @@ syncMonths('');syncDates('');panel.dataset.enhanced='true';controls.hidden=false
   ]
 }
 </script>
+<script src="/assets/js/catalog.js?v=20261220-casa7" defer></script>
 </body>
 </html>

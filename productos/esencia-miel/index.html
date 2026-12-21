@@ -6,9 +6,6 @@
   <title>Esencia de Miel — Casa Tapputi</title>
   <meta name="description" content="Esencia de miel de Casa Tapputi, de aroma cálido y notas florales." />
   <link rel="stylesheet" href="../../assets/css/main.glaciar-20261211.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://medusa.casatapputi.com.mx">
   <link rel="icon" type="image/png" href="../../assets/images/casa-tapputi-logo.webp">
 
@@ -54,72 +51,74 @@ figure.prod-img-wrap{margin:0;background:#16191a;border:1px solid #373b3a}
 .honey-profile p:not(.eyebrow){max-width:38rem;color:#c8cac2}
 @media(max-width:600px){.wa-float{display:none!important}.prod-hero .prod-subtitle{font-size:.94rem}.prod-layout{grid-template-columns:minmax(0,1fr)}}
 </style>
+  <link rel="stylesheet" href="/assets/css/casa-20261220.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-<div class="topbar">Llevando la salud natural a tu hogar</div>
-
-<nav>
+<nav class="casa-nav" aria-label="Principal">
   <div class="nav-inner">
-    <a href="../../" class="nav-logo">
-      <img src="../../assets/images/casa-tapputi-logo.webp" alt="Casa Tapputi" />
-      <span class="wordmark">CASA TAPPUTI</span>
-    </a>
+    <button type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h14"/></svg></button>
+    <a href="/" class="nav-logo"><img src="/assets/images/inicio-2027-0b6375b2f66d86.png" width="2109" height="370" alt="Casa Tapputi"></a>
     <ul class="nav-links">
-      <li><a href="../../productos/">Productos</a></li>
+      <li><a href="/productos/" class="section-current">Productos</a></li>
+      <li><a href="/talleres/">Talleres</a></li>
       <li><a href="/productos/talabarteria/">Talabartería</a></li>
-      <li><a href="../../eventos/">Eventos</a></li>
-      <li><a href="../../talleres/">Talleres</a></li>
-      </ul>
-    <div class="nav-search-bar" id="openSpotlightBtn" role="button" tabindex="0" aria-label="Abrir buscador Spotlight">
-        <input type="text" class="nav-search-input" placeholder="Buscar en la botica..." readonly tabindex="-1" />
+      <li><a href="/eventos/">Eventos</a></li>
+      <li><a href="/nosotros/">La casa</a></li>
+      <li class="casa-cuenta"><a href="/mis-boletos.html" aria-label="Mi cuenta y mis boletos" title="Mis boletos">Mis boletos</a><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></li>
+    </ul>
+    <div class="casa-tools">
+      <button type="button" id="openSpotlightBtn" aria-label="Buscar en Casa Tapputi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg></button>
+      <a href="/tienda/carrito.html" class="cart-icon" aria-label="Carrito de compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.75h15l1 13.5h-17z"/><path d="M8 10V6.5a4 4 0 0 1 8 0V10"/></svg><span class="cart-count" aria-live="polite" style="display:none">0</span></a>
     </div>
-    <a href="../../tienda/carrito.html" class="cart-icon" aria-label="Carrito de compras">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      <span class="cart-count" style="display:none" aria-live="polite" aria-label="0 productos en el carrito">0</span>
-    </a>
-    <div class="nav-social">
-      <a href="https://www.instagram.com/casatapputi?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-      <a href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20me%20interesa%3A%20Esencia%20de%20Miel" aria-label="WhatsApp" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-      </a>
-    </div>
-    <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   </div>
 </nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="../../productos/" onclick="toggleMenu()">Productos</a>
-  <a href="/productos/talabarteria/" onclick="toggleMenu()">Talabartería</a>
-  <a href="../../eventos/" onclick="toggleMenu()">Eventos</a>
-  <a href="../../talleres/" onclick="toggleMenu()">Talleres</a>
-  </div>
-
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú de Casa Tapputi" inert>
+  <button type="button" class="cerrar-menu" aria-label="Cerrar menú" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14 M19 5 5 19"/></svg></button>
+  <a href="/productos/" class="section-current">Productos</a>
+    <a href="/talleres/">Talleres</a>
+    <a href="/productos/talabarteria/">Talabartería</a>
+    <a href="/eventos/">Eventos</a>
+    <a href="/nosotros/">La casa</a>
+    <a href="/experiencias/">Experiencias</a>
+    <a href="/servicios/">Marca privada</a>
+    <a href="/blog/">Blog</a>
+    <a href="/mis-boletos.html">Mis boletos</a>
+    <a href="https://wa.me/525563707034" rel="noopener" target="_blank">WhatsApp de la casa</a>
+</div>
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+
+
 <main id="main-content">
 <header class="prod-hero">
   <div class="container">
-    <nav class="prod-breadcrumb" aria-label="Breadcrumb"><a href="../../">Inicio</a> <span class="breadcrumb-sep">›</span> <a href="../../productos/">Productos</a> <span class="breadcrumb-sep">›</span> <span aria-current="page">Esencia de Miel</span></nav>
+    <nav class="prod-breadcrumb" aria-label="Ruta de navegación"><a href="../../">Inicio</a> <span class="breadcrumb-sep">›</span> <a href="../../productos/">Productos</a> <span class="breadcrumb-sep">›</span> <span aria-current="page">Esencia de Miel</span></nav>
 
 <p class="prod-eyebrow">Esencias</p>
     <h1 class="prod-title">Esencia de Miel</h1>
-    <p class="prod-subtitle">Destilación alámbica de floración natural · Néctar aromático de la colmena</p>
+    <p class="prod-subtitle">Notas florales y el aroma cálido de la miel.</p>
   </div>
 </header>
 
 <section class="prod-section">
   <div class="container">
     <div class="prod-layout">
-      <figure class="prod-img-wrap">
-        <img src="../../assets/images/esencia-de-miel-casa-tapputi-20261212.webp?v=bbbc5370899e" alt="Frasco de Esencia de Miel sobre piedra volcánica" id="mielVariantImage" fetchpriority="high" decoding="async" />
-        <figcaption id="mielVariantCaption" aria-live="polite">Imagen de la colección. No corresponde a una presentación específica.</figcaption>
+      <figure class="prod-img-wrap miel-visual">
+        <div id="mielSample" class="miel-sample">
+          <span>Muestra con gotero</span><strong>1 ml</strong>
+          <span>Esencia de Miel</span>
+        </div>
+        <img id="mielVariantImage" src="/assets/images/esencia-miel-4ml-tapputi.webp" alt="" decoding="async" hidden>
+        <figcaption id="mielVariantCaption" aria-live="polite" class="sr-only">Muestra de 1 ml con gotero</figcaption>
       </figure>
       <div class="prod-info">
-        <h2 class="prod-info-title">Elige tu presentación</h2><p class="prod-subtitle">Notas florales y el aroma cálido de la miel.</p>
+        <h2 class="prod-info-title">Elige tu presentación</h2>
         <div class="prod-variant-radios">
           <label class="prod-variant-radio">
             <input type="radio" name="presSelect" value="1 ml" data-price="100" data-variant-id="variant_01KY8YPYFRVB5281NN2MXG7SX8" checked onchange="updateProductPrice()">
-            <span class="prod-variant-content"><strong>1 ml</strong><span class="prod-variant-price">$100 MXN</span></span>
+            <span class="prod-variant-content"><strong>1 ml · muestra</strong><span class="prod-variant-price">$100 MXN</span></span>
           </label>
           <label class="prod-variant-radio">
             <input type="radio" name="presSelect" value="4 ml" data-price="400" data-variant-id="variant_01KXKRE3SV6FA8G7ACK4KQS4ZJ" onchange="updateProductPrice()">
@@ -169,52 +168,28 @@ figure.prod-img-wrap{margin:0;background:#16191a;border:1px solid #373b3a}
     <p class="eyebrow">Complementa tu experiencia</p>
     <h2 class="section-title">También te puede interesar</h2>
     <div class="related-grid">
-      <article class="shop-card" data-product-id="perfume-solido" data-product-name="Perfume Sólido" data-product-price="220" data-product-price-label="$220 MXN" data-product-image="../../assets/images/perfume-solido-casa-tapputi-20261212.webp?v=00fa2751ca6d">
-        <a href="../perfume-solido/"><img src="../../assets/images/perfume-solido-casa-tapputi-20261212.webp?v=00fa2751ca6d" alt="Perfume Sólido" loading="lazy"></a>
+      <article class="shop-card" data-product-id="perfume-solido">
+        <a href="/productos/perfume-solido/" aria-hidden="true" tabindex="-1"><img src="/assets/images/perfume-solido-casa-tapputi-20261212.webp?v=00fa2751ca6d" alt="" loading="lazy" decoding="async"></a>
         <div class="shop-body">
-          <h3><a href="../perfume-solido/">Perfume Sólido</a></h3>
-          <p class="shop-desc">Cera de abeja y aceites botánicos.</p>
+          <h3><a href="/productos/perfume-solido/">Perfume Sólido Herbal</a></h3>
           <span class="shop-price">$220 MXN</span>
-          <div class="catalog-cart-row">
-            <div class="qty-stepper qty-stepper-sm">
-              <button type="button" aria-label="Restar" onclick="stepperChange(this,-1)">−</button>
-              <input type="number" class="catalog-qty" value="1" min="1" aria-label="Cantidad" readonly>
-              <button type="button" aria-label="Sumar" onclick="stepperChange(this,1)">+</button>
-            </div>
-            <button class="btn btn-add-cart shop-cta" data-product-id="perfume-solido" onclick="addToCart(getProductData(this))">Agregar</button>
-          </div>
+          <a href="/productos/perfume-solido/" class="btn btn-add-cart shop-cta" aria-label="Elegir aroma · Perfume Sólido Herbal">Elegir aroma</a>
         </div>
       </article>
-      <article class="shop-card" data-product-id="lagrimas-rosas" data-product-name="Lágrimas de Rosas" data-product-price="100" data-product-price-label="desde $100 MXN" data-product-image="../../assets/images/lagrimas-de-rosas-casa-tapputi-20261212.webp?v=62d20533dfc8">
-        <a href="../lagrimas-rosas/"><img src="../../assets/images/lagrimas-de-rosas-casa-tapputi-20261212.webp?v=62d20533dfc8" alt="Lágrimas de Rosas" loading="lazy"></a>
+      <article class="shop-card" data-product-id="lagrimas-rosas">
+        <a href="/productos/lagrimas-rosas/" aria-hidden="true" tabindex="-1"><img src="/assets/images/lagrimas-de-rosas-casa-tapputi-20261212.webp?v=62d20533dfc8" alt="" loading="lazy" decoding="async"></a>
         <div class="shop-body">
-          <h3><a href="../lagrimas-rosas/">Lágrimas de Rosas</a></h3>
-          <p class="shop-desc">Resina sagrada para saumerios.</p>
-          <span class="shop-price">desde $100 MXN</span>
-          <div class="catalog-cart-row">
-            <div class="qty-stepper qty-stepper-sm">
-              <button type="button" aria-label="Restar" onclick="stepperChange(this,-1)">−</button>
-              <input type="number" class="catalog-qty" value="1" min="1" aria-label="Cantidad" readonly>
-              <button type="button" aria-label="Sumar" onclick="stepperChange(this,1)">+</button>
-            </div>
-            <button class="btn btn-add-cart shop-cta" data-product-id="lagrimas-rosas" onclick="addToCart(getProductData(this))">Agregar</button>
-          </div>
+          <h3><a href="/productos/lagrimas-rosas/">Lágrimas de Rosas</a></h3>
+          <span class="shop-price">desde $80 MXN</span>
+          <a href="/productos/lagrimas-rosas/" class="btn btn-add-cart shop-cta" aria-label="Elegir tamaño · Lágrimas de Rosas">Elegir tamaño</a>
         </div>
       </article>
-      <article class="shop-card" data-product-id="oleo-masaje" data-product-name="Óleo para Masaje" data-product-price="150" data-product-price-label="desde $150 MXN" data-product-image="../../assets/images/oleo-masaje.webp">
-        <a href="../oleo-masaje/"><img src="../../assets/images/oleo-masaje.webp" alt="Óleo para Masaje" loading="lazy"></a>
+      <article class="shop-card" data-product-id="oleo-masaje">
+        <a href="/productos/oleo-masaje/" aria-hidden="true" tabindex="-1"><img src="/assets/images/oleo-masaje-35ml-mortero-casa-tapputi.webp" alt="" loading="lazy" decoding="async"></a>
         <div class="shop-body">
-          <h3><a href="../oleo-masaje/">Óleo para Masaje</a></h3>
-          <p class="shop-desc">Fusión sensorial que nutre la piel.</p>
+          <h3><a href="/productos/oleo-masaje/">Óleo para Masaje</a></h3>
           <span class="shop-price">desde $150 MXN</span>
-          <div class="catalog-cart-row">
-            <div class="qty-stepper qty-stepper-sm">
-              <button type="button" aria-label="Restar" onclick="stepperChange(this,-1)">−</button>
-              <input type="number" class="catalog-qty" value="1" min="1" aria-label="Cantidad" readonly>
-              <button type="button" aria-label="Sumar" onclick="stepperChange(this,1)">+</button>
-            </div>
-            <button class="btn btn-add-cart shop-cta" data-product-id="oleo-masaje" onclick="addToCart(getProductData(this))">Agregar</button>
-          </div>
+          <a href="/productos/oleo-masaje/" class="btn btn-add-cart shop-cta" aria-label="Elegir tamaño · Óleo para Masaje">Elegir tamaño</a>
         </div>
       </article>
 
@@ -232,61 +207,59 @@ figure.prod-img-wrap{margin:0;background:#16191a;border:1px solid #373b3a}
 </section>
 
 </main>
-<footer>
+<footer class="casa-pie">
   <div class="container">
     <div class="footer-inner">
-      <div class="footer-brand">
-        <span class="wordmark">CASA TAPPUTI</span>
-        <p>Taller de herbolaria<br>Conservando las fórmulas de Tapputi, la primera química y perfumista de la historia quién destilaba flores, mirra y bálsamos para capturar el alma de la naturaleza.</p>
-      </div>
+      <a href="/" class="marca-pie"><img src="/assets/images/inicio-2027-0b6375b2f66d86.png" width="2109" height="370" alt="Casa Tapputi"></a>
       <div class="footer-col">
-        <h4>Explorar</h4>
-        <ul>
-          <li><a href="../../productos/">Productos</a></li>
-          <li><a href="/productos/talabarteria/">Talabartería</a></li>
-          <li><a href="../../talleres/">Talleres</a></li>
-        </ul>
+        <h4>Visítanos</h4>
+        <p>Huerto Roma Verde<br>Jalapa 234, Roma Sur<br>Ciudad de México</p>
+        <p>Lunes a domingo · 10 a 18 h</p>
       </div>
       <div class="footer-col">
         <h4>Contacto</h4>
         <ul>
-          <li>Lunes – Domingo · 10am – 6pm</li>
-          <li>Taller de Herbolaria en Jalapa 234, Roma Sur,<br>Cuauhtémoc, 06760, CDMX</li>
-          <li><a href="tel:+525563707034">55-6370-7034</a></li>
-          <li><a href="tel:+525563707034">(52) 55-6370-7034</a></li>
+          <li><a href="https://wa.me/525563707034" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="tel:+525563707034">55 6370 7034</a></li>
+          <li><a href="https://www.instagram.com/casatapputi/" rel="noopener" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="/experiencias/">Experiencias</a></li>
+          <li><a href="/servicios/">Marca privada y servicios</a></li>
+          <li><a href="/blog/">Blog de herbolaria</a></li>
+          <li><a href="/sitemap.html">Mapa del sitio</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 Casa Tapputi — Todos los derechos reservados.</span>
-      <span style="font-style:italic">Llevando la salud natural a tu hogar.</span>
-    </div>
+    <div class="footer-bottom">© 2026 Casa Tapputi · Ciudad de México</div>
   </div>
 </footer>
 
-<script src="../../assets/js/main.js"></script>
-<script src="../../assets/js/catalog.js?v=20261106b"></script>
-<script src="../../assets/js/cart-fixed.js?v=20261104a"></script>
+<script src="../../assets/js/main.js?v=20261220-casa7"></script>
+<script src="../../assets/js/catalog.js?v=20261220-casa7"></script>
+<script src="../../assets/js/cart-fixed.js?v=20261220-casa7"></script>
 <script src="../../assets/js/product-total.js"></script>
 <script>
 function incrementQty(){const i=document.getElementById('productQty');i.value=parseInt(i.value)+1;}
 function decrementQty(){const i=document.getElementById('productQty');if(parseInt(i.value)>1)i.value=parseInt(i.value)-1;}
-const mielCollection = {
-  src:'../../assets/images/esencia-de-miel-casa-tapputi-20261212.webp?v=bbbc5370899e',
-  alt:'Frasco de Esencia de Miel sobre piedra volcánica',
-  caption:'Imagen de la colección. No corresponde a una presentación específica.'
-};
 const mielPhotos = {
   '4 ml':{src:'../../assets/images/esencia-miel-4ml-tapputi.webp',alt:'Vial de Esencia de Miel de 4 ml sobre acero'},
   '8 ml':{src:'../../assets/images/esencia-miel-8ml-tapputi.webp',alt:'Frasco cuadrado de Esencia de Miel de 8 ml sobre pizarra negra'},
   '15 ml':{src:'../../assets/images/esencia-miel-15ml-tapputi.webp',alt:'Frasco esférico de Esencia de Miel de 15 ml en una mesa de destilación'}
 };
 function updateMielPhoto(size){
-  const photo=mielPhotos[size]||mielCollection;
+  const photo=mielPhotos[size];
   const img=document.getElementById('mielVariantImage');
-  if(img.getAttribute('src')!==photo.src)img.src=photo.src;
-  img.alt=photo.alt;
-  document.getElementById('mielVariantCaption').textContent=photo.caption||('Esencia de Miel · '+size);
+  img.hidden=!photo;
+  document.getElementById('mielSample').hidden=Boolean(photo);
+  if (photo) {
+    if (img.getAttribute('src')!==photo.src) img.src=photo.src;
+    img.alt=photo.alt;
+  }
+  document.getElementById('mielVariantCaption').textContent=photo ? 'Esencia de Miel · '+size : 'Muestra de 1 ml con gotero';
 }
 function updateProductPrice(){
   const pres=document.querySelector('input[name="presSelect"]:checked');
@@ -297,18 +270,19 @@ function updateProductPrice(){
   if(window._productTotalRefresh)window._productTotalRefresh();
 }
 updateProductPrice();
+window.addEventListener('pageshow',updateProductPrice);
 function addCurrentProduct(){
   const presEl=document.querySelector('input[name="presSelect"]:checked');
   const size=presEl.value;
   const price=parseInt(presEl.dataset.price);
   const variantId=presEl.dataset.variantId;
   addToCart({
-    id:'esencia-miel',
+    id:'esencia-miel-'+parseInt(size,10),
     variantId:variantId,
     name:'Esencia de Miel '+size,
     price:price,
     priceLabel:'$'+price.toLocaleString('es-MX')+' MXN',
-    image:(mielPhotos[size]||mielCollection).src,
+    image:mielPhotos[size]?.src || '/assets/images/inicio-2027-0b6375b2f66d86.png',
     quantity:Math.max(1,parseInt(document.getElementById("productQty").value)||1)
   });
 }
@@ -403,6 +377,6 @@ function addCurrentProduct(){
 }
 </script>
 
-<script src="../../assets/js/search.js?v=20260906a" defer></script>
+<script src="../../assets/js/search.js?v=20261220-casa7" defer></script>
 </body>
 </html>
