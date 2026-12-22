@@ -87,7 +87,7 @@ rosas = products['lagrimas-rosas']
 assert [(a['data-size'], a['data-price']) for a in rosas.items('label') if 'data-size' in a] == [('5', '80'), ('10', '150')]
 miel = products['esencia-miel']
 assert {i['value']: int(i['data-price']) for i in miel.items('input') if i.get('name') == 'presSelect'} == {
-    '1 ml': 100, '4 ml': 400, '8 ml': 800, '15 ml': 1500}
+    '4 ml': 400, '8 ml': 800, '15 ml': 1500}
 oleo = products['oleo-masaje']
 assert {b['data-oleo'] for b in oleo.items('button') if 'data-oleo' in b} == {'35', '125'}
 assert any('125 ml por $350' in unquote(a.get('href', '')) for a in oleo.items('a'))
@@ -100,3 +100,14 @@ assert events == sorted(events) and events[0] == date(2027, 1, 16) and events[-1
 assert 'id="c27-legacy"' not in calendar.html
 assert '10 de octubre' not in pages['/blog/guia-completa-romero-planta-medicinal/'].html
 print(f'Correcto · {len(pages)} páginas · {links} enlaces internos · {len(products)} fichas · {len(events)} sesiones')
+
+assert '1 ml' not in miel.html and '1 ml' not in offers['esencia-miel']['desc']
+assert offers['esencia-miel']['price'] == 400
+assert [i['value'] for i in miel.items('input') if i.get('name') == 'presSelect' and 'checked' in i] == ['4 ml']
+for page in pages.values():
+    for card in re.findall(r'<article class="shop-card" data-product-id="esencia-miel">(.*?)</article>', page.html, re.S):
+        assert 'desde $400 MXN' in card and '$100 MXN' not in card, page.path
+assert '/talleres/#calendario-2027' in pages['/blog/guia-completa-romero-planta-medicinal/'].html
+pack = products['paquete-3-talleres']
+assert [s['id'] for s in pack.items('select')] == ['paqueteT1','paqueteT2','paqueteT3']
+assert 'id="paquete-resumen"' in pack.html and '$1,700 MXN' in pack.html

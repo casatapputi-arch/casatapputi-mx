@@ -1,10 +1,10 @@
-const CATALOG_URL = 'https://medusa.casatapputi.com.mx'; const CATALOG_KEY = 'pk_377afadbf71f64f6027bdb8b13691017648b70f6270ff38e4d9d3961585d2c62'; const CATALOG_CACHE_KEY = 'ct_catalog_20261220_v7'; const CATALOG_CACHE_TTL = 15 * 60 * 1000; const PRODUCT_META = {
+const CATALOG_URL = 'https://medusa.casatapputi.com.mx'; const CATALOG_KEY = 'pk_377afadbf71f64f6027bdb8b13691017648b70f6270ff38e4d9d3961585d2c62'; const CATALOG_CACHE_KEY = 'ct_catalog_20261222_v8'; const CATALOG_CACHE_TTL = 15 * 60 * 1000; const PRODUCT_META = {
   "esencia-miel": {
     "cat": "esencias",
-    "price": 100,
-    "priceLabel": "desde $100 MXN",
+    "price": 400,
+    "priceLabel": "desde $400 MXN",
     "img": "assets/images/esencia-miel-8ml-tapputi.webp",
-    "desc": "Notas de miel y floración natural. Muestra de 1 ml y frascos de 4, 8 y 15 ml.",
+    "desc": "Notas de miel y floración natural. Frascos de 4, 8 y 15 ml.",
     "latin": "Apis mellifera",
     "usage": "Aromaterapia",
     "title": "Esencia de Miel",
@@ -362,7 +362,7 @@ function publicCatalog(products) {
     const h = available.has(key) ? key : list.find(x => key.startsWith(x.handle + '-'))?.handle;
     if (!h) continue;
     const item = available.get(h);
-    if (!item.id || key === h) available.set(h, {...p, ...item, id: p.id, variants: p.variants || []});
+    if (!item.id || key === h) available.set(h, {...p, ...item, id: p.id, variants: h === "esencia-miel" ? (p.variants || []).filter(v=>v.id!=="variant_01KY8YPYFRVB5281NN2MXG7SX8") : p.variants || []});
   }
   return [...available.values()];
 }

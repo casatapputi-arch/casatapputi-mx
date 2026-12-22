@@ -36,21 +36,21 @@
 .ficha-vegetal .btn-wa-message{background:#262d32;color:#f2f3f4!important;border:1px solid #8c969f;box-shadow:none}
 .ficha-vegetal .wa-float:hover,.ficha-vegetal .btn-wa-message:hover{background:#3e4a53;box-shadow:none}
 </style>
-  <link rel="stylesheet" href="/assets/css/casa-20261220.css">
+  <link rel="stylesheet" href="/assets/css/casa-20261220.css?v=20261222">
 </head>
 <body class="ficha-vegetal">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-<nav class="casa-nav" aria-label="Principal">
+<nav class="casa-nav nav-catalogo" aria-label="Principal">
   <div class="nav-inner">
-    <button type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h14"/></svg></button>
+    <button type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobileMenu" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h14"/></svg></button>
     <a href="/" class="nav-logo"><img src="/assets/images/inicio-2027-0b6375b2f66d86.png" width="2109" height="370" alt="Casa Tapputi"></a>
     <ul class="nav-links">
       <li><a href="/productos/" class="section-current">Productos</a></li>
       <li><a href="/talleres/">Talleres</a></li>
       <li><a href="/productos/talabarteria/">Talabartería</a></li>
       <li><a href="/eventos/">Eventos</a></li>
-      <li><a href="/nosotros/">La casa</a></li>
+      <li><a href="/#la-casa">La casa</a></li>
       <li class="casa-cuenta"><a href="/mis-boletos.html" aria-label="Mi cuenta y mis boletos" title="Mis boletos">Mis boletos</a><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></li>
     </ul>
     <div class="casa-tools">
@@ -59,18 +59,19 @@
     </div>
   </div>
 </nav>
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú de Casa Tapputi" inert>
+<div class="mobile-menu menu-catalogo" id="mobileMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú de Casa Tapputi" inert>
+  <span class="menu-marca">Casa Tapputi</span>
   <button type="button" class="cerrar-menu" aria-label="Cerrar menú" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14 M19 5 5 19"/></svg></button>
   <a href="/productos/" class="section-current">Productos</a>
     <a href="/talleres/">Talleres</a>
     <a href="/productos/talabarteria/">Talabartería</a>
     <a href="/eventos/">Eventos</a>
-    <a href="/nosotros/">La casa</a>
+    <a href="/#la-casa">La casa</a>
     <a href="/experiencias/">Experiencias</a>
-    <a href="/servicios/">Marca privada</a>
-    <a href="/blog/">Blog</a>
+    <a href="/servicios/">Marca privada y servicios</a>
     <a href="/mis-boletos.html">Mis boletos</a>
-    <a href="https://wa.me/525563707034" rel="noopener" target="_blank">WhatsApp de la casa</a>
+    <a href="/#contacto">Contacto</a>
+    <a href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20vi%20el%20cat%C3%A1logo%20de%20productos" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
 
@@ -156,7 +157,7 @@
         <a href="/productos/esencia-miel/" aria-hidden="true" tabindex="-1"><img src="/assets/images/esencia-miel-8ml-tapputi.webp" alt="" loading="lazy" decoding="async"></a>
         <div class="shop-body">
           <h3><a href="/productos/esencia-miel/">Esencia de Miel</a></h3>
-          <span class="shop-price">desde $100 MXN</span>
+          <span class="shop-price">desde $400 MXN</span>
           <a href="/productos/esencia-miel/" class="btn btn-add-cart shop-cta" aria-label="Elegir tamaño · Esencia de Miel">Elegir tamaño</a>
         </div>
       </article>
@@ -222,11 +223,14 @@
 </footer>
 
 <script src="../../assets/js/main.js?v=20261220-casa7"></script>
-<script src="../../assets/js/catalog.js?v=20261220-casa7"></script>
-<script src="../../assets/js/cart-fixed.js?v=20261220-casa7"></script>
+<script src="../../assets/js/catalog.js?v=20261222-casa8"></script>
+<script src="../../assets/js/cart-fixed.js?v=20261222-casa8"></script>
 
-<a href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20me%20interesa%3A%20Terrarios" class="wa-float" target="_blank" rel="noopener" aria-label="Chatea por WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+<a href="https://wa.me/525563707034?text=Hola%20Casa%20Tapputi%2C%20me%20interesa%3A%20Terrarios" class="wa-float" target="_blank" rel="noopener" aria-label="Hablar con Casa Tapputi por WhatsApp" title="WhatsApp">
+  <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M4.1 17.5A9.6 9.6 0 1 1 7 20.2l-4.8 1.4z"/>
+      <path fill="currentColor" stroke="none" d="M8.15 6.8c-.49.06-1.37 1.1-1.37 2.26 0 1.05.56 2.35 2.45 4.44 1.42 1.56 3.22 2.69 5.29 3.12 1.01.2 2.16-.31 2.58-1.08.15-.27.35-.98.18-1.3-.18-.25-2.31-1.3-2.59-1.28-.33.03-.87 1.17-1.23 1.28-.27.11-1.76-.59-2.63-1.52-.48-.46-1.41-1.54-1.28-1.87.09-.23.91-.94.91-1.28 0-.29-.87-2.47-1.08-2.65-.19-.17-.78-.18-1.23-.12z"/>
+    </svg>
 </a>
 
 
