@@ -1,0 +1,44 @@
+/* Acceso universal a WhatsApp. Independiente de las reglas antiguas .wa / .wa-float. */
+body > a.casa-whatsapp-global {
+  box-sizing: border-box;
+  position: fixed !important;
+  inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto !important;
+  z-index: 85;
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0;
+  border: 1px solid #838a8c;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 30% 24%, #414649 0%, #24282a 53%, #16191b 100%);
+  box-shadow: 0 3px 14px rgba(0,0,0,.36), inset 0 1px 1px rgba(255,255,255,.08);
+  color: #f5f6f5;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+body > a.casa-whatsapp-global svg {
+  display: block;
+  width: 29px;
+  height: 29px;
+  fill: currentColor;
+  stroke: none;
+}
+body > a.casa-whatsapp-global:hover { background: #41484b; color: #fff; }
+body > a.casa-whatsapp-global:focus-visible { outline: 3px solid #f0f3f3; outline-offset: 4px; }
+@media (max-width: 600px) {
+  body > a.casa-whatsapp-global {
+    inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto !important;
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    min-height: 52px;
+  }
+}
+@media print { body > a.casa-whatsapp-global { display: none !important; } }
