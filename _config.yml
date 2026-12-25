@@ -10,6 +10,10 @@
 # admin.html) enlazadas desde tienda/gracias.html.
 exclude:
   - scripts/
+  - docs/            # notas internas de arquitectura: no deben servirse al público
+  - supabase/        # migraciones y .temp con ref del proyecto: no es contenido del sitio
+  - AGENTS.md
+  - CLAUDE.md
   - .env.example
   - Dockerfile
   - docker-compose.yml

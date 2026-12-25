@@ -618,6 +618,7 @@ function generarQRs(attendees, orderPrefix, authData) {
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify(Object.assign({
         order_id: orderPrefix + '-' + (idx+1),
+        event: ORDER_PREFIX,
         email:'',
         name:a.name,
         last_name:a.last_name,

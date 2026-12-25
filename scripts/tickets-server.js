@@ -10,6 +10,67 @@ const DB_PATH = path.join(__dirname, 'tickets.json');
 const DISCOUNTS_PATH = path.join(__dirname, 'discounts.json');
 const TOKEN_BYTES = 16;
 
+// Supabase Postgres sync (Proyecto Barrera ca-central-1)
+const SUPABASE_URL = process.env.SUPABASE_URL || '';
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+
+async function syncTicketToSupabase(ticketData) {
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) return;
+  try {
+    const payload = {
+      evento: ticketData.event || ticketData.evento || 'taller',
+      token_hash: ticketData.token_hash,
+      short_code: ticketData.short_code,
+      nombre: ticketData.name || ticketData.nombre || '',
+      apellido: ticketData.last_name || ticketData.apellido || '',
+      whatsapp: ticketData.whatsapp || '',
+      usado: !!ticketData.usado
+    };
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/tickets`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_SERVICE_ROLE_KEY,
+        'Authorization': `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      console.warn('[supabase-sync] Error insertando ticket:', res.status, txt);
+    } else {
+      console.log('[supabase-sync] Ticket sincronizado en Supabase:', ticketData.short_code);
+    }
+  } catch (err) {
+    console.warn('[supabase-sync] Fallo de red Supabase:', err.message);
+  }
+}
+
+async function markTicketUsedInSupabase(tokenHash, usedAt) {
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) return;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/tickets?token_hash=eq.${encodeURIComponent(tokenHash)}`, {
+      method: 'PATCH',
+      headers: {
+        'apikey': SUPABASE_SERVICE_ROLE_KEY,
+        'Authorization': `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        usado: true,
+        usado_en: usedAt || new Date().toISOString()
+      })
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      console.warn('[supabase-sync] Error actualizando ticket usado:', res.status, txt);
+    }
+  } catch (err) {
+    console.warn('[supabase-sync] Fallo de red Supabase:', err.message);
+  }
+}
+
 // MercadoPago — token en variable de entorno (nunca hardcodeado)
 const MP_ACCESS_TOKEN = process.env.MP_ACCESS_TOKEN || '';
 
@@ -20,11 +81,12 @@ const MEDUSA_URL = process.env.MEDUSA_URL || 'http://localhost:9000';
 const MEDUSA_PK = process.env.MEDUSA_PK ||
   'pk_377afadbf71f64f6027bdb8b13691017648b70f6270ff38e4d9d3961585d2c62';
 const MEDUSA_PAYMENT_PROVIDER = 'pp_mercadopago_mercadopago';
+const MEDUSA_PAYMENT_PROVIDER_MX = 'pp_mercadopago-mx_mercadopago-mx';
 
 /* Deriva del carrito lo que NO se le puede creer al cliente: cuanto cobrar y
    contra que sesion de pago. Este endpoint es publico, asi que aceptar el monto
    del navegador significaba que cualquiera podia pagar lo que quisiera. */
-async function datosDelCarrito(cartId) {
+async function datosDelCarrito(cartId, providerId) {
   const res = await fetch(MEDUSA_URL + '/store/carts/' + encodeURIComponent(cartId), {
     headers: { 'x-publishable-api-key': MEDUSA_PK },
   });
@@ -32,8 +94,9 @@ async function datosDelCarrito(cartId) {
   const { cart } = await res.json();
   if (!cart) throw new Error('carrito no encontrado');
 
+  const target = providerId || MEDUSA_PAYMENT_PROVIDER;
   const sesiones = ((cart.payment_collection || {}).payment_sessions || [])
-    .filter(function (s) { return s.provider_id === MEDUSA_PAYMENT_PROVIDER; })
+    .filter(function (s) { return s.provider_id === target; })
     .sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
   if (!sesiones.length) throw new Error('el carrito no tiene sesion de pago abierta');
   if (!cart.total || cart.total <= 0) throw new Error('el carrito no tiene importe');
@@ -218,6 +281,32 @@ function cupoDelPago(pago) {
 // emitiría boletos sin fin. 10 cubre de sobra el pack más grande (5).
 const MAX_BOLETOS_POR_CORTESIA = 10;
 
+// Antifraude de emisión (H-03): precios mínimos por external_reference de evento.
+// Apagado si EVENTOS_PRECIO_MIN no está definido. Si está definido pero mal
+// formado, falla cerrado (no se emiten boletos de evento) en vez de ignorarlo.
+function cargarPreciosMinimosEvento() {
+  const raw = String(process.env.EVENTOS_PRECIO_MIN || '').trim();
+  if (!raw) return { configurado: false, precios: {} };
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return { configurado: true, error: 'EVENTOS_PRECIO_MIN debe ser un objeto JSON' };
+    }
+    const precios = {};
+    for (const [clave, valor] of Object.entries(parsed)) {
+      const n = Number(valor);
+      if (!Number.isFinite(n) || n <= 0) {
+        return { configurado: true, error: 'EVENTOS_PRECIO_MIN tiene un precio inválido para ' + clave };
+      }
+      precios[String(clave)] = n;
+    }
+    return { configurado: true, precios };
+  } catch (e) {
+    return { configurado: true, error: 'EVENTOS_PRECIO_MIN no es JSON válido' };
+  }
+}
+const PRECIOS_MIN_EVENTO = cargarPreciosMinimosEvento();
+
 async function autorizarEmision(req, body, db) {
   if (requireAdmin(req)) return { ok: true, via: 'admin', paymentId: '', discountCode: '' };
 
@@ -256,6 +345,36 @@ async function autorizarEmision(req, body, db) {
     return { ok: false, code: 402, error: 'El pago no esta aprobado' };
   }
 
+  // ── Antifraude de emisión (H-03) ───────────────────────────────────────────
+  // Si EVENTOS_PRECIO_MIN está configurado, para emitir un boleto de evento el
+  // pago real de MercadoPago debe referirse a un evento conocido, cubrir su
+  // precio mínimo y corresponder al evento solicitado. Las compras de tienda
+  // (external_reference que empieza con 'payses_') se validan por el webhook
+  // de Medusa y quedan exentas de esta comprobación.
+  const refPago = String(pago.external_reference || '');
+  const esCompraTienda = refPago.indexOf('payses_') === 0;
+  if (!esCompraTienda && PRECIOS_MIN_EVENTO.configurado) {
+    if (PRECIOS_MIN_EVENTO.error) {
+      console.error('[antifraude]', PRECIOS_MIN_EVENTO.error);
+      return { ok: false, code: 503, error: 'Configuración de precios de eventos inválida' };
+    }
+    const minimo = PRECIOS_MIN_EVENTO.precios[refPago];
+    if (minimo == null) {
+      return { ok: false, code: 402, error: 'El pago no corresponde a un evento válido' };
+    }
+    const montoPagado = Number(pago.transaction_amount || 0);
+    if (!Number.isFinite(montoPagado) || montoPagado < minimo) {
+      return { ok: false, code: 402, error: 'El pago no cubre el precio del boleto' };
+    }
+    const eventoPedido = String((body && body.event) || '').trim();
+    if (!eventoPedido) {
+      return { ok: false, code: 402, error: 'Falta indicar el evento del boleto' };
+    }
+    if (eventoPedido !== refPago) {
+      return { ok: false, code: 402, error: 'El pago no corresponde al evento solicitado' };
+    }
+  }
+
   const emitidos = db.filter(t => t.payment_id === paymentId).length;
   if (emitidos >= cupoDelPago(pago)) {
     return { ok: false, code: 409, error: 'Este pago ya tiene todos sus boletos emitidos' };
@@ -264,6 +383,7 @@ async function autorizarEmision(req, body, db) {
 }
 
 const server = http.createServer(async (req, res) => {
+ try {
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': 'https://casatapputi.com.mx',
@@ -282,14 +402,26 @@ const server = http.createServer(async (req, res) => {
     if (!body || !body.amount || !body.quantity) {
       return json(res, 400, { error: 'amount and quantity required' });
     }
+    // Validación de tipos: montos y cantidades deben ser números positivos y
+    // 'attendees', si viene, un arreglo. Evita que un cuerpo malformado
+    // (string donde se espera número/lista) rompa el manejo de la petición.
+    const montoPedido = Number(body.amount);
+    const cantPedida = parseInt(body.quantity, 10);
+    if (!Number.isFinite(montoPedido) || montoPedido <= 0 ||
+        !Number.isInteger(cantPedida) || cantPedida <= 0) {
+      return json(res, 400, { error: 'amount y quantity deben ser números positivos' });
+    }
+    if (body.attendees != null && !Array.isArray(body.attendees)) {
+      return json(res, 400, { error: 'attendees debe ser una lista' });
+    }
 
     // Título del cobro. La tienda manda el suyo; los talleres y eventos
     // siguen construyendo el de boletos con los nombres de los asistentes.
     let title = String(body.title || '').trim();
     if (!title) {
-      title = 'Florecer 5ª Edición — ' + body.quantity + ' boleto(s)';
+      title = 'Florecer 5ª Edición — ' + cantPedida + ' boleto(s)';
       if (body.attendees && body.attendees.length > 0) {
-        const names = body.attendees.map(a => a.name).join(', ');
+        const names = body.attendees.map(a => (a && a.name) || '').join(', ');
         title += ' — ' + names;
       }
     }
@@ -312,7 +444,7 @@ const server = http.createServer(async (req, res) => {
        total de ESE carrito y sera ese el que se cierre como orden: sigue siendo
        coherente. Boletos de talleres y eventos conservan el camino de siempre. */
     let extRef = String(body.external_reference || body.event || 'florecer-5');
-    let monto = body.amount;
+    let monto = montoPedido;
     if (body.cart_id) {
       try {
         const datos = await datosDelCarrito(String(body.cart_id));
@@ -322,6 +454,10 @@ const server = http.createServer(async (req, res) => {
         console.error('create-preference: carrito invalido:', e.message);
         return json(res, 400, { error: 'No se pudo confirmar tu carrito. Recárgalo e intenta de nuevo.' });
       }
+    } else if (extRef.indexOf('payses_') === 0) {
+      // El prefijo payses_ está reservado para payment sessions de Medusa, que
+      // eximen del antifraude de eventos. No se acepta desde el navegador.
+      return json(res, 400, { error: 'external_reference no válido' });
     }
 
     const pref = {
@@ -370,6 +506,75 @@ const server = http.createServer(async (req, res) => {
       }
     } catch(e) {
       console.error('MP create-preference error:', e);
+      return json(res, 500, { error: 'Error al conectar con MercadoPago' });
+    }
+  }
+
+  // POST /tickets/create-oxxo-spei — pago asíncrono OXXO (cupón) o SPEI (CLABE)
+  // vía Payment API de MercadoPago. A diferencia de /create-preference (Checkout
+  // Pro, tarjeta), aquí NO hay checkout_url: se devuelve el ticket_url (OXXO) o
+  // los datos de la CLABE (SPEI). El monto y la referencia salen del carrito en
+  // Medusa (provider mercadopago-mx), nunca del navegador — mismo criterio que
+  // el pago con tarjeta.
+  if (req.method === 'POST' && pathname === '/tickets/create-oxxo-spei') {
+    const body = await parseBody(req);
+    const method = String((body && body.payment_method) || '').toLowerCase();
+    if (!body || !body.cart_id || (method !== 'oxxo' && method !== 'spei')) {
+      return json(res, 400, { error: 'cart_id and payment_method (oxxo|spei) required' });
+    }
+
+    const email = String((body && body.email) || '').trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return json(res, 400, { error: 'email required' });
+    }
+
+    let datos;
+    try {
+      datos = await datosDelCarrito(String(body.cart_id), MEDUSA_PAYMENT_PROVIDER_MX);
+    } catch (e) {
+      console.error('create-oxxo-spei: carrito invalido:', e.message);
+      return json(res, 400, { error: 'No se pudo confirmar tu carrito. Recárgalo e intenta de nuevo.' });
+    }
+
+    const title = String(body.title || '').trim() ||
+      'Casa Tapputi — ' + (method === 'oxxo' ? 'OXXO' : 'SPEI');
+
+    const expirationDate = new Date();
+    expirationDate.setDate(expirationDate.getDate() + 7);
+
+    const paymentBody = {
+      transaction_amount: datos.total,
+      description: title,
+      payment_method_id: method,
+      external_reference: datos.sessionId,
+      payer: { email: email },
+      date_of_expiration: expirationDate.toISOString(),
+      notification_url: 'https://medusa.casatapputi.com.mx/hooks/payment/mercadopago-mx_mercadopago-mx',
+    };
+
+    try {
+      const payment = await mpRequest('POST', '/v1/payments', paymentBody);
+
+      if (payment && payment.id) {
+        const poi = payment.point_of_interaction || {};
+        const txData = poi.transaction_data || {};
+        const txDetails = payment.transaction_details || {};
+        return json(res, 200, {
+          payment_id: payment.id,
+          status: payment.status || 'pending',
+          payment_method: method,
+          ticket_url: txData.ticket_url || txDetails.ticket_url || null,
+          clabe: txDetails.payment_method_reference_id || null,
+          external_resource_url: txDetails.external_resource_url || null,
+          bank_info: txDetails.bank_info || null,
+          date_of_expiration: payment.date_of_expiration || expirationDate.toISOString(),
+        });
+      } else {
+        console.error('MP create-oxxo-spei error:', JSON.stringify(payment));
+        return json(res, 500, { error: 'No se pudo crear el pago OXXO/SPEI' });
+      }
+    } catch (e) {
+      console.error('MP create-oxxo-spei error:', e);
       return json(res, 500, { error: 'Error al conectar con MercadoPago' });
     }
   }
@@ -454,6 +659,7 @@ const server = http.createServer(async (req, res) => {
     ticket.usado = true;
     ticket.usado_en = new Date().toISOString();
     saveDB(db);
+    markTicketUsedInSupabase(ticket.token_hash, ticket.usado_en);
     registrarExito(ip);
     return json(res, 200, { valido: true, usado: true, usado_en: ticket.usado_en, name: ticket.name || '', last_name: ticket.last_name || '' });
   }
@@ -483,15 +689,28 @@ const server = http.createServer(async (req, res) => {
 
   // POST /tickets/validate-discount
   if (req.method === 'POST' && pathname === '/tickets/validate-discount') {
+    // Límite por IP: un código inválido cuenta como fallo; probar la lista a
+    // ciegas (enumeración) bloquea la IP tras MAX_FALLOS. Un código válido
+    // limpia el historial, así que un comprador legítimo nunca queda atrapado.
+    const ip = clientIP(req);
+    const espera = limiteAlcanzado(ip);
+    if (espera) {
+      res.setHeader('Retry-After', String(espera));
+      return json(res, 429, { error: 'Demasiados intentos. Espera un momento.', retry_after: espera });
+    }
     const body = await parseBody(req);
-    if (!body || !body.code) {
+    // El código DEBE ser texto. Antes, un valor numérico ({"code":123}) hacía
+    // estallar body.code.toUpperCase() con una excepción no capturada que
+    // tumbaba el servidor entero sin necesidad de clave (DoS de 1 petición).
+    if (!body || typeof body.code !== 'string' || !body.code.trim()) {
       return json(res, 400, { error: 'code required' });
     }
     const code = body.code.toUpperCase().trim();
     const discounts = loadDiscounts();
     const discount = discounts.find(d => d.code === code);
-    if (!discount) return json(res, 404, { error: 'Código no válido' });
+    if (!discount) { registrarFallo(ip); return json(res, 404, { error: 'Código no válido' }); }
     if (discount.used) return json(res, 409, { error: 'Este código ya fue usado', usado_en: discount.usado_en });
+    registrarExito(ip);
     // No marcar como usado todavía — se marca al completar la compra
     return json(res, 200, {
       valid: true,
@@ -503,15 +722,27 @@ const server = http.createServer(async (req, res) => {
 
   // POST /tickets/apply-discount — marcar código como usado tras compra exitosa
   if (req.method === 'POST' && pathname === '/tickets/apply-discount') {
+    // Mismo límite por IP que validate-discount: frena el abuso de "quemar"
+    // códigos en masa. NOTA (pendiente de rediseño, ver informe H-04): este
+    // endpoint sigue sin exigir prueba de pago; lo correcto es marcar el código
+    // como usado SÓLO dentro de la emisión autorizada (autorizarEmision), no en
+    // una llamada suelta del navegador. El límite reduce el daño mientras tanto.
+    const ip = clientIP(req);
+    const espera = limiteAlcanzado(ip);
+    if (espera) {
+      res.setHeader('Retry-After', String(espera));
+      return json(res, 429, { error: 'Demasiados intentos. Espera un momento.', retry_after: espera });
+    }
     const body = await parseBody(req);
-    if (!body || !body.code) {
+    if (!body || typeof body.code !== 'string' || !body.code.trim()) {
       return json(res, 400, { error: 'code required' });
     }
     const code = body.code.toUpperCase().trim();
     const discounts = loadDiscounts();
     const discount = discounts.find(d => d.code === code);
-    if (!discount) return json(res, 404, { error: 'Código no encontrado' });
+    if (!discount) { registrarFallo(ip); return json(res, 404, { error: 'Código no encontrado' }); }
     if (discount.used) return json(res, 409, { error: 'Este código ya fue usado', usado_en: discount.usado_en });
+    registrarExito(ip);
     discount.used = true;
     discount.usado_en = new Date().toISOString();
     saveDiscounts(discounts);
@@ -571,7 +802,7 @@ const server = http.createServer(async (req, res) => {
     // por la paradoja del cumpleaños, con ~118 boletos ya había 50% de colisión
     // en 9 000 valores — y el canje consumía "el primero que coincidiera".
     const shortCode = generarShortCode(db);
-    db.push({
+    const newTicket = {
       id: db.length + 1,
       order_id: body.order_id,
       // Pago que ampara el boleto (vacío si lo emitió el operador). Es lo que
@@ -579,6 +810,7 @@ const server = http.createServer(async (req, res) => {
       payment_id: auth.paymentId,
       discount_code: auth.discountCode,
       emitido_por: auth.via,
+      event: body.event || body.title || 'taller',
       email: body.email || '',
       name: body.name || '',
       last_name: body.last_name || '',
@@ -591,8 +823,10 @@ const server = http.createServer(async (req, res) => {
       short_code: shortCode,
       usado: false,
       creado_en: new Date().toISOString(),
-    });
+    };
+    db.push(newTicket);
     saveDB(db);
+    syncTicketToSupabase(newTicket);
     return json(res, 200, { ticket_id: db.length, token: rawToken, short_code: shortCode });
   }
 
@@ -628,13 +862,31 @@ const server = http.createServer(async (req, res) => {
     ticket.usado = true;
     ticket.usado_en = new Date().toISOString();
     saveDB(db);
+    markTicketUsedInSupabase(ticket.token_hash, ticket.usado_en);
     return json(res, 200, { valido: true, usado: true, usado_en: ticket.usado_en });
   }
 
   json(res, 404, { error: 'Not found' });
+ } catch (e) {
+    // Red de seguridad: cualquier error no previsto en el manejo de una
+    // petición se responde como 500 en vez de derribar el proceso. El error
+    // queda en el log para diagnóstico.
+    console.error('[handler] error no controlado:', e && e.stack ? e.stack : e);
+    try { json(res, 500, { error: 'Error interno del servidor' }); } catch (_) {}
+ }
 });
 
-server.listen(PORT, () => {
+// Defensa en profundidad: si algo se escapa del try/catch anterior (p.ej. en un
+// callback asíncrono), se registra sin matar el servicio. systemd lo reinicia
+// igualmente si el proceso llegara a salir.
+process.on('uncaughtException', (e) => {
+  console.error('[uncaughtException]', e && e.stack ? e.stack : e);
+});
+process.on('unhandledRejection', (e) => {
+  console.error('[unhandledRejection]', e && e.stack ? e.stack : e);
+});
+
+server.listen(PORT, '127.0.0.1', () => {
   console.log(`Tickets API running on port ${PORT}`);
   if (!MP_ACCESS_TOKEN) console.error('FATAL: MP_ACCESS_TOKEN no configurado — MercadoPago no funcionara');
   if (!ADMIN_API_KEY) console.error('FATAL: ADMIN_API_KEY no configurado — /tickets/all rechazara todo');
