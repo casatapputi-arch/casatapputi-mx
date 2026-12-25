@@ -281,6 +281,32 @@ function cupoDelPago(pago) {
 // emitiría boletos sin fin. 10 cubre de sobra el pack más grande (5).
 const MAX_BOLETOS_POR_CORTESIA = 10;
 
+// Antifraude de emisión (H-03): precios mínimos por external_reference de evento.
+// Apagado si EVENTOS_PRECIO_MIN no está definido. Si está definido pero mal
+// formado, falla cerrado (no se emiten boletos de evento) en vez de ignorarlo.
+function cargarPreciosMinimosEvento() {
+  const raw = String(process.env.EVENTOS_PRECIO_MIN || '').trim();
+  if (!raw) return { configurado: false, precios: {} };
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return { configurado: true, error: 'EVENTOS_PRECIO_MIN debe ser un objeto JSON' };
+    }
+    const precios = {};
+    for (const [clave, valor] of Object.entries(parsed)) {
+      const n = Number(valor);
+      if (!Number.isFinite(n) || n <= 0) {
+        return { configurado: true, error: 'EVENTOS_PRECIO_MIN tiene un precio inválido para ' + clave };
+      }
+      precios[String(clave)] = n;
+    }
+    return { configurado: true, precios };
+  } catch (e) {
+    return { configurado: true, error: 'EVENTOS_PRECIO_MIN no es JSON válido' };
+  }
+}
+const PRECIOS_MIN_EVENTO = cargarPreciosMinimosEvento();
+
 async function autorizarEmision(req, body, db) {
   if (requireAdmin(req)) return { ok: true, via: 'admin', paymentId: '', discountCode: '' };
 
@@ -319,6 +345,36 @@ async function autorizarEmision(req, body, db) {
     return { ok: false, code: 402, error: 'El pago no esta aprobado' };
   }
 
+  // ── Antifraude de emisión (H-03) ───────────────────────────────────────────
+  // Si EVENTOS_PRECIO_MIN está configurado, para emitir un boleto de evento el
+  // pago real de MercadoPago debe referirse a un evento conocido, cubrir su
+  // precio mínimo y corresponder al evento solicitado. Las compras de tienda
+  // (external_reference que empieza con 'payses_') se validan por el webhook
+  // de Medusa y quedan exentas de esta comprobación.
+  const refPago = String(pago.external_reference || '');
+  const esCompraTienda = refPago.indexOf('payses_') === 0;
+  if (!esCompraTienda && PRECIOS_MIN_EVENTO.configurado) {
+    if (PRECIOS_MIN_EVENTO.error) {
+      console.error('[antifraude]', PRECIOS_MIN_EVENTO.error);
+      return { ok: false, code: 503, error: 'Configuración de precios de eventos inválida' };
+    }
+    const minimo = PRECIOS_MIN_EVENTO.precios[refPago];
+    if (minimo == null) {
+      return { ok: false, code: 402, error: 'El pago no corresponde a un evento válido' };
+    }
+    const montoPagado = Number(pago.transaction_amount || 0);
+    if (!Number.isFinite(montoPagado) || montoPagado < minimo) {
+      return { ok: false, code: 402, error: 'El pago no cubre el precio del boleto' };
+    }
+    const eventoPedido = String((body && body.event) || '').trim();
+    if (!eventoPedido) {
+      return { ok: false, code: 402, error: 'Falta indicar el evento del boleto' };
+    }
+    if (eventoPedido !== refPago) {
+      return { ok: false, code: 402, error: 'El pago no corresponde al evento solicitado' };
+    }
+  }
+
   const emitidos = db.filter(t => t.payment_id === paymentId).length;
   if (emitidos >= cupoDelPago(pago)) {
     return { ok: false, code: 409, error: 'Este pago ya tiene todos sus boletos emitidos' };
@@ -327,6 +383,7 @@ async function autorizarEmision(req, body, db) {
 }
 
 const server = http.createServer(async (req, res) => {
+ try {
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': 'https://casatapputi.com.mx',
@@ -345,14 +402,26 @@ const server = http.createServer(async (req, res) => {
     if (!body || !body.amount || !body.quantity) {
       return json(res, 400, { error: 'amount and quantity required' });
     }
+    // Validación de tipos: montos y cantidades deben ser números positivos y
+    // 'attendees', si viene, un arreglo. Evita que un cuerpo malformado
+    // (string donde se espera número/lista) rompa el manejo de la petición.
+    const montoPedido = Number(body.amount);
+    const cantPedida = parseInt(body.quantity, 10);
+    if (!Number.isFinite(montoPedido) || montoPedido <= 0 ||
+        !Number.isInteger(cantPedida) || cantPedida <= 0) {
+      return json(res, 400, { error: 'amount y quantity deben ser números positivos' });
+    }
+    if (body.attendees != null && !Array.isArray(body.attendees)) {
+      return json(res, 400, { error: 'attendees debe ser una lista' });
+    }
 
     // Título del cobro. La tienda manda el suyo; los talleres y eventos
     // siguen construyendo el de boletos con los nombres de los asistentes.
     let title = String(body.title || '').trim();
     if (!title) {
-      title = 'Florecer 5ª Edición — ' + body.quantity + ' boleto(s)';
+      title = 'Florecer 5ª Edición — ' + cantPedida + ' boleto(s)';
       if (body.attendees && body.attendees.length > 0) {
-        const names = body.attendees.map(a => a.name).join(', ');
+        const names = body.attendees.map(a => (a && a.name) || '').join(', ');
         title += ' — ' + names;
       }
     }
@@ -375,7 +444,7 @@ const server = http.createServer(async (req, res) => {
        total de ESE carrito y sera ese el que se cierre como orden: sigue siendo
        coherente. Boletos de talleres y eventos conservan el camino de siempre. */
     let extRef = String(body.external_reference || body.event || 'florecer-5');
-    let monto = body.amount;
+    let monto = montoPedido;
     if (body.cart_id) {
       try {
         const datos = await datosDelCarrito(String(body.cart_id));
@@ -385,6 +454,10 @@ const server = http.createServer(async (req, res) => {
         console.error('create-preference: carrito invalido:', e.message);
         return json(res, 400, { error: 'No se pudo confirmar tu carrito. Recárgalo e intenta de nuevo.' });
       }
+    } else if (extRef.indexOf('payses_') === 0) {
+      // El prefijo payses_ está reservado para payment sessions de Medusa, que
+      // eximen del antifraude de eventos. No se acepta desde el navegador.
+      return json(res, 400, { error: 'external_reference no válido' });
     }
 
     const pref = {
@@ -616,15 +689,28 @@ const server = http.createServer(async (req, res) => {
 
   // POST /tickets/validate-discount
   if (req.method === 'POST' && pathname === '/tickets/validate-discount') {
+    // Límite por IP: un código inválido cuenta como fallo; probar la lista a
+    // ciegas (enumeración) bloquea la IP tras MAX_FALLOS. Un código válido
+    // limpia el historial, así que un comprador legítimo nunca queda atrapado.
+    const ip = clientIP(req);
+    const espera = limiteAlcanzado(ip);
+    if (espera) {
+      res.setHeader('Retry-After', String(espera));
+      return json(res, 429, { error: 'Demasiados intentos. Espera un momento.', retry_after: espera });
+    }
     const body = await parseBody(req);
-    if (!body || !body.code) {
+    // El código DEBE ser texto. Antes, un valor numérico ({"code":123}) hacía
+    // estallar body.code.toUpperCase() con una excepción no capturada que
+    // tumbaba el servidor entero sin necesidad de clave (DoS de 1 petición).
+    if (!body || typeof body.code !== 'string' || !body.code.trim()) {
       return json(res, 400, { error: 'code required' });
     }
     const code = body.code.toUpperCase().trim();
     const discounts = loadDiscounts();
     const discount = discounts.find(d => d.code === code);
-    if (!discount) return json(res, 404, { error: 'Código no válido' });
+    if (!discount) { registrarFallo(ip); return json(res, 404, { error: 'Código no válido' }); }
     if (discount.used) return json(res, 409, { error: 'Este código ya fue usado', usado_en: discount.usado_en });
+    registrarExito(ip);
     // No marcar como usado todavía — se marca al completar la compra
     return json(res, 200, {
       valid: true,
@@ -636,15 +722,27 @@ const server = http.createServer(async (req, res) => {
 
   // POST /tickets/apply-discount — marcar código como usado tras compra exitosa
   if (req.method === 'POST' && pathname === '/tickets/apply-discount') {
+    // Mismo límite por IP que validate-discount: frena el abuso de "quemar"
+    // códigos en masa. NOTA (pendiente de rediseño, ver informe H-04): este
+    // endpoint sigue sin exigir prueba de pago; lo correcto es marcar el código
+    // como usado SÓLO dentro de la emisión autorizada (autorizarEmision), no en
+    // una llamada suelta del navegador. El límite reduce el daño mientras tanto.
+    const ip = clientIP(req);
+    const espera = limiteAlcanzado(ip);
+    if (espera) {
+      res.setHeader('Retry-After', String(espera));
+      return json(res, 429, { error: 'Demasiados intentos. Espera un momento.', retry_after: espera });
+    }
     const body = await parseBody(req);
-    if (!body || !body.code) {
+    if (!body || typeof body.code !== 'string' || !body.code.trim()) {
       return json(res, 400, { error: 'code required' });
     }
     const code = body.code.toUpperCase().trim();
     const discounts = loadDiscounts();
     const discount = discounts.find(d => d.code === code);
-    if (!discount) return json(res, 404, { error: 'Código no encontrado' });
+    if (!discount) { registrarFallo(ip); return json(res, 404, { error: 'Código no encontrado' }); }
     if (discount.used) return json(res, 409, { error: 'Este código ya fue usado', usado_en: discount.usado_en });
+    registrarExito(ip);
     discount.used = true;
     discount.usado_en = new Date().toISOString();
     saveDiscounts(discounts);
@@ -769,6 +867,23 @@ const server = http.createServer(async (req, res) => {
   }
 
   json(res, 404, { error: 'Not found' });
+ } catch (e) {
+    // Red de seguridad: cualquier error no previsto en el manejo de una
+    // petición se responde como 500 en vez de derribar el proceso. El error
+    // queda en el log para diagnóstico.
+    console.error('[handler] error no controlado:', e && e.stack ? e.stack : e);
+    try { json(res, 500, { error: 'Error interno del servidor' }); } catch (_) {}
+ }
+});
+
+// Defensa en profundidad: si algo se escapa del try/catch anterior (p.ej. en un
+// callback asíncrono), se registra sin matar el servicio. systemd lo reinicia
+// igualmente si el proceso llegara a salir.
+process.on('uncaughtException', (e) => {
+  console.error('[uncaughtException]', e && e.stack ? e.stack : e);
+});
+process.on('unhandledRejection', (e) => {
+  console.error('[unhandledRejection]', e && e.stack ? e.stack : e);
 });
 
 server.listen(PORT, '127.0.0.1', () => {
